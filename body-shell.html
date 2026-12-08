@@ -1,0 +1,678 @@
+    <a class="sr skip" href="#mainContent">Skip to main content</a>
+    <nav class="util" aria-label="Quick section switcher" aria-hidden="true" inert>
+        <div class="in">
+            <a href="#map" data-part="2">Map &amp; places</a><a href="#areas" data-part="1">Placenames</a>
+            <span class="uc" id="ucount" aria-hidden="true"></span><button type="button" id="uclear" hidden>Reset
+                filters</button>
+        </div>
+    </nav>
+
+    <div class="wrap cover-wrap">
+        <header class="cover">
+            <div class="title">
+                <p class="runhead cover-sub">A–Z of Los Angeles County<br>from Acton to Zuma</p>
+                <div class="bigsign">
+                    <h1>L.A. Lasts<br>A Lifetime</h1>
+                    <p class="dirs" role="img" aria-label="From Acton to Zuma"><span><svg viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path d="M10 4 2 12l8 8v-5h12V9H10z" />
+                            </svg>Acton</span><span>Zuma<svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 4l8 8-8 8v-5H2V9h12z" />
+                            </svg></span></p>
+                </div>
+                <p class="by">Compiled by Nate Schulman with Claude and Gemini&nbsp;AI</p>
+            </div>
+            <div class="edition">
+                <div class="tally">
+                    <div class="plaque-hd" aria-hidden="true"><span>L.A. COUNTY INDEX</span><span>A–Z ROUTE</span></div>
+                    <div class="plaque-body">
+                        <b id="tallyN">6,107</b>
+                        <span>places in the encyclopedia, including</span>
+                        <button type="button" class="flick" id="flick" title="Explore this place on the map"
+                            aria-label="Explore featured place: Oki Dog">Oki Dog</button>
+                        <button type="button" class="flick-pause" id="flickPause" aria-pressed="false"
+                            aria-label="Pause rotating featured place">Pause</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <div class="wrap rooms-wrap">
+        <nav class="parts" aria-label="Sections of the encyclopedia">
+            <a href="#map" id="toPlaces" aria-current="page"><small>Explore</small><span>Map &amp; A to Z of
+                    Places</span></a>
+            <a href="#areas" id="toAreas"><small>Directory</small><span>The A to Z of Placenames</span></a>
+        </nav>
+        <nav class="onpage places-only" aria-label="On this page"><span>On this page</span><a href="#map">Map</a><a
+                href="#shelfTrails">Trails</a><a href="#shelfDots">Patterns</a><a href="#shelfArchive">Archive</a><a
+                href="#about">About</a>
+        </nav>
+    </div>
+
+    <main id="mainContent">
+        <div id="viewPlaces" class="is-map">
+            <div class="finder" id="partTwo" role="search" aria-label="Search places">
+                <div class="wrap">
+                    <div class="controls">
+                        <label class="search" for="q"><span class="sr">Search places</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M20 20l-4-4"></path>
+                            </svg>
+                            <input id="q" type="search" placeholder="Search places, streets, or areas"
+                                autocomplete="off">
+                        </label>
+                        <div class="combo" id="areaCombo"><input id="areaBox" type="text" role="combobox"
+                                aria-expanded="false" aria-controls="areaList" aria-autocomplete="list"
+                                aria-label="Neighborhood or city" placeholder="All areas" autocomplete="off"
+                                spellcheck="false">
+                            <button type="button" class="combo-clear" id="areaClear"
+                                aria-label="Clear neighborhood or city filter" hidden>&times;</button>
+                            <div id="areaList" class="combo-list" role="listbox" aria-label="Neighborhoods and cities"
+                                hidden></div>
+                        </div>
+                        <div class="vseg" id="vseg" role="group" aria-label="Show the places as">
+                            <button type="button" data-view="list" aria-pressed="false">List</button><button
+                                type="button" data-view="map" aria-pressed="true">Map</button>
+                        </div>
+                        <button type="button" class="bounds-sync" id="mBoundsSync" aria-pressed="false"
+                            title="Filter places to the current visible map area">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M3 7V4a1 1 0 0 1 1-1h3M13 3h3a1 1 0 0 1 1 1v3M17 13v3a1 1 0 0 1-1 1h-3M7 17H4a1 1 0 0 1-1-1v-3" />
+                                <circle cx="10" cy="10" r="2.2" />
+                            </svg>
+                            <span>Search as I move</span>
+                        </button>
+                        <button type="button" class="list-filters-btn" id="listFiltersBtn" aria-expanded="false"
+                            aria-controls="listFiltersDrawer" data-has-active="false">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 5h14M6 10h8M8.5 15h3" />
+                            </svg>
+                            <span>Filters</span>
+                            <span class="afilters-badge" id="listFiltersBadge" hidden>0</span>
+                        </button>
+                        <div class="statpill" id="statPill">
+                            <span class="stat-txt" id="statText"></span>
+                            <button type="button" class="stat-reset" id="statReset" hidden>Reset</button>
+                        </div>
+                    </div>
+                    <nav class="rail" id="rail" aria-label="Jump to letter in Places"></nav>
+                    <div class="chips" id="chips" hidden></div>
+                    <div class="status"><span><span id="count" aria-live="polite"></span><span
+                                class="list-kbd-hint"><span>Press <kbd>j</kbd>/<kbd>k</kbd> to step
+                                    entries</span><button type="button" class="kbd-toggle" id="kbdToggle"
+                                    aria-pressed="true"
+                                    aria-label="Toggle j and k list keyboard shortcuts">On</button></span></span><span
+                            id="reset" hidden><button type="button" id="clear">Reset
+                                filters</button></span></div>
+                </div>
+            </div>
+
+            <div class="wrap list-filters-wrap" id="listFiltersWrap">
+                <section class="list-filters-drawer" id="listFiltersDrawer" aria-labelledby="listFiltersH" hidden>
+                    <h2 id="listFiltersH" class="sr">Place filters</h2>
+                </section>
+            </div>
+
+            <section class="mapv" id="mapView" aria-labelledby="mapH">
+                <h2 id="mapH" class="sr">Interactive map of places in Los Angeles County</h2>
+                <p id="mapHow" class="sr">Use arrow keys to pan the map, plus and minus to zoom, 0 to fit all places,
+                    and Enter or Space to select a place or expand a cluster near the center. With a place selected,
+                    arrow keys step between nearby places, Shift plus arrows pan the map, Enter opens full details, and
+                    Escape clears selection. Press Tab to leave the map.</p>
+                <div class="wrap">
+                    <div class="mapgrid">
+                        <div class="mapbox" id="mapBox">
+                            <canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
+                                aria-label="Dot map of places in Los Angeles County" aria-describedby="mapHow"></canvas>
+                            <div class="mtools" role="group" aria-label="Map controls">
+                                <button type="button" id="mZoomIn" aria-label="Zoom in">+</button>
+                                <button type="button" id="mZoomOut" aria-label="Zoom out">&minus;</button>
+                                <button type="button" id="mFit"
+                                    aria-label="Fit the map to the places shown">Fit</button>
+                                <button type="button" id="mFull" class="mfs" aria-pressed="false"
+                                    aria-label="Show the map full screen" title="Full screen"><svg viewBox="0 0 24 24"
+                                        width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                                    </svg></button>
+                            </div>
+                            <div class="mbounds-banner" id="mBoundsBanner" hidden role="status">
+                                <span class="mbounds-dot" aria-hidden="true"></span>
+                                <span>Synced to map view</span>
+                                <button type="button" id="mBoundsOff">Turn off</button>
+                            </div>
+                            <div class="mempty" id="mEmpty" hidden role="status"></div>
+                            <div class="mtip" id="mTip" hidden></div>
+                            <div class="peek-deck" id="peekDeck" hidden role="region"
+                                aria-label="Nearby places carousel">
+                                <div class="peek-bar">
+                                    <span class="peek-pos" id="peekPos"></span>
+                                    <div class="peek-nav">
+                                        <button type="button" id="peekPrev" aria-label="Previous place">&larr;</button>
+                                        <button type="button" id="peekNext" aria-label="Next place">&rarr;</button>
+                                        <button type="button" id="peekClose"
+                                            aria-label="Close nearby preview">&times;</button>
+                                    </div>
+                                </div>
+                                <div class="peek-radius" id="peekRadius" hidden role="group"
+                                    aria-label="Filter within radius of selected place"></div>
+                                <div class="peek-track" id="peekTrack" role="group" tabindex="0"
+                                    aria-label="Swipe or use left and right arrow keys to step through nearby places">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="msheet-trigger" id="mSheetOpen" aria-expanded="false"
+                            aria-controls="mSide"><span id="mSheetOpenTxt">Filters &amp; status
+                                legend</span><small>Open &uarr;</small></button>
+                        <div class="msheet-backdrop" id="mSheetBackdrop" hidden></div>
+                        <aside class="mside" id="mSide" data-state="browse" data-sheet="collapsed"
+                            aria-label="Map explorer">
+                            <div class="msheet-bar" id="mSheetBar" role="button" tabindex="0"
+                                aria-labelledby="mSheetTitle mSheetHint" aria-expanded="false">
+                                <span class="msheet-pill" aria-hidden="true"></span>
+                                <div class="msheet-row"><span id="mSheetTitle">Filters &amp; legend</span><small
+                                        id="mSheetHint">Swipe down or tap to close</small></div>
+                            </div>
+                            <div class="m-browse" id="mBrowse">
+                                <div class="m-browse-in" tabindex="0" role="region" aria-label="Map filters and legend">
+                                    <header class="mhd">
+                                        <h2 class="mhd-title">The county, place by place</h2>
+                                        <p class="mlede">Search, choose an area, or select any marker to step through
+                                            nearby entries.
+                                        </p>
+                                    </header>
+                                    <div class="m-saved-bar" id="savedBar" data-active="false" hidden>
+                                        <button type="button" class="m-saved-btn" id="savedToggle" aria-pressed="false">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M5 3a2 2 0 0 0-2 2v12l7-3.5L17 17V5a2 2 0 0 0-2-2H5z" />
+                                            </svg>
+                                            <span>Saved places</span>
+                                        </button>
+                                        <span class="m-saved-cnt" id="savedCount">0</span>
+                                    </div>
+                                    <div class="mtry-box">
+                                        <div class="mtry-hd">
+                                            <h3>Try</h3><button type="button" class="mtry-clear" id="mtryClear"
+                                                hidden>Clear topic</button>
+                                        </div>
+                                        <div class="mtry" id="mtry" role="group" aria-label="Suggested topics">
+                                            <button type="button" data-q="murals"
+                                                aria-pressed="false">murals</button><button type="button"
+                                                data-q="film location" aria-pressed="false">film
+                                                locations</button><button type="button" data-q="diner"
+                                                aria-pressed="false">diners</button><button type="button" data-q="neon"
+                                                aria-pressed="false">neon</button><button type="button" data-q="motel"
+                                                aria-pressed="false">motels</button>
+                                        </div>
+                                    </div>
+                                    <div class="mkey-box">
+                                        <div class="mkey-hd">
+                                            <h3>Filter by status</h3><button type="button" class="mkey-reset"
+                                                id="mKeyReset" hidden>Show all</button>
+                                        </div>
+                                        <ul class="mkey" id="mKey" aria-label="Filter map markers by status"></ul>
+                                    </div>
+                                    <div class="mlegend" id="mLegend" data-open="false" role="region"
+                                        aria-labelledby="mLegendLabel">
+                                        <h3 class="macc-h"><button type="button" class="mleg-toggle" id="mLegendToggle"
+                                                aria-expanded="false" aria-controls="mLegendBody">
+                                                <span id="mLegendLabel">Filter by category</span>
+                                                <span class="mleg-tier" id="mZoomTier">County view</span>
+                                                <svg class="mleg-chev" viewBox="0 0 20 20" fill="none"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M5 12.5 10 7.5l5 5" />
+                                                </svg>
+                                            </button></h3>
+                                        <div class="mleg-body" id="mLegendBody" hidden>
+                                            <div class="mleg-chips" id="mLegendChips" role="group"
+                                                aria-label="Toggle map categories"></div>
+                                        </div>
+                                    </div>
+                                    <section class="mfacet-section" id="mArchFacets" data-open="false"
+                                        aria-labelledby="mArchLabel">
+                                        <h3 class="macc-h"><button type="button" class="mfacet-toggle" id="mArchToggle"
+                                                aria-expanded="false" aria-controls="mArchBody">
+                                                <span id="mArchLabel">Architecture &amp; designers</span>
+                                                <span class="mfacet-count" id="mArchBadge" data-active="false">13</span>
+                                                <svg class="mfacet-chev" viewBox="0 0 20 20" fill="none"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M5 12.5 10 7.5l5 5" />
+                                                </svg>
+                                            </button></h3>
+                                        <div class="mfacet-body" id="mArchBody" hidden>
+                                            <div class="mfacet-block">
+                                                <div class="mfacet-hd">
+                                                    <h4>Architectural styles</h4>
+                                                    <button type="button" class="mfacet-clear" id="mStyleClear"
+                                                        hidden>Clear</button>
+                                                </div>
+                                                <div class="mfacet-chips" id="mStyleChips" role="group"
+                                                    aria-label="Filter by architectural style"></div>
+                                            </div>
+                                            <div class="mfacet-block">
+                                                <div class="mfacet-hd">
+                                                    <h4>Architects &amp; designers</h4>
+                                                    <button type="button" class="mfacet-clear" id="mArchitectClear"
+                                                        hidden>Clear</button>
+                                                </div>
+                                                <div class="mfacet-chips" id="mArchitectChips" role="group"
+                                                    aria-label="Filter by architect or designer"></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <div class="m-browse-foot">
+                                        <p class="mhow">Drag or use arrow keys to pan, zoom in for category glyphs and
+                                            street pins, or select a dot to step through nearby places with
+                                            &larr;/&rarr; keys.
+                                            <button type="button" class="linkish" id="mToList">Read as a list</button>
+                                        </p>
+                                        <p class="mfoot" id="mFoot"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="m-detail" id="mDetail" hidden>
+                                <div class="md-bar">
+                                    <button type="button" class="md-back" id="mBack">&larr; Back to filters</button>
+                                    <span class="md-id" id="mDid"></span>
+                                    <button type="button" class="md-save" id="mDetailSave" aria-pressed="false"
+                                        aria-label="Save place">
+                                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            aria-hidden="true">
+                                            <path d="M5 3.5h10a1 1 0 0 1 1 1V17l-6-3-6 3V4.5a1 1 0 0 1 1-1z" />
+                                        </svg>
+                                        <span>Save</span>
+                                    </button>
+                                    <button type="button" class="md-x" id="mClose"
+                                        aria-label="Close place details">&times;</button>
+                                </div>
+                                <div class="pick mcard" id="mCard" tabindex="0" role="region"
+                                    aria-label="Place details"></div>
+                            </div>
+                        </aside>
+                    </div>
+                    <p class="sr" id="mSay" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <div class="wrap maptext-wrap">
+                <p class="maptext">Every place on this map is also in the <button type="button" class="linkish"
+                        data-tolist>A to Z list</button>, which works with screen readers and the keyboard.</p>
+            </div>
+
+            <div class="wrap howto-wrap">
+                <section class="howto" aria-label="How to read an entry">
+                    <div class="hin">
+                        <h2>How to read an entry</h2>
+                        <ol>
+                            <li><b>Name</b>, then the <span class="howto-area">NEIGHBORHOOD OR CITY</span> and the
+                                entry’s number.</li>
+                            <li>The address opens in Google Maps. <span class="tag">Locator</span> marks cross streets
+                                or an area where there is no street number.</li>
+                            <li><span class="tag st gone">Closed</span><wbr><span
+                                    class="tag st shift">Renamed</span><wbr><span class="tag st maybe">Probably
+                                    closed</span> tell you the current status of the place.</li>
+                        </ol>
+                    </div>
+                </section>
+            </div>
+
+            <div class="wrap">
+                <div id="book" tabindex="-1" hidden></div>
+            </div>
+        </div>
+
+        <div class="wrap places-only">
+            <section class="discover" id="discover" aria-label="Curated trails and archival index">
+                <section class="shelf" id="shelfTrails" aria-labelledby="trailsH">
+                    <div class="shelf-hd">
+                        <div>
+                            <h2 id="trailsH">Curated Trails</h2>
+                            <p>Multi-stop geographic routes assembled from geocoded entries across L.A. County.</p>
+                        </div>
+                    </div>
+                    <div class="trail-row" id="trailRow" role="list"></div>
+                </section>
+
+                <section class="shelf" id="shelfDots" aria-labelledby="dotsH">
+                    <div class="shelf-hd">
+                        <div>
+                            <h2 id="dotsH">Where places gather</h2>
+                            <p id="dotsSub">Each green marker is one place with a street address, drawn over the
+                                county’s cities and neighborhoods.</p>
+                        </div>
+                    </div>
+                    <div class="catpick" id="dotPick" role="group" aria-label="Show one kind of place"></div>
+                    <div class="dotmap"><canvas id="dotCv" tabindex="0" role="application" aria-roledescription="map"
+                            aria-label="Dot map of places. Arrow keys move the map; Enter picks the place nearest the center, then arrow keys step from place to place and Enter opens its entry. Escape closes it; Tab exits the map."></canvas>
+                        <div class="dotctl" role="group" aria-label="Map controls"><button type="button" data-dz="in"
+                                aria-label="Zoom in">+</button><button type="button" data-dz="out"
+                                aria-label="Zoom out">&minus;</button><button type="button" data-dz="fit"
+                                aria-label="Fit the whole county on the map">Fit</button><span class="dotpad"><button
+                                    type="button" data-dp="0,-1" aria-label="Move up" class="u">&uarr;</button><button
+                                    type="button" data-dp="-1,0" aria-label="Move left" class="l">&larr;</button><button
+                                    type="button" data-dp="1,0" aria-label="Move right" class="r">&rarr;</button><button
+                                    type="button" data-dp="0,1" aria-label="Move down"
+                                    class="d">&darr;</button></span><span id="dotZoomLbl" class="dotzl"
+                                aria-hidden="true"></span></div>
+                        <div class="dottip" id="dotTip" hidden></div>
+                        <div class="dotcard" id="dotCard" tabindex="-1" role="region"
+                            aria-label="Selected place preview" hidden></div>
+                    </div>
+                    <p class="sr" id="dotSay" aria-live="polite"></p>
+                    <p class="maptext">Every place on this map is also in the <button type="button" class="linkish"
+                            data-tolist>A to Z list</button>, which works with screen readers and the keyboard.</p>
+                </section>
+
+                <section class="shelf" id="shelfArchive" aria-labelledby="archiveH">
+                    <div class="shelf-hd">
+                        <div>
+                            <h2 id="archiveH">From the Archive</h2>
+                            <p>One deeply researched entry from the gazetteer, complete with archival notes.</p>
+                        </div>
+                        <button type="button" class="arch-shuffle" id="shuffleArchive">
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                    d="M16 4h-4m4 0v4m0-4-4.5 4.5M4 16h4m-4 0v-4m0 4 4.5-4.5M16 16h-4m4 0v-4m0 4L4 4" />
+                            </svg>
+                            <span>Shuffle Entry</span>
+                        </button>
+                    </div>
+                    <article class="arch-card" id="archiveCard"></article>
+                </section>
+            </section>
+        </div>
+
+        <div id="viewAreas">
+            <div class="wrap">
+                <header class="ahead">
+                    <h2 id="partOne">The A to Z of Placenames</h2>
+                    <p>An A to Z of all area names in Los Angeles County</p>
+                    <a class="pdfdl" data-pdf href="la_regional_directory.pdf" target="_blank" rel="noopener"
+                        download="la_regional_directory.pdf">
+                        <span class="tag" aria-hidden="true">PDF</span>
+                        <span class="txt"><b>Download Regional Directory (PDF)</b><small>Arranged by region, from
+                                Central LA to the Antelope Valley · 11 pages · 305 KB</small></span>
+                    </a>
+                    <p class="pdfmsg" data-pdfmsg role="status" hidden></p>
+                </header>
+            </div>
+            <div id="aFinderSentinel" aria-hidden="true"></div>
+            <div class="finder" id="areasFinder" role="search" aria-label="Search area names">
+                <div class="wrap">
+                    <div class="controls">
+                        <label class="search" for="aq"><span class="sr">Search area names</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M20 20l-4-4"></path>
+                            </svg>
+                            <input id="aq" type="search" placeholder="Search a neighborhood, city or district"
+                                autocomplete="off">
+                        </label>
+                        <select id="aRegionSel" class="areg-select" aria-label="Filter by region" data-active="false">
+                            <option value="">All regions</option>
+                        </select>
+                        <button type="button" class="afilters-btn" id="aFiltersBtn" aria-expanded="false"
+                            aria-controls="aFacets" data-has-active="false" hidden>
+                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 5h14M6 10h8M8.5 15h3" />
+                            </svg>
+                            <span>Designations</span>
+                            <span class="afilters-badge" id="aFiltersBadge" hidden>0</span>
+                        </button>
+                    </div>
+                    <div class="tabs" id="atabs" role="group" aria-label="List"></div>
+                    <section class="afacets" id="aFacets" hidden aria-label="Historic designation filters">
+                        <div class="afacet-row" id="aDesRow">
+                            <span class="afacet-lbl" id="aDesLbl">Designation</span>
+                            <div class="afacet-chips" id="aDesChips" role="group" aria-labelledby="aDesLbl"></div>
+                        </div>
+                    </section>
+                    <nav class="rail" id="arail" aria-label="Jump to letter in Placenames"></nav>
+                    <div class="status"><span id="acount" aria-live="polite"></span><span class="astatus-act"><button
+                                type="button" class="chip-copy" id="aCopyLink" hidden>Copy link</button><span
+                                id="areset" hidden><button type="button" id="aclear">Clear
+                                    filters</button></span></span></div>
+                </div>
+            </div>
+            <div class="wrap">
+                <div id="areasBook" tabindex="-1"></div>
+            </div>
+        </div>
+        <p class="sr" id="liveMsg" aria-live="polite"></p>
+    </main>
+
+    <div class="wrap site-footer-wrap">
+        <footer class="site-footer">
+            <section class="about" id="about" aria-labelledby="aboutH">
+                <div class="about-intro">
+                    <h2 id="aboutH">About</h2>
+                    <p><strong><cite>L.A. Lasts A Lifetime: Los Angeles County from Acton to Zuma</cite></strong> is an
+                        independent digital gazetteer, cartographic index, and architectural archive documenting 6,107
+                        places and 151 historic districts across all 88 incorporated cities and unincorporated
+                        communities of Los Angeles County.</p>
+                    <p>Los Angeles is often misread as a city without memory, defined exclusively by Hollywood,
+                        Downtown, and the Westside. Organized alphabetically from the coast and San Fernando Valley to
+                        the San Gabriel Valley and Antelope Valley, this directory treats everyday social history as
+                        equal in value to high-style architecture. Alongside formally designated landmarks and works by
+                        notable architects including Paul R. Williams, Stiles O. Clements, and R.M. Schindler, entries
+                        intentionally document vernacular roadside architecture, dingbat apartments, programmatic
+                        commercial buildings, legacy immigrant businesses, civil rights and religious sites, pop-culture
+                        filming locations, public stairways, and demolished sites of memory to capture how Los Angeles
+                        actually looks, functions, and evolves at street level.</p>
+                    <p>Edited and curated by graphic designer and design historian Nate Schulman, the project pairs
+                        typographic clarity with street-level geographic precision. Part One is also arranged
+                        geographically in a printable companion, the <a data-pdf href="la_regional_directory.pdf"
+                            target="_blank" rel="noopener" download="la_regional_directory.pdf"><cite>Regional Directory
+                                of Los Angeles County</cite></a>, an eleven-page PDF designed for field reference.</p>
+                </div>
+            </section>
+            <section class="about-method" id="methodology" aria-labelledby="methodH">
+                <h2 id="methodH">Methodology</h2>
+                <article aria-labelledby="m-scope">
+                    <h3 id="m-scope">Scope and Geographic Parity</h3>
+                    <p>Every entry sits physically inside the boundaries of Los Angeles County. Coverage extends from
+                        high-desert settlements in the Antelope Valley to coastal bluffs, harbor infrastructure, and the
+                        cities of the San Gabriel, San Fernando, Pomona, and Crescenta valleys. Where municipal borders,
+                        postal designations, and neighborhood identities diverge, entries explicitly distinguish between
+                        City of Los Angeles neighborhoods, independent municipalities, and unincorporated county
+                        territory.</p>
+                </article>
+                <article aria-labelledby="m-geo">
+                    <h3 id="m-geo">Geocoding and Boundary Reconciliation</h3>
+                    <p>Each street address is processed through the U.S. Census geocoder and placed inside its city,
+                        unincorporated community, or neighborhood polygon. To maintain consistent spatial indexing while
+                        accounting for Los Angeles’s contested and overlapping borders, the map reconciles three
+                        geographic layers:</p>
+                    <ul>
+                        <li><strong>Baseline Regional Polygons:</strong> The shapes beneath the pins on both maps
+                            represent the 270 cities, Los Angeles neighborhoods, and unincorporated communities defined
+                            by the <cite>Los Angeles Times</cite> Mapping L.A. boundaries.</li>
+                        <li><strong>Municipal Council Files and Legal Descriptions:</strong> Neighborhood breakaways,
+                            rebrandings, and officially designated cultural enclaves—from 1980s and 1990s San Fernando
+                            Valley secessions to post-2006 petitions filed under Los Angeles City Council File
+                            02-0196—are cross-checked against street-by-street legal descriptions maintained by the
+                            Office of the City Clerk.</li>
+                        <li><strong>Historic Districts and Overlays:</strong> Historic Preservation Overlay Zones,
+                            municipal historic districts, and National Register districts are mapped as independent
+                            overlays so preservation zones and cultural corridors remain visible alongside parent
+                            neighborhoods.</li>
+                    </ul>
+                </article>
+                <article aria-labelledby="m-sources">
+                    <h3 id="m-sources">Primary Sources and Registry Matching</h3>
+                    <p>Entries are compiled from primary municipal records, preservation inventories, and historical
+                        archives rather than promotional real-estate copy or unverified tourist summaries:</p>
+                    <ul>
+                        <li><strong>Municipal and Business Registries:</strong> Operating businesses are matched against
+                            the City of Los Angeles Office of Finance business registry alongside LA GeoHub, the Bureau
+                            of Engineering’s NavigateLA, and Los Angeles County eGIS datasets.</li>
+                        <li><strong>Historic Preservation Lists:</strong> Landmarks are verified against City of Los
+                            Angeles Historic-Cultural Monument designations, the National Register of Historic Places,
+                            California historic-resource inventories, HistoricPlacesLA, and the Los Angeles Conservancy
+                            architectural directory.</li>
+                        <li><strong>Filming and Archival Collections:</strong> Public filming sites and historical
+                            appearances are verified through FilmLA’s LocoScout database, the California Film
+                            Commission’s CinemaScout library, the Los Angeles Public Library Photo Collection, Sanborn
+                            fire insurance maps, Los Angeles County Library digital archives, and the Online Archive of
+                            California.</li>
+                    </ul>
+                </article>
+                <article aria-labelledby="m-standards">
+                    <h3 id="m-standards">Interpretive Context and Editorial Standards</h3>
+                    <p>Each entry integrates concise interpretive context—typically three to five sentences—explaining
+                        why the site matters to Los Angeles’s built or social fabric. For formally recognized landmarks,
+                        notes highlight architectural innovation, master architects, and preservation milestones such as
+                        the adaptive reuse of former theaters and industrial warehouses. For undesignated neighborhood
+                        staples, significance is framed around cultural continuity, civil rights and labor history,
+                        commercial typology, and enduring community identity. Unverified superlatives, speculative
+                        attributions, and parenthetical glosses are excluded from the text.</p>
+                </article>
+                <article aria-labelledby="m-audits">
+                    <h3 id="m-audits">Field Audits, <em>Now</em> Notes, and Visitor Access</h3>
+                    <p>Because commercial storefronts and preservation statuses shift rapidly across the county, entries
+                        are updated on an ongoing basis and audited against 2026 field conditions to record business
+                        closures, demolitions marked as <em>Site of</em> or <em>Former</em>, adaptive reuse conversions,
+                        and newly approved landmark designations. An italicized <em>Now</em> note at the end of an entry
+                        summarizes what has changed since the place was first documented.</p>
+                    <p>Entries also distinguish between publicly accessible institutions, operating businesses, and
+                        restricted sites. Where applicable, descriptions note when a property is a private residence,
+                        active school, corporate office, or shuttered building, advising visitors to view from the
+                        street only and respect resident privacy. For museums, parks, and historic houses with limited
+                        hours, visitors are encouraged to verify schedules or reservation requirements in advance.</p>
+                </article>
+                <article aria-labelledby="m-colophon">
+                    <h3 id="m-colophon">Editorial Transparency and Colophon</h3>
+                    <p><cite>L.A. Lasts A Lifetime</cite> is a static open-access web publication hosted on GitHub Pages
+                        and built on open-source geographic data. Large-scale dataset parsing, cross-referencing, and
+                        initial draft synthesis were assisted by Python data pipelines alongside Google Gemini and
+                        Anthropic Claude working directly from curated primary source files. Final selection, boundary
+                        adjudication, historical verification, typographic design, and editorial judgment belong solely
+                        to Nate Schulman.</p>
+                </article>
+            </section>
+            <section class="about tos" id="terms" aria-labelledby="termsH">
+                <div>
+                    <h2 id="termsH">Terms of Service</h2>
+                    <p class="meta"><b>Effective date:</b> November 20, 2026<br><b>Website:</b> <a
+                            href="https://neverlatenate.github.io/la/" target="_blank"
+                            rel="noopener noreferrer">neverlatenate.github.io/la</a> (<i>L.A. Lasts A Lifetime</i>)
+                    </p>
+                    <p>By using <i>L.A. Lasts A Lifetime</i> (the “Site”), you agree to these Terms of Service. If
+                        you
+                        do not
+                        agree, please do not use the Site.</p>
+                    <h3>1. Access and purpose</h3>
+                    <p><i>L.A. Lasts A Lifetime</i> is a free, publicly accessible digital gazetteer of placenames
+                        and
+                        locations
+                        across Los Angeles County, from Acton to Zuma. It is provided for informational,
+                        educational,
+                        historical,
+                        and research purposes. No account or paid subscription is needed to browse the Site.</p>
+                    <h3>2. Accuracy, sources, and updates</h3>
+                    <p>Entries are compiled by Nate Schulman with help from AI tools (including Claude and Gemini)
+                        and
+                        draw on
+                        public records, historical registries, and media reports, including the U.S. Census
+                        geocoder,
+                        the City of
+                        Los Angeles business registry, federal, state, and municipal historic-resource lists, and
+                        secondary
+                        publications.</p>
+                    <p>Properties change hands, businesses open and close, and streetscapes shift over time:</p>
+                    <ul>
+                        <li>Reasonable efforts are made to keep information accurate and current, but everything on
+                            the
+                            Site is
+                            provided <b>“as is”</b> and <b>“as available,”</b> without warranty of any kind, express
+                            or
+                            implied,
+                            including implied warranties of accuracy, completeness, satisfactory quality, fitness
+                            for a
+                            particular
+                            purpose, or non-infringement.</li>
+                        <li>Status labels (<b>Closed</b>, <b>Renamed</b>, <b>Probably closed</b>) and italic
+                            <b>Now</b>
+                            notes
+                            reflect what was checked at the time of compilation and do not guarantee real-time
+                            status.
+                        </li>
+                        <li>Information may change at any time, with no commitment to update every entry
+                            continuously.
+                            Please verify
+                            details independently before relying on them.</li>
+                    </ul>
+                    <p>Historical and architectural details are synthesized from official federal, state, and
+                        municipal preservation records—including National Register of Historic Places nominations,
+                        California Historical Landmark listings, City of Los Angeles Historic-Cultural Monument
+                        (HCM) files, Historic Preservation Overlay Zone (HPOZ) surveys, and independent municipal
+                        registers (such as Glendale, South Pasadena, and Beverly Hills). Additional context is drawn
+                        from local press archives, business directories, and community histories.</p>
+                    <h3>3. Lawful use and private property</h3>
+                    <p>You agree not to use information from the Site for any illegal, unethical, harassing,
+                        stalking,
+                        or
+                        trespassing purpose. The Site does not condone or endorse any such use and bears no
+                        liability
+                        for how
+                        visitors act on information found here.</p>
+                    <p>Listing an address, cross street, or area locator does not imply public access or permission
+                        to
+                        enter
+                        private property. Always respect property boundaries, posted signs, and local laws.</p>
+                    <h3>4. Intellectual property and permitted use</h3>
+                    <p>Unless otherwise noted, the compilation, arrangement, code, and original text of <i>L.A.
+                            Lasts A
+                            Lifetime</i> are © Nate Schulman. You may view the Site and quote brief excerpts for
+                        personal,
+                        non-commercial, educational, or journalistic use, with attribution to <i>L.A. Lasts A
+                            Lifetime</i> (<a href="https://neverlatenate.github.io/la/" target="_blank"
+                            rel="noopener noreferrer">neverlatenate.github.io/la</a>). You may not scrape,
+                        bulk-copy,
+                        distribute,
+                        sell, sublicense, or commercially republish the compilation or any substantial portion of it
+                        without
+                        permission. Underlying public records and third-party fonts (including Inter and
+                        Overpass)
+                        remain
+                        subject to their own terms or open-source licenses.</p>
+                    <h3>5. Third-party links and hosting</h3>
+                    <p>The Site is hosted on GitHub Pages, loads fonts through Google Fonts, and links addresses to
+                        Google Maps
+                        and other outside sites. Third-party sites and services are not vetted, controlled, or
+                        endorsed
+                        by the Site,
+                        which is not responsible or liable for their content, availability, accuracy, or practices.
+                    </p>
+                    <h3>6. Limitation of liability</h3>
+                    <p>To the fullest extent permitted by law, neither Nate Schulman nor any party involved in
+                        creating
+                        or
+                        operating the Site will be liable for any direct, indirect, incidental, special,
+                        consequential,
+                        or punitive
+                        damages, including loss of data, profits, or use, or legal costs, arising out of your access
+                        to,
+                        use of, or
+                        inability to use the Site or any linked resource, even if advised of the possibility of such
+                        damages.</p>
+                    <h3>7. Privacy and corrections</h3>
+                    <p>The Site does not require accounts or sell user data to third parties. If you have questions,
+                        spot a
+                        factual error, or want to request a correction or removal for a specific entry, contact:</p>
+                    <p class="contact"><b>Nate Schulman</b><br>nateschulman@gmail.com<br><a
+                            href="https://neverlatenate.github.io/la/" target="_blank"
+                            rel="noopener noreferrer">neverlatenate.github.io/la</a></p>
+                </div>
+            </section>
+        </footer>
+    </div>
