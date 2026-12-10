@@ -1,8 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.tour{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid currentColor}
-.tour-box{max-width:960px;margin:1rem 0}
+.tour{margin:1.5rem 0 0;text-align:left}
+.tour h2{font:800 1rem/1.2 Overpass,Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .4rem}
+.tour>p{font-size:.92rem;line-height:1.5;margin:0 0 .5rem;max-width:62ch}
+.tour-box{max-width:560px;margin:.75rem 0}
 .tour-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0F6440;border:3px solid #0F6440;border-radius:10px}
-.tour-ch{list-style:none;padding:0;margin:.75rem 0;display:flex;flex-wrap:wrap;gap:.4rem;max-width:960px}
+.tour-ch{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.35rem;max-width:620px}
 .tour-ch button{font:inherit;font-size:.85rem;padding:.35rem .6rem;border:1.5px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
 .tour-ch button span{font-family:"Space Mono",ui-monospace,monospace;opacity:.7;margin-right:.25rem}
 .tour-ch button:hover,.tour-ch button:focus-visible{background:#0F6440;color:#fff;border-color:#0F6440}
@@ -6348,6 +6350,29 @@ details.pf .prof {
                             </svg></span></p>
                 </div>
                 <p class="by">Compiled by Nate Schulman with Antigravity, Claude &amp; Gemini</p>
+                <section class="tour" id="tour" aria-labelledby="tourH">
+                <h2 id="tourH">How to Use This Site</h2>
+                <p>This guided tour shows each part of the site in about five minutes. It covers the map, search, the A to Z of Places, the A to Z of Placenames, trails, patterns, the archive and the phone layout. Captions are on by default. Use the chapter list to skip to one part.</p>
+                <div class="tour-box">
+                    <video id="tourVid" controls preload="none" playsinline poster="la-tutorial-poster.jpg" aria-describedby="tourH">
+                        <source src="la-tutorial.mp4" type="video/mp4">
+                        <track kind="captions" src="la-tutorial.en.vtt" srclang="en" label="English" default>
+                        <track kind="chapters" src="la-tutorial.chapters.vtt" srclang="en" label="Chapters">
+                    </video>
+                    <p class="tour-alt" id="tourAlt" hidden>The video plays on the main site: <a href="https://neverlatenate.github.io/la/#tour" target="_blank" rel="noopener">neverlatenate.github.io/la</a>.</p>
+                </div>
+                <ol class="tour-ch" aria-label="Chapters">
+                    <li><button type="button" data-t="0.0"><span>0:00</span> Title</button></li>
+                    <li><button type="button" data-t="6.2"><span>0:06</span> The opening screen</button></li>
+                    <li><button type="button" data-t="55.3"><span>0:55</span> The map</button></li>
+                    <li><button type="button" data-t="141.0"><span>2:21</span> Searching and the A to Z list</button></li>
+                    <li><button type="button" data-t="221.3"><span>3:41</span> The A to Z of Placenames</button></li>
+                    <li><button type="button" data-t="264.1"><span>4:24</span> Trails, patterns and the archive</button></li>
+                    <li><button type="button" data-t="290.0"><span>4:50</span> Phones, About and Terms</button></li>
+                    <li><button type="button" data-t="306.1"><span>5:06</span> Closing</button></li>
+                </ol>
+                <p class="tour-links"><a href="la-tutorial-transcript.txt">Read the transcript</a></p>
+            </section>
             </div>
             <div class="edition">
                 <div class="tally">
@@ -6780,29 +6805,6 @@ details.pf .prof {
 
     <div class="wrap site-footer-wrap">
         <footer class="site-footer">
-            <section class="about tour" id="tour" aria-labelledby="tourH">
-                <h2 id="tourH">How to Use This Site</h2>
-                <p>This guided tour shows each part of the site in about five minutes. It covers the map, search, the A to Z of Places, the A to Z of Placenames, trails, patterns, the archive and the phone layout. Captions are on by default. Use the chapter list to skip to one part.</p>
-                <div class="tour-box">
-                    <video id="tourVid" controls preload="none" playsinline poster="la-tutorial-poster.jpg" aria-describedby="tourH">
-                        <source src="la-tutorial.mp4" type="video/mp4">
-                        <track kind="captions" src="la-tutorial.en.vtt" srclang="en" label="English" default>
-                        <track kind="chapters" src="la-tutorial.chapters.vtt" srclang="en" label="Chapters">
-                    </video>
-                    <p class="tour-alt" id="tourAlt" hidden>The video plays on the main site: <a href="https://neverlatenate.github.io/la/#tour" target="_blank" rel="noopener">neverlatenate.github.io/la</a>.</p>
-                </div>
-                <ol class="tour-ch" aria-label="Chapters">
-                    <li><button type="button" data-t="0.0"><span>0:00</span> Title</button></li>
-                    <li><button type="button" data-t="6.2"><span>0:06</span> The opening screen</button></li>
-                    <li><button type="button" data-t="55.3"><span>0:55</span> The map</button></li>
-                    <li><button type="button" data-t="141.0"><span>2:21</span> Searching and the A to Z list</button></li>
-                    <li><button type="button" data-t="221.3"><span>3:41</span> The A to Z of Placenames</button></li>
-                    <li><button type="button" data-t="264.1"><span>4:24</span> Trails, patterns and the archive</button></li>
-                    <li><button type="button" data-t="290.0"><span>4:50</span> Phones, About and Terms</button></li>
-                    <li><button type="button" data-t="306.1"><span>5:06</span> Closing</button></li>
-                </ol>
-                <p class="tour-links"><a href="la-tutorial-transcript.txt">Read the transcript</a></p>
-            </section>
             <section class="about" id="about" aria-labelledby="aboutH">
                 <div class="about-intro">
                     <h2 id="aboutH">About</h2>
