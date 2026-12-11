@@ -1,11 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-.tour{margin:1.5rem 0 0;text-align:left}
-.tour h2{font:800 1rem/1.2 Overpass,Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 .4rem}
-.tour>p{font-size:.92rem;line-height:1.5;margin:0 0 .5rem;max-width:62ch}
-.tour-box{max-width:none;margin:.75rem 0}
-header.cover{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"title" "edition"!important;align-items:start!important}
-.tour-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0F6440;border:3px solid #0F6440;border-radius:10px}
-</style></head><body>
 <!doctype html>
 <html lang="en">
 
@@ -6320,6 +6312,45 @@ details.pf .prof {
     content-visibility: auto;
     contain-intrinsic-size: auto 1200px;
 }
+
+/* Release 1: tutorial, accessible reading and responsive controls */
+.tour{margin:1rem 0 0;text-align:left;max-width:62rem}
+.tour h2{font:800 1rem/1.3 var(--display);margin:0}
+.tour details{border:2px solid var(--frame);border-radius:8px;background:var(--card);padding:10px 14px}
+.tour summary{cursor:pointer;font:700 1rem/1.4 var(--display);min-height:44px;padding-block:10px;overflow-wrap:anywhere}
+.tour summary:hover{color:var(--accent)}
+.tour details>p,.tour details>ol{max-width:72ch}
+.tour-box{max-width:48rem;margin:.75rem 0}
+.tour-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--sign);border:2px solid var(--frame);border-radius:8px}
+.tour a,.reading-note a,.load-more a{color:var(--accent);text-underline-offset:3px}
+.reading-note,.load-more,.data-warning{padding:12px 14px;margin:12px auto;border:2px solid var(--border-ui);border-radius:8px;background:var(--card);overflow-wrap:anywhere}
+.reading-note p,.load-more p,.data-warning p{margin:0 0 8px}
+#viewPlaces.is-map #autoLoadLabel{display:none}
+#autoLoadLabel{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+#autoLoad{width:24px;height:24px;flex:0 0 auto}
+.load-more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start}
+.load-more p{flex-basis:100%}
+.load-more button,.map-pan-controls button,.letter-jump select{font:700 .9rem/1.3 var(--display);color:var(--ink);background:var(--card);border:2px solid var(--border-ui);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+.load-more button:hover,.map-pan-controls button:hover{background:var(--accent-wash);color:var(--accent)}
+.map-pan-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:.85rem}
+.map-pan-controls button{min-width:44px}
+.letter-jump{display:none;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem}
+.letter-jump select{max-width:100%}
+.rail{scrollbar-width:thin;scrollbar-color:var(--border-ui) var(--surface)}
+.rail::-webkit-scrollbar{display:block;height:7px}
+.rail::-webkit-scrollbar-thumb{background:var(--border-ui);border-radius:4px}
+@media(max-width:767px){
+  #viewPlaces:not(.is-map) .letter-jump{display:flex}
+  #mapBox:not(.mfull){height:clamp(290px,52dvh,460px)}
+  #mapBox:not(.mfull) canvas{touch-action:pan-y pinch-zoom}
+  #viewPlaces .chip .chip-v{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .onpage a,.flick-pause,.status button{min-height:44px}
+  .util .in{gap:8px;flex-wrap:wrap}
+  .util a{white-space:normal;min-height:44px;overflow-wrap:anywhere}
+  .util button{min-height:44px;white-space:normal}
+}
+@media(max-width:360px){.util{display:none!important}body.util-on{--utilh:0px}}
+@media(prefers-reduced-motion:reduce){.tour *{scroll-behavior:auto!important}}
     </style>
 </head>
 
@@ -6348,7 +6379,8 @@ details.pf .prof {
                 </div>
                 <p class="by">Compiled by Nate Schulman with Antigravity, Claude &amp; Gemini</p>
                 <section class="tour" id="tour" aria-labelledby="tourH">
-                <h2 id="tourH">How to Use This Site</h2>
+                <h2 id="tourH" class="sr">How to Use This Site</h2>
+                <details id="tourDetails"><summary>How to use this site · optional tour</summary>
                 <p>This guided tour shows each part of the site in about five minutes. It covers the map, search, the A to Z of Places, the A to Z of Placenames, trails, patterns, the archive and the phone layout.</p>
                 <div class="tour-box">
                     <video id="tourVid" controls preload="none" playsinline poster="la-tutorial-poster.jpg" aria-describedby="tourH">
@@ -6356,9 +6388,13 @@ details.pf .prof {
                         <track kind="captions" src="la-tutorial.en.vtt" srclang="en" label="English" default>
                         <track kind="chapters" src="la-tutorial.chapters.vtt" srclang="en" label="Chapters">
                     </video>
-                    <p class="tour-alt" id="tourAlt" hidden>The video plays on the main site: <a href="https://neverlatenate.github.io/la/#tour" target="_blank" rel="noopener">neverlatenate.github.io/la</a>.</p>
+                    <p class="tour-alt" id="tourAlt" role="status" hidden>The tutorial video is unavailable in this copy. Use the written steps below, or try the <a href="https://neverlatenate.github.io/la/#tour">published tutorial</a>.</p>
                 </div>
-                <p class="tour-links"><a href="la-tutorial-transcript.txt">Read the transcript</a></p>
+                <p class="tour-links"><a href="la-tutorial-transcript.txt">Read the video transcript (companion file)</a></p>
+                <h3>Quick written guide</h3>
+                <ol><li>Choose Map &amp; A to Z of Places to explore individual places, or Placenames to browse cities, neighborhoods and districts.</li><li>Search by name, address, area or terms in the descriptions. Combine filters and use Reset to start again.</li><li>Choose List for text entries. Jump to a letter or load more results; use the complete text directory for browser Find across every place.</li><li>On the map, use zoom, pan or fit controls and select a marker. On a phone, use full screen for map gestures, or use the visible direction buttons without dragging.</li><li>Explore curated trails, geographical patterns and the archive below the finder. Bookmarks are saved in this browser when storage is available.</li></ol>
+                <p>Check current access and opening information before visiting. Private residences are not invitations to enter.</p>
+                </details>
             </section>
             </div>
             <div class="edition">
@@ -6385,12 +6421,15 @@ details.pf .prof {
         </nav>
         <nav class="onpage places-only" aria-label="On this page"><span>On this page</span><a href="#map">Map</a><a
                 href="#shelfTrails">Trails</a><a href="#shelfDots">Patterns</a><a href="#shelfArchive">Archive</a><a
-                href="#tour">Tour</a><a
+                href="#tour">Tour</a><a href="la-text-directory.html">Text directory</a><a
                 href="#about">About</a>
         </nav>
     </div>
 
-    <main id="mainContent">
+    <main id="mainContent" tabindex="-1">
+        <div class="wrap"><p class="data-warning" id="storageNote" hidden>Browser storage is unavailable. Bookmark changes may not survive a reload.</p><p id="dataWarning" class="data-warning" role="alert" hidden></p>
+        <noscript><p class="data-warning">The interactive map and filters require JavaScript. Read the <a href="la-text-directory.html">complete text directory</a> without JavaScript.</p></noscript>
+        </div>
         <div id="viewPlaces" class="is-map">
             <div class="finder" id="partTwo" role="search" aria-label="Search places">
                 <div class="wrap">
@@ -6441,6 +6480,7 @@ details.pf .prof {
                         </div>
                     </div>
                     <nav class="rail" id="rail" aria-label="Jump to letter in Places"></nav>
+                    <label class="letter-jump" for="letterJump">Jump to letter <select id="letterJump"><option value="">Choose a letter</option></select></label>
                     <div class="chips" id="chips" hidden></div>
                     <div class="status"><span><span id="count" aria-live="polite"></span><span
                                 class="list-kbd-hint"><span>Press <kbd>j</kbd>/<kbd>k</kbd> to step
@@ -6510,8 +6550,7 @@ details.pf .prof {
                             aria-controls="mSide"><span id="mSheetOpenTxt">Filters &amp; status
                                 legend</span><small>Open &uarr;</small></button>
                         <div class="msheet-backdrop" id="mSheetBackdrop" hidden></div>
-                        <div role="region" aria-label="Map explorer" class="mside" id="mSide" data-state="browse" data-sheet="collapsed"
-                            aria-label="Map explorer">
+                        <div role="region" aria-label="Map explorer" class="mside" id="mSide" data-state="browse" data-sheet="collapsed">
                             <div class="msheet-bar" id="mSheetBar" role="button" tabindex="0"
                                 aria-labelledby="mSheetTitle mSheetHint" aria-expanded="false">
                                 <span class="msheet-pill" aria-hidden="true"></span>
@@ -6637,6 +6676,12 @@ details.pf .prof {
                             </div>
                         </div>
                     </div>
+                    <div class="map-pan-controls" role="group" aria-label="Pan main map without dragging"><span>Move map:</span>
+                        <button type="button" data-main-pan="0,-1" aria-label="Pan map north">↑</button>
+                        <button type="button" data-main-pan="-1,0" aria-label="Pan map west">←</button>
+                        <button type="button" data-main-pan="1,0" aria-label="Pan map east">→</button>
+                        <button type="button" data-main-pan="0,1" aria-label="Pan map south">↓</button>
+                    </div>
                     <p class="sr" id="mSay" aria-live="polite"></p>
                 </div>
             </section>
@@ -6657,13 +6702,14 @@ details.pf .prof {
                                 or an area where there is no street number.</li>
                             <li><span class="tag st gone">Closed</span><wbr><span
                                     class="tag st shift">Renamed</span><wbr><span class="tag st maybe">Probably
-                                    closed</span> tell you the current status of the place.</li>
+                                    closed</span> record a known status of the place. An absent label does not confirm that it is open or unchanged.</li>
                         </ol>
                     </div>
                 </section>
             </div>
 
             <div class="wrap">
+                <div class="reading-note"><p><a href="la-text-directory.html">Complete text directory (all places and placename lists)</a> · no JavaScript required. Browser Find works across the entire directory.</p><label id="autoLoadLabel"><input type="checkbox" id="autoLoad"> Automatically load more places while scrolling</label></div>
                 <div id="book" tabindex="-1" hidden></div>
             </div>
         </div>
@@ -6674,7 +6720,7 @@ details.pf .prof {
                     <div class="shelf-hd">
                         <div>
                             <h2 id="trailsH">Curated Trails</h2>
-                            <p>Multi-stop geographic routes assembled from geocoded entries across L.A. County.</p>
+                            <p>Multi-stop geographic routes assembled from geocoded entries across L.A. County. Some stops are private residences or former sites; view from public areas only and verify access before visiting.</p>
                         </div>
                     </div>
                     <div class="trail-row" id="trailRow" role="list"></div>
@@ -6684,7 +6730,7 @@ details.pf .prof {
                     <div class="shelf-hd">
                         <div>
                             <h2 id="dotsH">Where places gather</h2>
-                            <p id="dotsSub">Each green marker is one place with a street address, drawn over the
+                            <p id="dotsSub">Each marker is one place with a street address, drawn over the
                                 county’s cities and neighborhoods.</p>
                         </div>
                     </div>
@@ -6796,7 +6842,7 @@ details.pf .prof {
                 <div class="about-intro">
                     <h2 id="aboutH">About</h2>
                     <p><strong><cite>L.A. Lasts A Lifetime: Los Angeles County from Acton to Zuma</cite></strong> is an
-                        independent digital gazetteer, cartographic index, and architectural archive documenting 6,107
+                        independent digital gazetteer, cartographic index, and architectural archive documenting 6,363
                         places and 151 historic districts across all 88 incorporated cities and unincorporated
                         communities of Los Angeles County.</p>
                     <p>Los Angeles is often misread as a city without memory, defined exclusively by Hollywood,
@@ -6812,7 +6858,7 @@ details.pf .prof {
                         typographic clarity with street-level geographic precision. Part One is also arranged
                         geographically in a printable companion, the <a data-pdf href="la_regional_directory.pdf"
                             target="_blank" rel="noopener" download="la_regional_directory.pdf"><cite>Regional Directory
-                                of Los Angeles County</cite></a>, an ten-page PDF designed for field reference.</p>
+                                of Los Angeles County</cite></a>, a ten-page PDF designed for field reference.</p>
                 </div>
             </section>
             <section class="about-method" id="methodology" aria-labelledby="methodH">
@@ -7026,12 +7072,22 @@ details.pf .prof {
             function parseJsonScript(id, fallback) {
                 try {
                     const el = document.getElementById(id);
-                    return el ? JSON.parse(el.textContent) : fallback;
-                } catch (_) {
+                    if (!el) throw new Error('Missing dataset');
+                    const value = JSON.parse(el.textContent);
+                    if (id === 'data' && (!Array.isArray(value) || !value.length || value.some(x => !x || typeof x.id !== 'string' || typeof x.n !== 'string'))) throw new Error('Invalid places dataset');
+                    if (id === 'geo' && (!value || typeof value.p !== 'object' || !value.p)) throw new Error('Invalid map dataset');
+                    if (id === 'areas' && (!value || !Array.isArray(value.lists))) throw new Error('Invalid placenames dataset');
+                    return value;
+                } catch (err) {
+                    const warning = document.getElementById('dataWarning');
+                    warning.hidden = false;
+                    warning.textContent += (warning.textContent ? ' ' : '') + ({data:'Places',geo:'Map',areas:'Placenames'}[id] || id) + ' could not be loaded. Try reloading or use the complete text directory.';
+                    console.error('Dataset unavailable:', id, err);
                     return fallback;
                 }
             }
             const D = parseJsonScript('data', []);
+            if (!D.length) return;
             const GEO = parseJsonScript('geo', { p: {}, l: [] }) || { p: {}, l: [] };
             const $ = id => document.getElementById(id);
             const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -7510,7 +7566,7 @@ details.pf .prof {
                     }
                 }
                 const sub = $('dotsSub');
-                if (sub) sub.textContent = dotCat ? `${fmt(dotOn.length)} ${dotCat} places on the map. Click a dot to read its entry, or pick another kind of place.` : `Each blue dot is one of ${fmt(MP.length)} mapped places. Pick a kind of place to see where it clusters; click a dot to read its entry.`;
+                if (sub) sub.textContent = dotCat ? `${fmt(dotOn.length)} ${dotCat} places on the map. Click a dot to read its entry, or pick another kind of place.` : `Each marker represents one of ${fmt(MP.length)} mapped places. Pick a kind of place to see where it clusters; click a dot to read its entry.`;
             }
             requestAnimationFrame(() => requestAnimationFrame(drawDotMap));
             let dotT = 0; addEventListener('resize', () => { clearTimeout(dotT); dotT = setTimeout(drawDotMap, 150); });
@@ -7525,7 +7581,7 @@ details.pf .prof {
                 if (Array.isArray(parsed)) parsed.forEach(id => { if (byId[id]) savedIds.add(id); });
             } catch (_) { }
             function persistSaved() {
-                try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedIds])); } catch (_) { }
+                try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedIds])); return true; } catch (_) { return false; }
             }
             function syncSaveUI() {
                 document.querySelectorAll('[data-save-id]').forEach(btn => {
@@ -7549,17 +7605,20 @@ details.pf .prof {
                 if (!byId[id]) return;
                 const adding = !savedIds.has(id);
                 if (adding) savedIds.add(id); else savedIds.delete(id);
-                persistSaved();
+                const persisted = persistSaved();
+                const wasSavedOnly = state.savedOnly;
                 if (state.savedOnly && !savedIds.size) state.savedOnly = false;
                 syncSaveUI();
-                announce((adding ? 'Saved ' : 'Removed bookmark for ') + byId[id].n + '.');
-                if (state.savedOnly) render({ keepCam: true });
+                if (wasSavedOnly) render({ keepCam: true });
+                announce((adding ? 'Saved ' : 'Removed bookmark for ') + byId[id].n + '.' + (persisted ? '' : ' Browser storage is unavailable; this change is for this session only.'));
+                const note = $('storageNote');
+                if (note) note.hidden = persisted;
             }
 
             // ---- Places Letter Rail & Filter State
             $('rail').innerHTML = LETTERS.filter(l => l !== '#' || D.some(x => x.s === '#')).map(l => `<a href="#${l === '#' ? 'num' : l}" data-l="${l}">${l}</a>`).join('');
 
-            const MC_SHORT = ['No change', 'Renamed / moved', 'Closed'];
+            const MC_SHORT = ['No change noted', 'Renamed / moved', 'Closed'];
             const state = {
                 q: '', area: '', areaSet: null, areaSetLabel: '',
                 mc: new Set([0, 1, 2]), cats: new Set(CAT_KEYS),
@@ -7755,7 +7814,7 @@ details.pf .prof {
                     const areaLbl = x.areaTitle || titleArea(x.h);
                     btns.push(`<button type="button" class="pivot-btn" data-pivot="area" data-val="${esc(x.h)}">More in ${esc(areaLbl)}</button>`);
                 }
-                const stName = MC_SHORT[x.mc] || 'No change';
+                const stName = MC_SHORT[x.mc] || 'No change noted';
                 btns.push(`<button type="button" class="pivot-btn" data-pivot="status" data-val="${x.mc}" title="Filter to places with status: ${esc(stName)}">Status: ${esc(stName)}</button>`);
                 if (x._styles && x._styles.size > 0) {
                     const firstKey = [...x._styles][0];
@@ -7843,8 +7902,8 @@ details.pf .prof {
                 if (e.target.closest('#clear2')) clear();
             });
             const KBD_KEY = 'la_list_kbd_v1';
-            let listKbdOn = true;
-            try { if (localStorage.getItem(KBD_KEY) === '0') listKbdOn = false; } catch (_) { }
+            let listKbdOn = false;
+            try { listKbdOn = localStorage.getItem(KBD_KEY) === '1'; } catch (_) { }
             function syncKbdToggle() {
                 const b = $('kbdToggle'); if (!b) return;
                 b.setAttribute('aria-pressed', String(listKbdOn));
@@ -7870,10 +7929,29 @@ details.pf .prof {
                 else if (e.key === 'Escape' && activeBookEl) { clearListCursor(); e.preventDefault(); }
             });
             const sentinel = document.createElement('div');
-            sentinel.id = 'sentinel'; sentinel.setAttribute('aria-hidden', 'true');
-            const io = ('IntersectionObserver' in window)
-                ? new IntersectionObserver(es => { if (!mapOn && es.some(e => e.isIntersecting)) renderMore(PAGE); }, { rootMargin: '900px 0px' })
-                : null;
+            sentinel.id = 'sentinel'; sentinel.className = 'load-more';
+            sentinel.innerHTML = '<p id="loadProgress"></p><button type="button" id="loadMore">Load 50 more places</button><button type="button" id="loadAll">Load all matching places</button>';
+            // Manual loading is the default; the original infinite-scroll behavior remains opt-in.
+            const autoLoad = $('autoLoad');
+            const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => {
+                if (autoLoad.checked && !mapOn && es.some(e => e.isIntersecting)) renderMore(PAGE);
+            }, {rootMargin:'300px 0px'}) : null;
+            autoLoad.disabled = !io;
+            autoLoad.addEventListener('change', () => {
+                if (!io) return;
+                if (autoLoad.checked && !mapOn && shown < tokens.length) io.observe(sentinel);
+                else io.unobserve(sentinel);
+            });
+            function loadNext(all) {
+                const next = tokens.slice(shown).find(t => t.t === 'e');
+                if (!next) return;
+                renderMore(all ? tokens.length : PAGE);
+                const el = document.getElementById('pl-' + (next.x.no || next.x.id));
+                if (el) { el.tabIndex = -1; el.focus({preventScroll:true}); el.scrollIntoView({block:'start',behavior:'instant'}); }
+                announce(sentinel.querySelector('#loadProgress').textContent);
+            }
+            sentinel.querySelector('#loadMore').addEventListener('click', () => loadNext(false));
+            sentinel.querySelector('#loadAll').addEventListener('click', () => loadNext(true));
             function renderMore(k) {
                 const book = $('book');
                 const frag = document.createDocumentFragment();
@@ -7905,7 +7983,11 @@ details.pf .prof {
                 }
                 flushSpread();
                 if (frag.childNodes.length) book.insertBefore(frag, sentinel);
-                if (io) { if (shown < tokens.length) io.observe(sentinel); else io.unobserve(sentinel); }
+                const loaded = shown - tokens.slice(0, shown).filter(t => t.t === 'h').length;
+                sentinel.querySelector('#loadProgress').textContent = `Loaded ${fmt(loaded)} of ${fmt(entryTokens.length)} matching places.`;
+                sentinel.querySelector('#loadMore').hidden = shown >= tokens.length;
+                sentinel.querySelector('#loadAll').hidden = shown >= tokens.length;
+                if (io) { if (autoLoad.checked && shown < tokens.length) io.observe(sentinel); else io.unobserve(sentinel); }
             }
             function flushBookDOM() {
                 if (!bookDirty) return;
@@ -7939,6 +8021,12 @@ details.pf .prof {
                 if (disabled) a.setAttribute('tabindex', '-1');
                 else a.removeAttribute('tabindex');
             }
+            const jumpSelect = $('letterJump');
+            jumpSelect.addEventListener('change', () => {
+                const link = [...$('rail').querySelectorAll('a')].find(a => a.dataset.l === jumpSelect.value);
+                if (link) link.click();
+                jumpSelect.value = '';
+            });
             $('rail').addEventListener('click', e => {
                 const a = e.target.closest('a');
                 if (!a) return;
@@ -7947,6 +8035,7 @@ details.pf .prof {
                 e.preventDefault();
                 if (!ensureLetter(l)) return;
                 const el = document.getElementById(id); if (!el) return;
+                const heading = el.querySelector('h2'); if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
                 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
                 window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - stick()), behavior: reduce ? 'auto' : 'smooth' });
                 try { history.replaceState(null, '', '#' + id); } catch (_) { }
@@ -7986,6 +8075,8 @@ details.pf .prof {
                 bookDirty = true;
                 if (!mapOn) flushBookDOM();
                 document.querySelectorAll('#rail a').forEach(a => setRailLinkDisabled(a, !groups[a.dataset.l]));
+                jumpSelect.replaceChildren(new Option('Choose a letter', ''));
+                LETTERS.filter(l => groups[l]).forEach(l => jumpSelect.add(new Option(l, l)));
                 const filtered = isFiltered();
                 $('viewPlaces').classList.toggle('is-filtered', filtered);
                 const qNorm = norm(state.q);
@@ -10248,6 +10339,7 @@ details.pf .prof {
                     } else return;
                     e.preventDefault();
                 });
+                document.querySelectorAll('[data-main-pan]').forEach(b => b.addEventListener('click', () => { const [dx,dy] = b.dataset.mainPan.split(',').map(Number); panBy(dx * .22, dy * .22, true); }));
                 o.zin.addEventListener('click', () => zoomAt(mW / 2, mH / 2, 1.8, true, true));
                 o.zout.addEventListener('click', () => zoomAt(mW / 2, mH / 2, 1 / 1.8, true, true));
                 o.fit.addEventListener('click', () => { mUser = false; goCam(home(), true); say.textContent = 'Fit map to all shown places.'; });
@@ -10526,14 +10618,23 @@ details.pf .prof {
         })();
     </script>
 
+    <script>
+    (() => {
+        const video = document.getElementById('tourVid');
+        const alt = document.getElementById('tourAlt');
+        const details = document.getElementById('tourDetails');
+        const fail = () => { alt.hidden = false; };
+        video.addEventListener('error', fail);
+        video.querySelector('source').addEventListener('error', fail);
+        video.addEventListener('loadedmetadata', () => { alt.hidden = true; });
+        if (video.error) fail();
+        function openTour() { if (location.hash === '#tour') details.open = true; }
+        window.addEventListener('hashchange', openTour); openTour();
+        document.querySelectorAll('a[href="#tour"]').forEach(a => a.addEventListener('click', () => { details.open = true; }));
+    })();
+    </script>
     <!-- Visitor counts (GoatCounter): loads last, after the page is ready -->
     <script data-goatcounter="https://losangeleslastslifetime.goatcounter.com/count" async
         src="https://gc.zgo.at/count.js"></script>
 </body>
-
 </html>
-
-<script>(()=>{const v=document.getElementById('tourVid');if(!v)return;const alt=document.getElementById('tourAlt');
-const fail=()=>{alt.hidden=false};v.querySelector('source').addEventListener('error',fail);
-if(location.hostname.endsWith('claude.ai')||location.protocol==='blob:'||location.hostname.indexOf('claudeusercontent')>-1)fail();})();</script>
-</body></html>
