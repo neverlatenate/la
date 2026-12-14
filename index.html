@@ -6506,6 +6506,63 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #peekDeck .mradius-clear:not(:disabled){flex:1 0 100%}
 #peekDeck .peek-nav button:disabled{opacity:1;color:#59625b;background:#eee;border-color:#888}
 }
+</style><style>.basin{width:100%;height:auto;display:block}
+#browseLA,.jumpStory{font:700 16px var(--sans);color:#07573c;background:none;border:none;min-height:44px;cursor:pointer;padding:0 2px}
+#browseLA{display:flex;align-items:center;gap:6px}
+#browseLA:hover,.jumpStory:hover{text-decoration:underline}
+.jumpStory{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:768px){
+.cover-wrap .cover{padding:22px 0;grid-template-columns:34% 1fr;gap:4%}
+.cover .bigsign{padding:20px 7% 16px;box-shadow:0 4px 0 #0e3829}
+.intro16{position:relative;isolation:isolate}
+.intro16>.basin{position:absolute;right:0;bottom:55px;width:69%;z-index:-1}
+.intro16 .heading16{font-size:clamp(32px,3.7vw,62px);padding-bottom:0;line-height:1}
+.intro16 .kicker16{letter-spacing:.1em;font-size:clamp(12px,1vw,16px)}
+.intro16 .by{display:none}
+.intro16 .rooms-wrap{margin-top:clamp(65px,6vw,110px);height:55px;justify-content:space-between;gap:14px;padding:0;border-color:#164536}
+.intro16 .parts{gap:clamp(12px,3vw,54px)}
+.cover-wrap .intro16 .rooms-wrap :is(a,summary,#browseLA){font-size:clamp(15px,1.35vw,19px)}
+#more16 nav a{font-size:15px}
+.mobileCredit{display:block}
+}
+@media(max-width:767px){
+.intro16>.basin{display:none}
+.cover-wrap .intro16 .rooms-wrap,.intro16 .parts{gap:clamp(10px,4vw,26px)}
+.intro16 .parts a,#browseLA,#more16 summary{font-size:clamp(13px,3.8vw,16px)}
+#browseLA svg{display:none}
+}
+#guideLA{width:min(620px,96vw);max-width:96vw;max-height:92dvh;margin:auto;padding:0;color:#123e30;background:#fffcf4;border:1px solid #204835;border-radius:18px;box-shadow:0 20px 80px #00191166;font:16px/1.55 var(--sans)}
+#guideLA[open]{display:flex;flex-direction:column}
+#guideLA::backdrop{background:#062c23a6;backdrop-filter:blur(4px)}
+.guideShowing{overflow:hidden}
+#guideLA header{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#0b5b40;color:white;padding:7px 18px;font:700 14px var(--sans)}
+#guideLA button{min-height:44px;cursor:pointer;font-family:var(--sans);font-weight:700}
+#guideLA header button{border:0;background:none;color:white;font-size:16px}
+#guideLA header button:last-child{margin-left:auto}
+#guideBody{padding:clamp(16px,4vw,30px);overflow:auto;overscroll-behavior:contain}
+#guideBody h2{font:800 clamp(26px,5vw,40px)/1.06 var(--sign-font);letter-spacing:-.025em;margin:6px 0 16px;outline:none!important;box-shadow:none!important}
+#guideBody h3{font:700 20px var(--sans);margin:24px 0 10px}
+#guideBody p{margin:12px 0}
+#guideBody :is(.laActions button,.laPrimary){font-size:15px;padding:10px 14px;border:1px solid #0b5b40;border-radius:8px;background:none;color:#0b5b40}
+#guideBody .laActions{display:flex;flex-wrap:wrap;gap:8px}
+#guideBody .laActions button:first-child,#guideBody .laPrimary,#guideBody button[aria-pressed=true]{background:#0b5b40;color:white}
+.laRow,#quickLA [role=option]{border:none;border-top:1px solid #ced7cb;background:none;text-align:left;font:600 16px/1.35 var(--sans);width:100%;color:#163c30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 5px;cursor:pointer}
+#quickLA [role=option]{display:block;padding:10px 14px}
+#quickLA [aria-selected=true],#quickLA [role=option]:hover,.laRow:hover{background:#e3efe5}
+#guideBody small,#quickLA small{display:block;color:#4d6259;font:500 13px/1.5 var(--sans);margin-top:3px}
+#quickLA{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;background:#fffef8;border-radius:12px;border:1px solid #356450;max-height:min(45dvh,410px);overflow:auto;box-shadow:0 15px 45px #10261533;overscroll-behavior:contain}
+#viewPlaces .search:has(#quickLA:not([hidden])){z-index:45}
+#guideBody>.basin{margin-bottom:19px}
+@media(max-width:500px){#guideLA{max-height:95dvh}#guideLA header{padding:5px 12px}#guideBody .laActions button{font-size:14px;padding:8px 10px}}
+@media(forced-colors:active){#quickLA [aria-selected=true]{outline:3px solid Highlight;outline-offset:-4px}}
+@media(min-width:768px){.intro16>.basin{width:60%;max-height:94px;object-fit:contain;object-position:bottom right}}
+#decoLA{display:block;width:100%;text-align:left;padding:14px;background:#103e34;color:#fffae9;border:none;border-radius:9px;position:relative;overflow:hidden;cursor:pointer;margin:12px 0}
+#decoLA svg{position:absolute;right:0;bottom:0;height:100%;width:31%}
+#decoLA strong,#decoLA small{display:block;max-width:69%}
+#decoLA strong{font:750 20px/1.1 var(--sans);margin:6px 0}
+#decoLA small{color:#ffda9b;font:bold 12px monospace;letter-spacing:.05em}
+#decoLA:hover strong{text-decoration:underline}
+@media(max-width:767px){#decoLA{display:none}}
 </style></head>
 
 <body>
@@ -6530,7 +6587,22 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                             </svg></span></p>
                 </div>
                 
-<div class="intro16">
+<div class="intro16"><svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<circle cx="532" cy="75" r="63" fill="#f6b55f"/>
+<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>
+<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>
+<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>
+<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>
+<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>
+<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>
+<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>
+<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>
+<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>
+<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>
+<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>
+<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>
+</svg>
+
 <p class="kicker16">An A–Z of Los Angeles County</p>
 <p class="heading16"><b id="tallyN">6,362</b> places</p>
 <p class="by">Compiled by Nate Schulman with Antigravity, Claude &amp; Gemini</p>
@@ -6540,14 +6612,14 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 <a id="toPlaces" href="#map" aria-current="page">Places</a>
 <a id="toAreas" href="#areas">Placenames</a>
 </nav>
-<details id="more16"><summary>More</summary>
+<button id="browseLA" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" fill="none" stroke-width="2"/><path fill="currentColor" d="M6 18l4-8 8-4-4 8z"/></svg>Explore</button><details id="more16"><summary>More</summary>
 <nav aria-label="More options">
 <button id="flick" type="button">Surprise me</button>
 <a href="#shelfTrails">Trails</a><a href="#shelfDots">Patterns</a><a href="#shelfArchive">Archive</a>
 <a href="la-text-directory.html">Text directory</a><a href="#tour">Guided tour</a><a href="#about">About</a>
 </nav></details>
 </div></div></div></header>
-<main id="mainContent" tabindex="-1">
+<dialog id="guideLA" aria-label="Explore Los Angeles"><header><button id="guideBack" hidden>← Back</button>L.A. Lasts A Lifetime<button id="guideExit">Close ×</button></header><div id="guideBody"></div></dialog><main id="mainContent" tabindex="-1">
         <div class="wrap"><p class="data-warning" id="storageNote" hidden>Browser storage is unavailable. Bookmark changes may not survive a reload.</p><p id="dataWarning" class="data-warning" role="alert" hidden></p>
         <noscript><p class="data-warning">The interactive map and filters require JavaScript. Read the <a href="la-text-directory.html">complete text directory</a> without JavaScript.</p></noscript>
         </div>
@@ -6555,14 +6627,13 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             <div class="finder" id="partTwo" role="search" aria-label="Search places">
                 <div class="wrap">
                     <div class="controls">
-                        <label class="search" for="q"><span class="sr">Search places</span>
+                        <div class="search"><label for="q"><span class="sr">Search places</span>
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="11" cy="11" r="7"></circle>
                                 <path d="M20 20l-4-4"></path>
                             </svg>
-                            <input id="q" type="search" placeholder="Search places or streets"
-                                autocomplete="off">
-                        </label>
+                            <input id="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickLA" type="search" placeholder="Search places or streets"
+                                autocomplete="off"></label><div id="quickLA" role="listbox" aria-label="Quick matches across all places" hidden></div></div>
                         <div class="combo" id="areaCombo"><input id="areaBox" type="text" role="combobox"
                                 aria-expanded="false" aria-controls="areaList" aria-autocomplete="list"
                                 aria-label="Neighborhood or city" placeholder="All areas" autocomplete="off"
@@ -7972,7 +8043,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 if (x.w || x.t) h += `<p class="w">${x.t ? `<span class="tag st ${TONE[x.t] || ''}">${esc(x.t)}</span>` : ''}${esc(x.w || '')}</p>`;
                 if (Array.isArray(x.th) && x.th[0]) h += `<p class="then"><a href="${esc(x.th[0])}" target="_blank" rel="noopener noreferrer">See it then<span class="ext" aria-hidden="true">↗</span></a><span>${esc(x.th[1] || '')} · Martin Turnbull</span></p>`;
                 if (x.c) h += `<p class="v"><b>${esc(x.c)}</b></p>`;
-                h += buildPivotsHtml(x);
+                h += buildPivotsHtml(x); if(hasCoords(x))h+=`<button type="button" class="jumpStory" data-guideplace="${esc(x.id)}">Explore nearby →</button>`;
                 return h + `</article>`;
             }
 
@@ -10796,7 +10867,89 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
             if (!hadStateHash) route();
             markPart();
             // Pre-parse #areas metadata lazily during idle time so #areaBox grouping is instant on first focus
-            if (typeof requestIdleCallback === 'function') requestIdleCallback(() => ensureAreas(), { timeout: 2500 });
+            {
+ const dlg=$('guideLA'), body=$('guideBody'), input=$('q'), results=$('quickLA'), launch=$('browseLA');
+ let stack=[],active=-1,items=[];
+ const clean=s=>norm(s).replace(/['’‘.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const indexLA=D.map(x=>[x,clean(x.n),clean((x.aka||[]).join(' ')),clean(x.a)]);
+ const title=x=>esc(x.n);
+ const row=(x,sub='')=>'<button type="button" class="laRow" data-open="'+esc(x.id)+'"><span><strong>'+title(x)+'</strong><small>'+esc(x.areaTitle)+' · '+esc(sub||x.c)+'</small></span><span aria-hidden="true">↗</span></button>';
+ function guide(id='start',back=false){
+ if(!dlg.open){stack=[];dlg.showModal();document.documentElement.classList.add('guideShowing')}
+ if(!back)stack.push(id);
+ $('guideBack').hidden=stack.length<2;
+ const x=byId[id];
+ let h='';
+ if(id==='start'){
+ h='<svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">\n<circle cx="532" cy="75" r="63" fill="#f6b55f"/>\n<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>\n<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>\n<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>\n<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>\n<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>\n<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>\n<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>\n<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>\n<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>\n<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>\n<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>\n<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>\n</svg>\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
+ }else if(id==='saved'){
+ h='<h2>Saved places</h2><p>Bookmarks stay in this browser.</p>'+([...savedIds].map(i=>byId[i]).filter(Boolean).reverse().map(x=>row(x)).join('')||'<p>Use the bookmark on a place to keep it here.</p><button class="laPrimary" data-random>Discover a place</button>')
+ }else if(id.startsWith('route:')){
+ const j=Number(id.slice(6)),t=CURATED_TRAILS[j];
+ h='<h2>'+esc(t.title)+'</h2><p>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi in straight lines. Check access before visiting.</p><button class="laPrimary" data-load="'+j+'">Show trail on map →</button><h3>On this trail</h3>'+t.stops.map(x=>row(x)).join('')
+ }else if(x){
+ const near=hasCoords(x)?D.filter(y=>hasCoords(y)&&y!==x).map(y=>[y,haversineMi(x,y)]).filter(v=>v[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,6):[];
+ h='<small>'+esc(x.areaTitle)+' · '+esc(x.c)+'</small><h2>'+title(x)+'</h2><div class="laActions">'+(hasCoords(x)?'<button data-showmap>Show on map</button>':'')+'<button data-mark aria-pressed="'+savedIds.has(id)+'">'+(savedIds.has(id)?'Saved ✓':'Save place')+'</button><button data-read>Full entry</button></div><p>'+esc(x.k||'').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>'+(x.w||x.t?'<p><strong>'+esc(x.t||'Today')+'</strong> '+esc(x.w)+'</p>':'')+addr(x)+recordDetails(x);
+ if(near.length)h+='<h3>Nearby places</h3><small>Straight-line distances · check access first</small>'+near.map(([y,m])=>row(y,m<.01?'Same vicinity':m.toFixed(2)+' mi')).join('')
+ }
+ body.innerHTML=h;body.scrollTop=0;body.querySelector('h2').tabIndex=-1;body.querySelector('h2').focus({preventScroll:true})
+ }
+ dlg.addEventListener('close',()=>{document.documentElement.classList.remove('guideShowing');if(!results.hidden)hide()});
+ $('guideExit').onclick=()=>dlg.close();
+ $('guideBack').onclick=()=>{stack.pop();guide(stack.at(-1),true)};
+ launch.onclick=()=>guide();
+ const deco=CURATED_TRAILS.findIndex(t=>t.id==='art-deco-downtown');
+ if(deco>=0){
+ const card=document.createElement('button');card.id='decoLA';
+ card.innerHTML='<small>FEATURED TRAIL</small><strong>Art Deco Downtown</strong><small>'+CURATED_TRAILS[deco].stops.length+' stops →</small><svg aria-hidden="true" viewBox="0 0 108 106" preserveAspectRatio="xMaxYMax meet"><circle cx="65" cy="62" r="44" fill="#ffa959"/><path fill="#ffe4ac" d="M15 106V58h10V37h9V21h7V10h3V2h2v8h4v11h7v16h9v21h10v48"/><path fill="#d78b53" d="M45 106V20l12 4v13l9 3v18l10 3v45"/><path stroke="#153e36" stroke-width="3" d="M22 66v40m8 0V45m8 61V29m7 0v77m7-71v71m8-61v61m8-40v40"/><path fill="#689582" d="M0 106V94h11V83h11v11h12v12m30 0V90h16V75h12V64h10v11h6v31"/></svg>';
+ card.onclick=()=>guide('route:'+deco);document.querySelector('#mBrowse .mhd').after(card)
+ }
+ const pool=D.filter(hasCoords);
+ body.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const x=byId[stack.at(-1)],v=b.dataset;
+ if(v.open)guide(v.open);
+ if('random' in v)guide(pool[Math.floor(Math.random()*pool.length)].id);
+ if('route' in v)guide('route:'+v.route);
+ if('mark' in v){toggleSave(x.id);const on=savedIds.has(x.id);b.setAttribute('aria-pressed',on);b.textContent=on?'Saved ✓':'Save place'}
+ if('load' in v){dlg.close();resetAllFilterState();loadTrail(CURATED_TRAILS[v.load])}
+ if('read' in v){dlg.close();clear();goTo(x)}
+ if('showmap' in v){dlg.close();resetAllFilterState();setView('map',false);render();jump($('partTwo'));requestAnimationFrame(()=>{pm.select(x,true,{openDetail:true});if(innerWidth>=768)$('mapCv').focus({preventScroll:true})})}
+ };
+ function hide(){results.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1}
+ function suggest(){
+ const s=clean(input.value);hide();if(s.length<2||document.activeElement!==input)return;
+ let terms=s.split(' '),hits=[];
+ for(const [x,n,a,l] of indexLA){
+ let score=[x.id,x.no,...(x.legacyIds||[])].some(v=>v&&String(v).toLowerCase()===input.value.trim().toLowerCase())?0:n===s?1:n.startsWith(s)?2:n.includes(s)?3:a.includes(s)?4:l.includes(s)?5:terms.every(t=>n.includes(t))?6:99;
+ if(score<90)hits.push([score,x])
+ }
+ items=hits.sort((a,b)=>a[0]-b[0]||a[1].n.length-b[1].n.length).slice(0,5).map(r=>r[1]);
+ if(!items.length)return;
+ results.innerHTML=items.map((x,i)=>'<div role="option" aria-selected="false" id="matchLA'+i+'" data-i="'+i+'"><strong>'+title(x)+'</strong><small>'+esc(x.areaTitle)+' · '+esc(x.c)+'</small></div>').join('');
+ results.hidden=false;input.setAttribute('aria-expanded','true');
+ }
+ function choose(i){const x=items[i];if(!x)return;hide();guide(x.id)}
+ input.addEventListener('input',suggest);
+ input.addEventListener('click',suggest);
+ input.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==input)hide()},200));
+ results.addEventListener('mousedown',e=>e.preventDefault());
+ results.onclick=e=>{let r=e.target.closest('[data-i]');if(r)choose(+r.dataset.i)};
+ input.addEventListener('keydown',e=>{
+ if(results.hidden||e.isComposing)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hide();return}
+ if(e.key==='Enter'&&active>=0){e.preventDefault();choose(active);return}
+ if(e.key==='Tab'||e.key==='Enter'){hide();return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();active=(active<0?(e.key==='ArrowDown'?0:items.length-1):(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length);
+ [...results.children].forEach((el,i)=>el.setAttribute('aria-selected',i===active));
+ input.setAttribute('aria-activedescendant','matchLA'+active);results.children[active].scrollIntoView({block:'nearest'})
+ });
+ document.addEventListener('pointerdown',e=>{if(e.target!==input&&!results.contains(e.target))hide()});
+ document.addEventListener('click',e=>{let b=e.target.closest('[data-guideplace]');if(b)guide(b.dataset.guideplace)});
+}
+
+ if (typeof requestIdleCallback === 'function') requestIdleCallback(() => ensureAreas(), { timeout: 2500 });
         })();
     </script>
 
