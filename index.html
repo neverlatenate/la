@@ -4652,73 +4652,6 @@ html.mfs-on body {
     color: var(--on-accent);
 }
 
-.trail-collage {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    height: 90px;
-    background: var(--rule);
-    border-bottom: 2px solid var(--rule);
-}
-
-.trail-pane {
-    position: relative;
-    background: var(--cat-wash, var(--surface));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 6px;
-    overflow: hidden;
-}
-
-.trail-pane-grid {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 14px 14px;
-    pointer-events: none;
-}
-
-.trail-pane-num {
-    position: absolute;
-    top: 4px;
-    left: 5px;
-    font: 700 10px/1 var(--mono);
-    color: var(--body);
-    font-variant-numeric: tabular-nums;
-}
-
-.trail-pane-ico {
-    position: relative;
-    z-index: 1;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.trail-pane-ico svg {
-    width: 15px;
-    height: 15px;
-    display: block;
-}
-
-.trail-pane-cap {
-    position: relative;
-    z-index: 1;
-    font: 700 10.5px/1.15 var(--sign-font);
-    color: var(--ink);
-    max-width: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .trail-body {
     padding: 14px;
     display: flex;
@@ -6506,7 +6439,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #peekDeck .mradius-clear:not(:disabled){flex:1 0 100%}
 #peekDeck .peek-nav button:disabled{opacity:1;color:#59625b;background:#eee;border-color:#888}
 }
-</style><style>.basin{width:100%;height:auto;display:block}
+</style><style>
 #browseLA,.jumpStory{font:700 16px var(--sans);color:#07573c;background:none;border:none;min-height:44px;cursor:pointer;padding:0 2px}
 #browseLA{display:flex;align-items:center;gap:6px}
 #browseLA:hover,.jumpStory:hover{text-decoration:underline}
@@ -6515,7 +6448,6 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 .cover-wrap .cover{padding:22px 0;grid-template-columns:34% 1fr;gap:4%}
 .cover .bigsign{padding:20px 7% 16px;box-shadow:0 4px 0 #0e3829}
 .intro16{position:relative;isolation:isolate}
-.intro16>.basin{position:absolute;right:0;bottom:55px;width:69%;z-index:-1}
 .intro16 .heading16{font-size:clamp(32px,3.7vw,62px);padding-bottom:0;line-height:1}
 .intro16 .kicker16{letter-spacing:.1em;font-size:clamp(12px,1vw,16px)}
 .intro16 .by{display:none}
@@ -6526,7 +6458,6 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 .mobileCredit{display:block}
 }
 @media(max-width:767px){
-.intro16>.basin{display:none}
 .cover-wrap .intro16 .rooms-wrap,.intro16 .parts{gap:clamp(10px,4vw,26px)}
 .intro16 .parts a,#browseLA,#more16 summary{font-size:clamp(13px,3.8vw,16px)}
 #browseLA svg{display:none}
@@ -6552,13 +6483,10 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #guideBody small,#quickLA small{display:block;color:#4d6259;font:500 13px/1.5 var(--sans);margin-top:3px}
 #quickLA{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;background:#fffef8;border-radius:12px;border:1px solid #356450;max-height:min(45dvh,410px);overflow:auto;box-shadow:0 15px 45px #10261533;overscroll-behavior:contain}
 #viewPlaces .search:has(#quickLA:not([hidden])){z-index:45}
-#guideBody>.basin{margin-bottom:19px}
 @media(max-width:500px){#guideLA{max-height:95dvh}#guideLA header{padding:5px 12px}#guideBody .laActions button{font-size:14px;padding:8px 10px}}
 @media(forced-colors:active){#quickLA [aria-selected=true]{outline:3px solid Highlight;outline-offset:-4px}}
-@media(min-width:768px){.intro16>.basin{width:60%;max-height:94px;object-fit:contain;object-position:bottom right}}
 #decoLA{display:block;width:100%;text-align:left;padding:14px;background:#103e34;color:#fffae9;border:none;border-radius:9px;position:relative;overflow:hidden;cursor:pointer;margin:12px 0}
-#decoLA svg{position:absolute;right:0;bottom:0;height:100%;width:31%}
-#decoLA strong,#decoLA small{display:block;max-width:69%}
+#decoLA strong,#decoLA small{display:block;max-width:100%}
 #decoLA strong{font:750 20px/1.1 var(--sans);margin:6px 0}
 #decoLA small{color:#ffda9b;font:bold 12px monospace;letter-spacing:.05em}
 #decoLA:hover strong{text-decoration:underline}
@@ -6594,21 +6522,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                             </svg></span></p>
                 </div>
                 
-<div class="intro16"><svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-<circle cx="532" cy="75" r="63" fill="#f6b55f"/>
-<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>
-<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>
-<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>
-<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>
-<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>
-<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>
-<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>
-<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>
-<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>
-<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>
-<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>
-<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>
-</svg>
+<div class="intro16">
 
 <p class="kicker16">An A–Z of Los Angeles County</p>
 <p class="heading16"><b id="tallyN">6,362</b> places</p>
@@ -9440,16 +9354,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             function renderTrailsShelf() {
                 const row = $('trailRow'); if (!row) return;
                 row.innerHTML = CURATED_TRAILS.map(tr => {
-                    const panels = tr.stops.slice(0, 3).map((st, idx) => {
-                        const cat = CAT_BY_KEY[st.cat] || CAT_BY_KEY.hist, cap = st.yr || cat.short;
-                        return `<div class="trail-pane" style="${catStyleVars(cat)}">` +
-                            `<span class="trail-pane-grid" aria-hidden="true"></span>` +
-                            `<span class="trail-pane-num">0${idx + 1}</span>` +
-                            `<span class="trail-pane-ico cat-swatch" style="${catStyleVars(cat)}">${catSvg(st.cat)}</span>` +
-                            `<span class="trail-pane-cap">${esc(cap)}</span></div>`;
-                    }).join('');
                     return `<div class="trail-card" role="listitem" data-trail="${esc(tr.id)}" data-active="false">` +
-                        `<div class="trail-collage" aria-hidden="true">${panels}</div>` +
                         `<div class="trail-body"><h3 class="trail-title">${esc(tr.title)}</h3><p class="trail-desc">${esc(tr.desc)}</p>` +
                         `<span class="trail-meta">${tr.stops.length} stops &bull; ${tr.miles.toFixed(1)} mi</span>` +
                         `<button type="button" class="trail-btn" data-trail-load="${esc(tr.id)}" aria-pressed="false">Load Trail on Map</button></div></div>`;
@@ -10890,7 +10795,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  setView(mapped?'map':'list',false);render();jump($('partTwo'));
  announce('Exploring '+titleArea(place.h)+(mapped?' · Public pins in this area':' · Directory entries'));
  });
- const groups=new Map();
+ const fieldFiles={"B-213": "bradbury-building.html", "A-105": "angels-flight.html", "G-118": "grand-central-market.html", "L-002": "l-a-central-library-hcm-46.html", "L-234": "los-angeles-city-hall.html", "L-253": "los-angeles-union-station.html", "W-015": "walt-disney-concert-hall.html", "F-056": "fine-arts-building.html", "O-092": "orpheum-theatre.html", "SP-69": "last-bookstore-the.html", "C-043": "capitol-records-building-hcm-857.html", "M-278": "musso-frank-grill.html", "NA-004": "aquarius-theater-earl-carroll-theatre.html", "MT-01": "hollywood-palladium.html", "C-196": "cinerama-dome-hcm-659.html", "TL-008": "crossroads-of-the-world.html", "SP-02": "fonda-theatre-the.html", "E-074": "egyptian-theatre.html", "LC-109": "el-capitan-theatre-and-office-building.html", "G-128": "graumans-chinese-theatre.html", "A-166": "art-theatre-of-long-beach.html", "TR-015": "long-beach-airport-historic-terminal.html", "C-186": "chucks-coffee-shop.html", "R-031": "rancho-los-alamitos.html", "SP-17": "rancho-los-cerritos.html", "SP-89": "blair-field.html", "A-059": "alexs-bar.html", "B-139": "billie-jean-king-main-library.html", "L-202": "wylands-planet-ocean-mural-long-beach-arena.html", "NB-009": "bixby-park.html", "NC-001": "santa-monica-pier.html", "A-042": "aero-theatre.html", "LC-259": "miramar-hotel-fairmont-miramar-hotel-bungalows.html", "LC-167": "highways-performance-space.html", "SP-202": "kcrw-media-center.html", "LC-100": "douglas-park.html", "NA-490": "chain-reaction-sculpture-by-paul-conrad.html", "LC-069": "chez-jay.html", "C-027": "camera-obscura-santa-monica.html", "NA-424": "caffe-luxxe-montana-ave.html", "NA-387": "boyle-heights-history-studios.html", "B-220": "breed-street-shul.html", "T-287": "paramount-brooklyn-ave-pizza-the.html", "NA-302": "sergio-el-hombre-mofle-cortes-auto-glass-muffler-man.html", "E-105": "el-mercado-de-los-angeles.html", "NA-361": "east-side-luv.html", "L-211": "los-5-puntos.html", "S-094": "sears-roebuck-company-mail-order-building.html", "M-023": "malabar-branch-library-hcm-304.html", "SP-118": "candelas-guitars.html"}; const groups=new Map();
  for(const place of D){
  if(!groups.has(place.h))groups.set(place.h,{name:place.areaTitle,pins:[],records:[]});
  const group=groups.get(place.h);group[hasCoords(place)?'pins':'records'].push(place)
@@ -10961,7 +10866,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  const x=byId[id];
  let h='';
  if(id==='start'){
- h='<svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">\n<circle cx="532" cy="75" r="63" fill="#f6b55f"/>\n<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>\n<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>\n<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>\n<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>\n<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>\n<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>\n<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>\n<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>\n<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>\n<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>\n<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>\n<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>\n</svg>\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><button class="laRow" data-open="areas">Beyond the pins · Browse by area →</button><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
+ h='\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><button class="laRow" data-open="areas">Beyond the pins · Browse by area →</button><a class="laRow" href="places/index.html">Field guide · 50 places →</a><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
  }else if(id==='areas'){
  h=overview()
  }else if(id.startsWith('district:')){
@@ -10972,10 +10877,11 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  }else if(id.startsWith('route:')){
  const j=Number(id.slice(6)),t=CURATED_TRAILS[j];
  h='<h2>'+esc(t.title)+'</h2><p>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi in straight lines. Check access before visiting.</p><button class="laPrimary" data-load="'+j+'">Show trail on map →</button><h3>On this trail</h3>'+t.stops.map(x=>row(x)).join('')
- if(t.id==='art-deco-downtown')h+='<p><a href="art-deco.html">Read the illustrated field guide →</a></p>';
+ if(t.id==='art-deco-downtown')h+='<p><a href="art-deco.html">Read the field guide →</a></p>';
  }else if(x){
  const near=hasCoords(x)?D.filter(y=>hasCoords(y)&&y!==x).map(y=>[y,haversineMi(x,y)]).filter(v=>v[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,6):[];
  h='<small>'+esc(x.areaTitle)+' · '+esc(x.c)+'</small><h2>'+title(x)+'</h2><div class="laActions">'+(hasCoords(x)?'<button data-showmap>Show on map</button>':'')+'<button data-mark aria-pressed="'+savedIds.has(id)+'">'+(savedIds.has(id)?'Saved ✓':'Save place')+'</button><button data-read>Full entry</button></div><p>'+esc(x.k||'').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>'+(x.w||x.t?'<p><strong>'+esc(x.t||'Today')+'</strong> '+esc(x.w)+'</p>':'')+addr(x)+recordDetails(x);
+ if(fieldFiles[x.id])h+='<a class="laRow" href="places/'+fieldFiles[x.id]+'">Read the field guide →</a>';
  if(near.length)h+='<h3>Nearby places</h3><small>Straight-line distances · check access first</small>'+near.map(([y,m])=>row(y,m<.01?'Same vicinity':m.toFixed(2)+' mi')).join('')
  }
  body.innerHTML=h;body.scrollTop=0;body.querySelector('h2').tabIndex=-1;body.querySelector('h2').focus({preventScroll:true})
@@ -10987,7 +10893,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  const deco=CURATED_TRAILS.findIndex(t=>t.id==='art-deco-downtown');
  if(deco>=0){
  const card=document.createElement('button');card.id='decoLA';
- card.innerHTML='<small>FEATURED TRAIL</small><strong>Art Deco Downtown</strong><small>'+CURATED_TRAILS[deco].stops.length+' stops →</small><svg aria-hidden="true" viewBox="0 0 108 106" preserveAspectRatio="xMaxYMax meet"><circle cx="65" cy="62" r="44" fill="#ffa959"/><path fill="#ffe4ac" d="M15 106V58h10V37h9V21h7V10h3V2h2v8h4v11h7v16h9v21h10v48"/><path fill="#d78b53" d="M45 106V20l12 4v13l9 3v18l10 3v45"/><path stroke="#153e36" stroke-width="3" d="M22 66v40m8 0V45m8 61V29m7 0v77m7-71v71m8-61v61m8-40v40"/><path fill="#689582" d="M0 106V94h11V83h11v11h12v12m30 0V90h16V75h12V64h10v11h6v31"/></svg>';
+ card.innerHTML='<small>FEATURED TRAIL</small><strong>Art Deco Downtown</strong><small>'+CURATED_TRAILS[deco].stops.length+' stops →</small>';
  card.onclick=()=>guide('route:'+deco);document.querySelector('#mBrowse .mhd').after(card)
  }
  const pool=D.filter(hasCoords);
