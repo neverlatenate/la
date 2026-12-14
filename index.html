@@ -6563,6 +6563,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #decoLA small{color:#ffda9b;font:bold 12px monospace;letter-spacing:.05em}
 #decoLA:hover strong{text-decoration:underline}
 @media(max-width:767px){#decoLA{display:none}}
+@media(max-width:360px){.cover-wrap .intro16 .rooms-wrap,.intro16 .parts{gap:7px!important}.intro16 .parts a,#browseLA,#more16 summary{font-size:13px!important}}
 </style></head>
 
 <body>
@@ -10874,6 +10875,26 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  const indexLA=D.map(x=>[x,clean(x.n),clean((x.aka||[]).join(' ')),clean(x.a)]);
  const title=x=>esc(x.n);
  const row=(x,sub='')=>'<button type="button" class="laRow" data-open="'+esc(x.id)+'"><span><strong>'+title(x)+'</strong><small>'+esc(x.areaTitle)+' · '+esc(sub||x.c)+'</small></span><span aria-hidden="true">↗</span></button>';
+ const groups=new Map();
+ for(const place of D){
+ if(!groups.has(place.h))groups.set(place.h,{name:place.areaTitle,pins:[],records:[]});
+ const group=groups.get(place.h);group[hasCoords(place)?'pins':'records'].push(place)
+ }
+ const sections=[...groups.values()].filter(g=>g.records.length).sort((a,b)=>a.name.localeCompare(b.name));
+ const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)];
+ function overview(){
+ let dots='',links='',count=0;
+ sections.forEach((g,i)=>{
+ const label=esc(g.name)+' · '+g.records.length;
+ links+='<button class="laRow" data-open="district:'+i+'">'+label+' →</button>';
+ if(g.pins.length<5)return;
+ let x= (median(g.pins.map(v=>v.lng))+118.85)*550+12,y=(34.85-median(g.pins.map(v=>v.lat)))*650+12;
+ if(x<10||x>870||y<10||y>990)return;
+ count+=g.records.length;
+ dots+='<g data-open="district:'+i+'" style="cursor:pointer"><title>'+label+'</title><circle cx="'+x+'" cy="'+y+'" r="'+(5+Math.sqrt(g.records.length))+'" fill="#ffbb61" stroke="#133d34" stroke-width="2"/></g>'
+ });
+ return '<h2>Beyond the pins</h2><p>Each gold dot represents a group of entries without pins. Its position comes from public places in that area. It does not locate individual properties.</p><small>'+count.toLocaleString('en-US')+' entries represented by dots · All areas listed below</small><svg aria-hidden="true" style="display:block;width:100%;background:#164e41;border-radius:12px;margin:14px 0" viewBox="0 0 880 1000">'+pool.map(v=>'<circle fill="#93b7a8" r="1.4" cx="'+((v.lng+118.85)*550+12).toFixed(1)+'" cy="'+((34.85-v.lat)*650+12).toFixed(1)+'"/>').join('')+dots+'</svg><h3>Browse by area</h3>'+links
+ }
  function guide(id='start',back=false){
  if(!dlg.open){stack=[];dlg.showModal();document.documentElement.classList.add('guideShowing')}
  if(!back)stack.push(id);
@@ -10881,12 +10902,17 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  const x=byId[id];
  let h='';
  if(id==='start'){
- h='<svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">\n<circle cx="532" cy="75" r="63" fill="#f6b55f"/>\n<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>\n<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>\n<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>\n<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>\n<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>\n<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>\n<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>\n<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>\n<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>\n<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>\n<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>\n<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>\n</svg>\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
+ h='<svg class="basin" viewBox="0 0 720 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">\n<circle cx="532" cy="75" r="63" fill="#f6b55f"/>\n<path fill="#b5cabb" d="M0 101 62 83 91 86 156 68 174 72 256 45 279 54 322 43 377 58 415 51 452 62 478 56 543 82 616 49 630 53 681 36 720 46V144H0Z"/>\n<path fill="#729989" d="M0 110 84 96 137 98 192 79 236 92 312 72 370 91 434 77 526 97 577 75 621 87 695 64 720 75V144H0Z"/>\n<path fill="#286552" d="M0 133 95 114 157 122 223 106 270 110 270 94H285V65H305V102H318V47H321V40H337V47H340V99H353V33H358V24H362V17H375V24H379V33H383V95H393V73H403V52L426 41V24H428V106H440V62H459V105H471V91H493V117L558 99 604 109 661 93 720 98V144H0Z"/>\n<g fill="#f9ebc6"><path d="M364 35h3v57h-3zm7 0h3v57h-3zm-47 17h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm0 7h9v2h-9zm90-16h3v40h-3zm6-3h3v43h-3zM290 70h4v22h-4zm155 1h9v2h-9zm0 6h9v2h-9zm0 6h9v2h-9z"/></g>\n<g fill="#103f34"><path d="M0 144V133Q96 106 201 124L289 105 345 118 466 102 565 124 652 106 720 114V144Z"/>\n<path d="M106 124V103H116V94H126V104H143V93H149Q151 74 170 72V64H172V72Q191 74 193 93H199V104H215V94H226V104H235V124Z"/>\n<path d="M114 96a7 7 0 0 1 14 0M214 96a7 7 0 0 1 14 0"/>\n<path d="M545 138v-21h19v-14h14V92h5V81h5V70h6V55h3v15h6v11h5v11h5v11h14v14h17v21Z"/>\n<path d="M57 130q13-53 4-87h3q11 31 0 87M63 45Q41 27 29 49Q43 43 57 46Q36 45 42 65Q50 51 61 48Q51 58 62 71L65 47Q75 51 80 62Q85 49 70 44L95 48Q85 29 66 41Q80 26 72 19L62 38Q57 19 40 23Z"/>\n<path d="M675 125Q670 79 683 28H686Q675 83 681 125M684 30Q656 11 648 35Q664 27 677 32Q655 31 664 52L683 32Q673 44 684 56L687 32Q701 41 700 51Q708 36 691 30L718 35Q706 15 690 25Q701 11 694 5L684 23Q680 7 662 9Z"/></g>\n<path stroke="#f9ebc6" stroke-width="3" fill="none" d="M151 96h40m-36 7v11m8-11v11m8-11v11m8-11v11m8-11v11M589 91v17m6-22v22m6-17v17"/>\n<path stroke="#103f34" stroke-width="2.5" fill="none" d="M220 33q8-2 12 5 5-7 13-6m-45 15q6-2 10 3 5-5 10-4M470 28q9-3 13 4 5-7 14-5"/>\n</svg>\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><button class="laRow" data-open="areas">Beyond the pins · Browse by area →</button><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
+ }else if(id==='areas'){
+ h=overview()
+ }else if(id.startsWith('district:')){
+ const group=sections[Number(id.slice(9))];h='<h2>'+esc(group.name)+'</h2><p>Area only · No individual pins</p>'+group.records.map(v=>row(v)).join('')
  }else if(id==='saved'){
  h='<h2>Saved places</h2><p>Bookmarks stay in this browser.</p>'+([...savedIds].map(i=>byId[i]).filter(Boolean).reverse().map(x=>row(x)).join('')||'<p>Use the bookmark on a place to keep it here.</p><button class="laPrimary" data-random>Discover a place</button>')
  }else if(id.startsWith('route:')){
  const j=Number(id.slice(6)),t=CURATED_TRAILS[j];
  h='<h2>'+esc(t.title)+'</h2><p>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi in straight lines. Check access before visiting.</p><button class="laPrimary" data-load="'+j+'">Show trail on map →</button><h3>On this trail</h3>'+t.stops.map(x=>row(x)).join('')
+ if(t.id==='art-deco-downtown')h+='<p><a href="art-deco.html">Read the illustrated field guide →</a></p>';
  }else if(x){
  const near=hasCoords(x)?D.filter(y=>hasCoords(y)&&y!==x).map(y=>[y,haversineMi(x,y)]).filter(v=>v[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,6):[];
  h='<small>'+esc(x.areaTitle)+' · '+esc(x.c)+'</small><h2>'+title(x)+'</h2><div class="laActions">'+(hasCoords(x)?'<button data-showmap>Show on map</button>':'')+'<button data-mark aria-pressed="'+savedIds.has(id)+'">'+(savedIds.has(id)?'Saved ✓':'Save place')+'</button><button data-read>Full entry</button></div><p>'+esc(x.k||'').replace(/\*([^*]+)\*/g,'<em>$1</em>')+'</p>'+(x.w||x.t?'<p><strong>'+esc(x.t||'Today')+'</strong> '+esc(x.w)+'</p>':'')+addr(x)+recordDetails(x);
@@ -10906,7 +10932,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  }
  const pool=D.filter(hasCoords);
  body.onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
+ const b=e.target.closest('button,[data-open]');if(!b)return;
  const x=byId[stack.at(-1)],v=b.dataset;
  if(v.open)guide(v.open);
  if('random' in v)guide(pool[Math.floor(Math.random()*pool.length)].id);
