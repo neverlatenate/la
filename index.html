@@ -6357,6 +6357,16 @@ details.pf .prof {
 #scaleRoad{position:absolute;z-index:3;pointer-events:none;bottom:14px;left:14px;font:600 10px system-ui;color:#133d30;text-align:center;border:solid #193d30;border-width:0 1.5px 2px;background:#fffef9e0;white-space:nowrap}
 #mapBox:has(.peek-deck:not([hidden])) :is(#dtlaBtn,#scaleRoad){display:none}
 #mapBox .marea{top:65px}
+#atlasWrap{position:absolute;left:11px;top:11px;z-index:5;background:#fffdf7;border:1px solid #516559;border-radius:9px;box-shadow:0 2px 5px #14291921;padding:3px 6px;display:flex;align-items:center;gap:6px;font:600 12px system-ui;color:#1a4836;max-width:calc(100% - 90px)}
+#atlasWrap select{font:600 13px system-ui;border:0;background:transparent;color:#1a4836;min-height:32px;max-width:100%}
+.atlasbox{margin:10px 0;padding:8px 10px;border:1px solid #cfd8d2;border-radius:8px;background:#f7faf8}
+.atlasbox .ab-h{margin:0 0 4px;font:700 11px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#516559}
+.atlasbox dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:4px 8px;font-size:13px}
+.atlasbox dt{color:#516559}.atlasbox dd{margin:0;word-break:break-word}
+.atlasbox code{font:11px ui-monospace,Menlo,monospace;background:#e9efeb;padding:1px 4px;border-radius:3px}
+.atlasbox .aly{border:0;background:none;padding:0;font:inherit;font-weight:650;color:#0b5a3e;text-decoration:underline;cursor:pointer;text-align:left}
+.aly-flag{display:block;font-size:12px;color:#8a5a00}
+.aly-note{margin:6px 0 0;font-size:12px;color:#8a5a00}
 #mapBox .mbounds-banner{top:62px}
 #mapBox .mbounds-banner:not([hidden])~.marea{top:112px}
 #mapBox .mtools{z-index:5}
@@ -6630,7 +6640,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 <div class="wrap">
                     <div class="mapgrid">
                         <div class="mapbox" id="mapBox">
-                            <div id="streetSwitch" role="group" aria-label="Map background" hidden><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles" hidden>Downtown</button><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
+                            <div id="streetSwitch" role="group" aria-label="Map background" hidden><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles" hidden>Downtown</button><div id="atlasWrap" hidden><label for="atlasSel">Boundaries</label><select id="atlasSel" aria-label="Boundary layer behind the map"></select></div><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
                                 aria-label="Street map of places in Los Angeles County" aria-describedby="mapHow"></canvas>
                             <div class="mtools" role="group" aria-label="Map controls">
                                 <button type="button" id="mZoomIn" aria-label="Zoom in">+</button>
@@ -7225,7 +7235,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             const MP = [];
 
             // ---- 270 Mapping L.A. boundary polygons (built once, shared by both maps)
-            const AREAS = (() => {
+            let AREAS = (() => {
                 const B = GEO.b; if (!B || !B.length || typeof Path2D === 'undefined') return null;
                 const all = new Path2D(), list = [], BK = GEO.bk || 1;
                 for (const a of B) {
@@ -7248,9 +7258,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     }
                     list.push({ n: a[0], k: a[1], rings, one, box, size: Math.abs(size) });
                 }
-                return { all, list };
+                return { all, list, id: 'legacy' };
             })();
-            const AREA_KIND = { c: 'City', l: 'L.A. neighborhood', u: 'Unincorporated community' };
+            const AREA_KIND = { c: 'City', l: 'L.A. neighborhood', u: 'Unincorporated community', B: 'Eric Brightwell neighborhood', C: 'City or unincorporated territory', P: 'City or community boundary', NC: 'Neighborhood council', H: 'Historic district (HPOZ)' };
             function areaAt(wx, wy) {
                 if (!AREAS) return null;
                 let best = null;
@@ -7265,6 +7275,87 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 }
                 return best;
             }
+
+
+            // ---- Geographic Atlas: permanent-ID boundaries (L.A. Geographic Master v1), loaded after first paint
+            const ATLAS = {
+                on: false, PL: {}, L: {}, cur: 'latn',
+                defs: [
+                    { id: 'latn', name: 'Neighborhoods (L.A. Times)', ctx: 'Neighborhood (L.A. Times)' },
+                    { id: 'brw', name: 'Finer neighborhoods (Eric Brightwell)', ctx: 'Finer neighborhood (Eric Brightwell)', k: 'B' },
+                    { id: 'legal', name: 'Cities and unincorporated territory', ctx: 'City or territory', k: 'C' },
+                    { id: 'comm', name: 'Cities and communities (boundary set)', ctx: 'City or community boundary', k: 'P' },
+                    { id: 'nc', name: 'Neighborhood councils', ctx: 'Neighborhood council', k: 'NC' },
+                    { id: 'hpoz', name: 'Historic districts (HPOZ)', ctx: 'Historic district (HPOZ)', k: 'H' }
+                ],
+                decode(def, feats) {
+                    const all = new Path2D(), list = [];
+                    for (const f of feats) {
+                        const one = new Path2D(), rings = [], box = [1e9, 1e9, -1e9, -1e9]; let size = 0;
+                        for (const poly of f.g) for (const flat of poly) {
+                            const pts = []; let x = 0, y = 0;
+                            for (let i = 0; i < flat.length; i += 2) {
+                                x += flat[i]; y += flat[i + 1];
+                                const gx = x / 10 * KX, gy = -y / 10; pts.push(gx, gy);
+                                if (gx < box[0]) box[0] = gx; if (gy < box[1]) box[1] = gy; if (gx > box[2]) box[2] = gx; if (gy > box[3]) box[3] = gy;
+                            }
+                            for (let q = 0, w = pts.length - 2; q < pts.length; w = q, q += 2) size += pts[w] * pts[q + 1] - pts[q] * pts[w + 1];
+                            rings.push(pts);
+                            for (const P of [all, one]) { P.moveTo(pts[0], pts[1]); for (let q = 2; q < pts.length; q += 2) P.lineTo(pts[q], pts[q + 1]); P.closePath(); }
+                        }
+                        let k = def.k;
+                        if (!k) { const pl = ATLAS.PL[f.p]; k = pl && pl.k === 'CTY' ? 'c' : /^Unincorporated/i.test(f.n) ? 'u' : 'l'; }
+                        list.push({ n: f.n, k, rings, one, box, size: Math.abs(size), p: f.p, f: f.f, lid: def.id });
+                    }
+                    return { all, list, id: 'atlas-' + def.id };
+                },
+                use(id) { const L = ATLAS.L[id]; if (!L) return false; ATLAS.cur = id; AREAS = L; return true; },
+                ctx(gx, gy) {
+                    const out = [];
+                    for (const def of ATLAS.defs) {
+                        const L = ATLAS.L[def.id]; if (!L) continue; let best = null, bi = -1;
+                        L.list.forEach((a, i) => {
+                            const b = a.box; if (gx < b[0] || gx > b[2] || gy < b[1] || gy > b[3] || (best && a.size >= best.size)) return;
+                            let inside = false;
+                            for (const r of a.rings) for (let q = 0, j = r.length - 2; q < r.length; j = q, q += 2) {
+                                const yi = r[q + 1], yj = r[j + 1];
+                                if ((yi > gy) !== (yj > gy) && gx < (r[j] - r[q]) * (gy - yi) / (yj - yi) + r[q]) inside = !inside;
+                            }
+                            if (inside) { best = a; bi = i; }
+                        });
+                        if (best) out.push({ def, a: best, i: bi });
+                    }
+                    return out;
+                },
+                status(p) {
+                    const pl = ATLAS.PL[p]; if (!pl) return '';
+                    const m = pl.m && pl.m[0];
+                    return pl.st + (m ? ` (${Math.round(m.iou)}% overlap between sources)` : '') + (pl.od ? ` · ${pl.od} open finding${pl.od > 1 ? 's' : ''}` : '');
+                },
+                html(x) {
+                    if (!ATLAS.on || !hasCoords(x)) return '';
+                    const hits = ATLAS.ctx(x.gx, x.gy); if (!hits.length) return '';
+                    const rows = hits.map(h => {
+                        const pl = ATLAS.PL[h.a.p];
+                        return `<dt>${esc(h.def.ctx)}</dt><dd><button type="button" class="aly" data-aly="${h.def.id}" data-ai="${h.i}">${esc(h.a.n)}</button>${h.a.p ? ` <code>${esc(h.a.p)}</code>` : ''}${pl && (h.def.id === 'latn' || h.def.id === 'brw') && pl.st && !/^Single/.test(pl.st) && !/^Corroborated/.test(pl.st) ? `<span class="aly-flag">${esc(ATLAS.status(h.a.p))}</span>` : ''}</dd>`;
+                    }).join('');
+                    const ln = hits.find(h => h.def.id === 'latn'), bn = hits.find(h => h.def.id === 'brw');
+                    const names = [ln, bn].filter(Boolean).map(h => norm(h.a.n));
+                    const filed = norm(x.areaTitle || x.h || '');
+                    const note = filed && names.length && !names.includes(filed) && !hits.some(h => norm(h.a.n) === filed)
+                        ? `<p class="aly-note">Filed under ${esc(x.areaTitle || x.h)}; the pin falls in ${esc((ln || bn).a.n)}.</p>` : '';
+                    return `<div class="atlasbox"><p class="ab-h">Atlas · where this sits</p><dl>${rows}</dl>${note}</div>`;
+                }
+            };
+            (async () => {
+                try {
+                    const [pl, ...fs] = await Promise.all([fetch('atlas/places.json').then(r => r.json()), ...ATLAS.defs.map(d => fetch('atlas/' + d.id + '.json').then(r => r.json()))]);
+                    ATLAS.PL = pl;
+                    ATLAS.defs.forEach((d, i) => { ATLAS.L[d.id] = ATLAS.decode(d, fs[i]); });
+                    ATLAS.on = true; ATLAS.use('latn');
+                    document.dispatchEvent(new Event('atlasready'));
+                } catch (e) { /* offline or files missing: the built-in boundaries stay */ }
+            })();
 
             // ---- 26 taxonomy categories with WCAG 2.2 AA light (`color`) and dark (`dcolor`, >=4.2:1 vs dark land) palettes
             const CATS = [
@@ -9729,7 +9820,7 @@ const home = () => fitFor(mAct,null,false);
                 // Fixed offscreen 270-polygon cache: no fractional-DPR cache thrash during pan
                 const bC = { cv: null, key: '', ox: 0, oy: 0 }, BM = 180;
                 function areasAt(s, ox, oy, zr) {
-                    const key = [s.toFixed(5), dpr, mW, mH, mCol.land, mCol.edge,streets].join(), baseKey = [dpr, mW, mH, mCol.land, mCol.edge,streets].join();
+                    const key = [s.toFixed(5), dpr, mW, mH, mCol.land, mCol.edge,streets,AREAS.id].join(), baseKey = [dpr, mW, mH, mCol.land, mCol.edge,streets,AREAS.id].join();
                     if (!bC.cv) bC.cv = document.createElement('canvas');
                     if (mAnim && bC.s && bC.base === baseKey && bC.key !== key) {
                         const k = s / bC.s, W = mW + 2 * BM, H = mH + 2 * BM, dx = ox - k * (bC.ox + BM), dy = oy - k * (bC.oy + BM);
@@ -10357,6 +10448,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         (x.k ? `<p class="k">${esc(x.k)}</p>` : '') + addr(x) + recordDetails(x) +
                         (x.w || x.t ? `<p class="w">${x.t ? `<span class="tag st ${TONE[x.t] || ''}">${esc(x.t)}</span>` : ''}${esc(x.w || '')}</p>` : '') +
                         (Array.isArray(x.th) && x.th[0] ? `<p class="then"><a href="${esc(x.th[0])}" target="_blank" rel="noopener noreferrer">See it then<span class="ext" aria-hidden="true">↗</span></a><span>${esc(x.th[1] || '')} · Martin Turnbull</span></p>` : '') +
+                        ATLAS.html(x) +
                         (x.c ? `<p class="v"><b>${esc(x.c)}</b></p>` : '') +
                         buildPivotsHtml(x) + radiusHtml +
                         (near.length ? `<ul class="mnear"><li><span>Also near here</span></li>${near.slice(0, 8).map(o => { const dm = state.radius ? fmtDist(haversineMi(x, o)) : ''; return `<li><button type="button" data-i="${o.ix}">${esc(o.n)}${dm ? `<span class="mnear-dist">${esc(dm)}</span>` : ''}</button></li>`; }).join('')}${more > 0 ? `<li><span>and ${more} more. Zoom in to see all.</span></li>` : ''}</ul>` : '') +
@@ -10372,9 +10464,24 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     const b = a.box; let n = 0;
                     for (const x of mAct) if (x.gx >= b[0] && x.gx <= b[2] && x.gy >= b[1] && x.gy <= b[3] && areaAt(x.gx, x.gy) === a) n++;
                     const all = mAct.length === MP.length, what = all ? `${fmt(n)} ${n === 1 ? 'place' : 'places'} on the map` : `${fmt(n)} of the places shown`;
-                    chip.innerHTML = `<p><b>${esc(a.n)}</b><span>${AREA_KIND[a.k] || ''} · ${what}</span></p><button type="button" class="aclose" aria-label="Close the area name">&times;</button>`;
+                    chip.innerHTML = `<p><b>${esc(a.n)}</b><span>${AREA_KIND[a.k] || ''} · ${what}</span>${a.p ? `<span class="aid">${esc(a.p)} · ${esc(ATLAS.status(a.p))}</span>` : ''}</p><button type="button" class="aclose" aria-label="Close the area name">&times;</button>`;
                     chip.hidden = false; say.textContent = `${a.n}, ${(AREA_KIND[a.k] || '').toLowerCase()}. ${what}.`; kick();
                 }
+
+                const aSel = $('atlasSel'), aWrap = $('atlasWrap');
+                function atlasPick(lid, i) {
+                    if (!ATLAS.use(lid)) return; if (aSel) aSel.value = lid;
+                    const ar = AREAS.list[i]; if (!ar) return; showArea(ar);
+                    const bx = ar.box, bw = Math.max(bx[2] - bx[0], 40), bh = Math.max(bx[3] - bx[1], 40);
+                    mUser = true; goCam({ x: (bx[0] + bx[2]) / 2, y: (bx[1] + bx[3]) / 2, s: clampS(Math.min((mW - 90) / bw, (mH - 90) / bh)) }, true);
+                }
+                function atlasReady() {
+                    if (!ATLAS.on || !aSel) return;
+                    aSel.innerHTML = ATLAS.defs.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
+                    aSel.value = ATLAS.cur; aWrap.hidden = false; showArea(null); kick(); if (mSel) renderCard();
+                }
+                if (aSel) aSel.addEventListener('change', () => { ATLAS.use(aSel.value); showArea(null); kick(); say.textContent = 'Boundaries: ' + aSel.options[aSel.selectedIndex].text + '.'; });
+                document.addEventListener('atlasready', atlasReady); if (ATLAS.on) atlasReady();
                 function select(x, center, opts) {
                     if (x) showArea(null);
                     mSel = x;
@@ -10541,6 +10648,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 });
                 $('mCard').addEventListener('click', e => {
                     const b = e.target.closest('button'); if (!b) return;
+                    if (b.dataset.aly) { atlasPick(b.dataset.aly, +b.dataset.ai); return; }
                     if (b.dataset.pivot) { applyPivot(b.dataset.pivot, b.dataset.val); return; }
                     if (b.dataset.radClear) { clearRadiusFilter(); return; }
                     if (b.dataset.radMi && mSel) { setRadiusFilter(mSel, parseFloat(b.dataset.radMi)); return; }
