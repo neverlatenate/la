@@ -6299,6 +6299,7 @@ details.pf .prof {
 .intro16 .parts a,#more16 summary{background:none;color:var(--muted);font:700 17px/1.2 var(--sans);padding:12px 0 9px;box-shadow:none;min-height:44px;border:0;border-bottom:3px solid transparent;border-radius:0;cursor:pointer;text-decoration:none}
 .intro16 .parts a[aria-current],.intro16 .parts a:hover,#more16 summary:hover,#more16[open] summary{color:var(--accent);border-bottom-color:var(--accent)}
 #more16{position:relative}
+.intro16:has(#more16[open]){z-index:40}
 #more16 summary{list-style:none;display:flex;gap:10px;align-items:center}
 #more16 summary::-webkit-details-marker{display:none}
 #more16 summary:after{content:'';width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
@@ -6360,8 +6361,7 @@ details.pf .prof {
 #mapBox .mbounds-banner:not([hidden])~.marea{top:112px}
 #mapBox .mtools{z-index:5}
 #mapBox .mtools button{background:#fffdf7;color:#203b2f}
-#mapBox:has(#streetBtn[aria-pressed=true]) canvas{background:#d4e7ed}
-#mapBox:has(#streetBtn[aria-pressed=true]){background:#d4e7ed}
+#streetSwitch,#dtlaBtn{display:none!important}
 .streetMeta{font:500 12px/1.5 system-ui;margin:9px 0}
 @media(max-width:767px){#streetSwitch{left:6px;top:9px}#streetSwitch button{padding:0 8px;font-size:12px}#mapBox .mtools{gap:3px;right:6px}#mapBox .mtools button{min-width:36px;width:36px;height:40px}#mapBox.mfull .mtools{top:60px}#mapBox:not(.mfull) .mbounds-banner{top:58px}}
 @media(max-width:340px){#streetSwitch button{padding:0 5px}}
@@ -6498,6 +6498,25 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #guideBody .dayStop button{padding:8px;min-height:44px}
 #guideBody .dayStop button:disabled{background:#eee;color:#616161;border-color:transparent;cursor:default}
 #dayFeedback{font-weight:bold;color:#14543c}
+</style><style id="peekCompact">/* Compact nearby panel: one card, controls in a slim row under the place */
+#peekDeck{background:var(--card)!important;border:2px solid var(--frame)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--press-shadow)!important;padding:10px 12px 8px!important;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"track track" "pos nav" "rad rad";column-gap:8px;row-gap:6px;width:min(420px,calc(100% - 72px))}
+#peekDeck[hidden]{display:none!important}
+#peekDeck .peek-bar{display:contents!important}
+#peekDeck .peek-track{grid-area:track;padding-bottom:7px;border-bottom:1px solid var(--rule);border-radius:0}
+#peekDeck .peek-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;gap:10px}
+#peekDeck .peek-thumb{display:none!important}
+#peekDeck .peek-name{font-size:15px}
+#peekDeck .peek-read{min-height:0!important;padding:2px 0!important;font-size:.84rem!important}
+#peekDeck .peek-save{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important}
+#peekDeck .peek-pos{grid-area:pos;align-self:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;max-height:none!important;display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font:700 11px/1.2 var(--mono)!important;color:var(--muted)!important}
+#peekDeck .peek-nav{grid-area:nav;gap:4px!important}
+#peekDeck .peek-nav button{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;border-width:1.5px!important;border-radius:8px!important;box-shadow:none!important;font-size:14px!important}
+#peekDeck .peek-radius{grid-area:rad;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;gap:6px!important;flex-wrap:nowrap!important;-webkit-mask-image:none!important;mask-image:none!important;overflow-x:auto}
+#peekDeck .peek-radius[hidden]{display:none!important}
+#peekDeck .peek-radius-lbl{font-size:10.5px!important;margin-right:0}
+#peekDeck .peek-radius .mradius-btn,#peekDeck .peek-radius .mradius-clear{min-height:30px!important;padding:3px 10px!important;font-size:.78rem!important;border-width:1.5px!important;border-radius:999px!important;box-shadow:none!important;flex:0 0 auto}
+#peekDeck .peek-radius{justify-content:flex-start!important}
+@media(max-width:759px){#peekDeck{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;padding:9px 10px 7px!important}#peekDeck .peek-nav button,#peekDeck .peek-save{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}#peekDeck .peek-radius .mradius-btn,#peekDeck .peek-radius .mradius-clear{min-height:36px!important}}
 </style></head>
 
 <body>
@@ -6611,7 +6630,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 <div class="wrap">
                     <div class="mapgrid">
                         <div class="mapbox" id="mapBox">
-                            <div id="streetSwitch" role="group" aria-label="Map background"><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles">Downtown</button><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
+                            <div id="streetSwitch" role="group" aria-label="Map background" hidden><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles" hidden>Downtown</button><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
                                 aria-label="Street map of places in Los Angeles County" aria-describedby="mapHow"></canvas>
                             <div class="mtools" role="group" aria-label="Map controls">
                                 <button type="button" id="mZoomIn" aria-label="Zoom in">+</button>
@@ -6665,7 +6684,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                                 <div class="m-browse-in" tabindex="0" role="region" aria-label="Map filters and legend">
                                     <header class="mhd">
                                         <h2 class="mhd-title">Explore the map</h2>
-                                        <p class="mlede">Search for a place or street. Select a number to zoom in, or Fit to see the county.</p>
+                                        <p class="mlede">Search for a place or street. Zoom in to see streets and places, or Fit to see the county.</p>
                                     </header>
                                     <div class="m-saved-bar" id="savedBar" data-active="false" hidden>
                                         <button type="button" class="m-saved-btn" id="savedToggle" aria-pressed="false">
@@ -9460,7 +9479,7 @@ async function initRoads(){if(loading||loaded)return;loading=true;$('streetBtn')
 }
 initRoads();
 function roadDraw(s,ox,oy,z){
- if(!loaded||!streets)return;
+ if(!loaded||!streets||z<10.4)return;
  const key=[s,ox,oy,mW,mH,mCol.dark,dpr].join(',');
  if(key===cache){cx.drawImage(layer,0,0,mW,mH);return}
  cache=key;seat++;
@@ -9536,7 +9555,7 @@ function roadDraw(s,ox,oy,z){
  $('scaleRoad').style.width=Math.round(ft*s/36.5)+'px';$('scaleRoad').textContent=ft>=5280?ft/5280+' mi':ft+' ft';
 }
 
-const home = () => streets && mAct.length===MP.length ? town() : fitFor(mAct,null,false);
+const home = () => fitFor(mAct,null,false);
 
                 function mColors() {
                     const cs = getComputedStyle(document.documentElement), g = n => cs.getPropertyValue(n).trim();
@@ -9722,8 +9741,8 @@ const home = () => streets && mAct.length===MP.length ? town() : fitFor(mAct,nul
                         const g = c.getContext('2d');
                         g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
                         g.setTransform(dpr * s, 0, 0, dpr * s, dpr * (ox + BM), dpr * (oy + BM));
-                        g.fillStyle = streets ? (mCol.dark?"#303837":"#f3efe4") : mCol.land; g.fill(AREAS.all);
-                        g.lineJoin = 'round'; g.lineWidth = Math.min(2, .9 + .35 * Math.log2(zr)) / s; g.strokeStyle = streets ? "rgba(86,106,95,.16)" : mCol.edge; g.stroke(AREAS.all);
+                        g.fillStyle = mCol.land; g.fill(AREAS.all);
+                        g.lineJoin = 'round'; g.lineWidth = Math.min(2, .9 + .35 * Math.log2(zr)) / s; g.strokeStyle = mCol.edge; g.stroke(AREAS.all);
                         bC.key = key; bC.ox = ox; bC.oy = oy; bC.s = s; bC.base = baseKey;
                     }
                     const dx0 = Math.round((ox - bC.ox - BM) * dpr) / dpr, dy0 = Math.round((oy - bC.oy - BM) * dpr) / dpr;
@@ -9739,7 +9758,7 @@ const home = () => streets && mAct.length===MP.length ? town() : fitFor(mAct,nul
                     layoutCacheKey = key;
                     mClusters = []; mSingles = [];
                     const vis = (px, py) => px > -32 && px < mW + 32 && py > -32 && py < mH + 32;
-                    if (state.trail || z >= (streets?16.7:CLUSTER_ZOOM_THRESHOLD) || mAct.length <= 12 || mReveal < 1) {
+                    if (true) {
                         for (let i = 0; i < lim; i++) {
                             const x = mAct[i], px = x.gx * s + ox, py = x.gy * s + oy;
                             if (vis(px, py)) mSingles.push({ x, px, py });
@@ -9934,7 +9953,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         }
                     }
                     buildLayout(s, ox, oy, zr, lim, z, tier);
-                    if ((mReveal >= 1 || still) && (!streets || z < 13.4)) labels(s, ox, oy, zr, mClusters);
+                    if ((mReveal >= 1 || still) && z >= 10.4 && (!streets || z < 13.4)) labels(s, ox, oy, zr, mClusters);
                     let trailOrder = null;
                     if (state.trail && state.trail.stops.length > 1) {
                         trailOrder = new Map();
@@ -9945,9 +9964,15 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         cx.lineWidth = 2.5; cx.strokeStyle = mCol.accent; cx.stroke();
                         cx.setLineDash([]); cx.restore();
                     }
-                    for (const it of mSingles) {
+                    const mt = tier === 'neighborhood' && z < 13 ? 'overview' : tier;
+                    if (tier === 'overview' && !trailOrder) {
+                        const r = Math.max(0.9, Math.min(1.5, mW / 800)) * Math.min(2.4, Math.sqrt(zr));
+                        cx.fillStyle = mCol.c0; cx.beginPath();
+                        for (const it of mSingles) { if (it.x === mSel || it.x === mHov) continue; cx.moveTo(it.px + r, it.py); cx.arc(it.px, it.py, r, 0, TAU); }
+                        cx.fill();
+                    } else for (const it of mSingles) {
                         if (it.x === mSel || it.x === mHov) continue;
-                        drawMarker(it.x, it.px, it.py, tier, false, false, trailOrder ? (trailOrder.get(it.x.id) || 0) : 0);
+                        drawMarker(it.x, it.px, it.py, mt, false, false, trailOrder ? (trailOrder.get(it.x.id) || 0) : 0);
                     }
                     if (mClusters.length) {
                         const clSh = mCol.dark ? 'rgba(0,0,0,.42)' : 'rgba(17,24,39,.18)';
@@ -9962,8 +9987,8 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                             cx.fillStyle = mCol.paper; cx.fillText(String(cl.count), cl.px, cl.py + .5);
                         }
                     }
-                    if (mHov && mHov[FK] && mHov !== mSel) drawMarker(mHov, mHov.gx * s + ox, mHov.gy * s + oy, tier, false, true, trailOrder ? (trailOrder.get(mHov.id) || 0) : 0);
-                    if (mSel && mSel[FK]) drawMarker(mSel, mSel.gx * s + ox, mSel.gy * s + oy, tier, true, false, trailOrder ? (trailOrder.get(mSel.id) || 0) : 0);
+                    if (mHov && mHov[FK] && mHov !== mSel) drawMarker(mHov, mHov.gx * s + ox, mHov.gy * s + oy, mt, false, true, trailOrder ? (trailOrder.get(mHov.id) || 0) : 0);
+                    if (mSel && mSel[FK]) drawMarker(mSel, mSel.gx * s + ox, mSel.gy * s + oy, mt, true, false, trailOrder ? (trailOrder.get(mSel.id) || 0) : 0);
                     if (itT >= INTRO) introDots(s, ox, oy, zr, 1, Math.max(0, 1 - (itT - INTRO) / FADE));
                     cv.style.touchAction = window.innerWidth < 768 ? 'none' : (s > homeS * 1.2 ? 'none' : 'pan-y');
                 }
