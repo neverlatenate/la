@@ -7337,7 +7337,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     const hits = ATLAS.ctx(x.gx, x.gy); if (!hits.length) return '';
                     const rows = hits.map(h => {
                         const pl = ATLAS.PL[h.a.p];
-                        return `<dt>${esc(h.def.ctx)}</dt><dd><button type="button" class="aly" data-aly="${h.def.id}" data-ai="${h.i}">${esc(h.a.n)}</button>${h.a.p ? ` <code>${esc(h.a.p)}</code>` : ''}${pl && (h.def.id === 'latn' || h.def.id === 'brw') && pl.st && !/^Single/.test(pl.st) && !/^Corroborated/.test(pl.st) ? `<span class="aly-flag">${esc(ATLAS.status(h.a.p))}</span>` : ''}</dd>`;
+                        return `<dt>${esc(h.def.ctx)}</dt><dd><button type="button" class="aly" data-aly="${h.def.id}" data-ai="${h.i}">${esc(h.a.n)}</button>${h.a.p ? ` <code>${esc(h.a.p.replace(/LAA-([A-Z]+)-\d{5}/,"LAA-$1"))}</code>` : ''}${pl && (h.def.id === 'latn' || h.def.id === 'brw') && pl.st && !/^Single/.test(pl.st) && !/^Corroborated/.test(pl.st) ? `<span class="aly-flag">${esc(ATLAS.status(h.a.p))}</span>` : ''}</dd>`;
                     }).join('');
                     const ln = hits.find(h => h.def.id === 'latn'), bn = hits.find(h => h.def.id === 'brw');
                     const names = [ln, bn].filter(Boolean).map(h => norm(h.a.n));
@@ -10464,7 +10464,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     const b = a.box; let n = 0;
                     for (const x of mAct) if (x.gx >= b[0] && x.gx <= b[2] && x.gy >= b[1] && x.gy <= b[3] && areaAt(x.gx, x.gy) === a) n++;
                     const all = mAct.length === MP.length, what = all ? `${fmt(n)} ${n === 1 ? 'place' : 'places'} on the map` : `${fmt(n)} of the places shown`;
-                    chip.innerHTML = `<p><b>${esc(a.n)}</b><span>${AREA_KIND[a.k] || ''} · ${what}</span>${a.p ? `<span class="aid">${esc(a.p)} · ${esc(ATLAS.status(a.p))}</span>` : ''}</p><button type="button" class="aclose" aria-label="Close the area name">&times;</button>`;
+                    chip.innerHTML = `<p><b>${esc(a.n)}</b><span>${AREA_KIND[a.k] || ''} · ${what}</span>${a.p ? `<span class="aid">${esc(a.p.replace(/LAA-([A-Z]+)-\d{5}/,"LAA-$1"))} · ${esc(ATLAS.status(a.p))}</span>` : ''}</p><button type="button" class="aclose" aria-label="Close the area name">&times;</button>`;
                     chip.hidden = false; say.textContent = `${a.n}, ${(AREA_KIND[a.k] || '').toLowerCase()}. ${what}.`; kick();
                 }
 
