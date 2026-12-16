@@ -1617,60 +1617,6 @@ body[data-room="2"] #viewAreas {
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.mtools {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    z-index: 6;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.mtools button {
-    width: 40px;
-    height: 40px;
-    border-radius: 7px;
-    border: 2px solid var(--frame);
-    background: var(--card);
-    color: var(--ink);
-    font: 800 1.15rem/1 var(--sign-font);
-    cursor: pointer;
-    box-shadow: 0 2px 0 var(--press-shadow);
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mtools #mFit {
-    font-size: .74rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-}
-
-.mtools button:hover {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.mtools button:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--press-shadow);
-}
-
-.mtools .mfs[aria-pressed="true"] {
-    background: var(--sign);
-    color: var(--sign-ink);
-}
-
-.mtools .mfs svg {
-    display: block;
-    margin: auto;
-}
-
-/* Map Bounds Sync Banner */
 .mbounds-banner {
     position: absolute;
     top: 12px;
@@ -1906,61 +1852,6 @@ body[data-room="2"] #viewAreas {
     touch-action: none !important;
 }
 
-.mapbox.mfull .mtools {
-    top: calc(12px + env(safe-area-inset-top, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
-}
-
-.mapbox.mfull .mbounds-banner {
-    top: calc(12px + env(safe-area-inset-top, 0px));
-    left: calc(12px + env(safe-area-inset-left, 0px));
-}
-
-.mapbox.mfull .marea {
-    top: calc(12px + env(safe-area-inset-top, 0px));
-    left: calc(12px + env(safe-area-inset-left, 0px));
-}
-
-.mapbox.mfull.has-bounds-sync .marea {
-    top: calc(62px + env(safe-area-inset-top, 0px));
-}
-
-.mapbox.mfull .peek-deck {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    left: calc(12px + env(safe-area-inset-left, 0px));
-}
-
-.mapbox.mfull .m-detail {
-    position: absolute;
-    z-index: 9;
-    left: calc(12px + env(safe-area-inset-left, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    max-height: 54%;
-    border: 2px solid var(--frame);
-    border-radius: 10px;
-    background: var(--card);
-    box-shadow: var(--shadow-lg);
-}
-
-@media (max-width: 759px) {
-    .mapbox.mfull:has(.m-detail:not([hidden])) .peek-deck {
-        display: none;
-    }
-}
-
-@media (min-width: 760px) {
-    .mapbox.mfull .m-detail {
-        left: auto;
-        top: calc(12px + env(safe-area-inset-top, 0px));
-        right: calc(64px + env(safe-area-inset-right, 0px));
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-        width: min(420px, calc(42vw - 64px));
-        max-height: none;
-        overflow-y: auto;
-    }
-}
-
 .mapbox:fullscreen {
     width: 100%;
     height: 100%;
@@ -1969,129 +1860,6 @@ body[data-room="2"] #viewAreas {
 html.mfs-on,
 html.mfs-on body {
     overflow: hidden;
-}
-
-/* ==========================================================================
-   Proximity Peek Carousel (#peekDeck)
-   ========================================================================== */
-.peek-deck {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    z-index: 7;
-    width: min(444px, calc(100% - 72px));
-    font-family: var(--sans);
-    text-align: left;
-    pointer-events: auto;
-}
-
-.peek-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-
-.peek-pos {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: 1 1 auto;
-    min-width: 0;
-    background: var(--card);
-    border: 2px solid var(--frame);
-    border-radius: 6px;
-    padding: 5px 10px;
-    font: 700 12px/1.2 var(--mono);
-    color: var(--muted);
-    box-shadow: 0 2px 0 var(--press-shadow);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-variant-numeric: tabular-nums;
-}
-
-.peek-pos b {
-    color: var(--ink);
-    font-weight: 700;
-}
-
-.peek-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    flex: 0 0 auto;
-}
-
-.peek-nav button {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border: 2px solid var(--frame);
-    background: var(--card);
-    color: var(--ink);
-    font: 700 14px/1 var(--sign-font);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    box-shadow: 0 2px 0 var(--press-shadow);
-}
-
-.peek-nav button:hover:not(:disabled) {
-    background: var(--surface);
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-.peek-nav button:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--press-shadow);
-}
-
-.peek-nav button:disabled {
-    opacity: .42;
-    cursor: default;
-    box-shadow: none;
-}
-
-.peek-radius {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 6px;
-    padding: 6px 8px;
-    border: 2px solid var(--frame);
-    border-radius: 8px;
-    background: var(--card);
-    box-shadow: 0 2px 0 var(--press-shadow);
-    font-family: var(--sans);
-    text-align: left;
-}
-
-.peek-radius-lbl {
-    font: 700 11.5px/1.2 var(--mono);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: var(--muted);
-    margin-right: 2px;
-}
-
-.peek-track {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    border-radius: 10px;
-}
-
-.peek-track::-webkit-scrollbar {
-    display: none;
 }
 
 .peek-card {
@@ -2975,377 +2743,6 @@ html.mfs-on body {
     margin: 0;
 }
 
-/* Detail Card Bar & Landmark Plaque (#mDetail / #mCard) */
-.md-bar {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-bottom: 2px solid var(--frame);
-    background: var(--surface);
-}
-
-.md-back {
-    font: 700 .78rem/1.2 var(--sign-font);
-    text-transform: uppercase;
-    letter-spacing: .03em;
-    color: var(--ink);
-    background: var(--card);
-    border: 2px solid var(--frame);
-    border-radius: 6px;
-    padding: 6px 11px;
-    min-height: 34px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-    box-shadow: 0 2px 0 var(--press-shadow);
-}
-
-.md-back:hover {
-    background: var(--paper);
-}
-
-.md-back:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--press-shadow);
-}
-
-.md-id {
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: .76rem;
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--card);
-    border: 1.5px solid var(--border-ui);
-    border-radius: 4px;
-    padding: 2px 7px;
-    font-variant-numeric: tabular-nums;
-}
-
-.md-save {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 34px;
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 2px solid var(--border-ui);
-    background: var(--card);
-    color: var(--ink);
-    font: 700 12px/1.2 var(--sign-font);
-    text-transform: uppercase;
-    letter-spacing: .03em;
-    cursor: pointer;
-    box-shadow: 0 2px 0 var(--border-ui);
-}
-
-.md-save:hover {
-    border-color: var(--frame);
-    background: var(--paper);
-}
-
-.md-save:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--border-ui);
-}
-
-.md-save[aria-pressed="true"] {
-    border-color: var(--accent);
-    background: var(--accent-wash);
-    color: var(--accent);
-    box-shadow: 0 2px 0 var(--accent);
-}
-
-.md-save svg {
-    width: 14px;
-    height: 14px;
-    display: block;
-}
-
-.md-x {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border: 2px solid var(--border-ui);
-    background: var(--card);
-    color: var(--ink);
-    font: 700 1.25rem/1 var(--sans);
-    cursor: pointer;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    box-shadow: 0 2px 0 var(--border-ui);
-}
-
-.md-x:hover {
-    border-color: var(--frame);
-    background: var(--paper);
-}
-
-.md-x:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--border-ui);
-}
-
-.pick.mcard {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 16px 18px 22px;
-    background: var(--card);
-    color: var(--ink);
-    font-family: var(--sans);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.pick.mcard > * {
-    flex-shrink: 0;
-}
-
-.mcard .pk-eyebrow {
-    margin: 0;
-    font-family: var(--mono);
-    font-size: .74rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.mcard h3 {
-    font-family: var(--sign-font);
-    font-weight: 800;
-    font-size: 1.46rem;
-    line-height: 1.18;
-    color: var(--cover);
-    margin: 2px 0 0;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-}
-
-.mcard .h-area {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    border: 0;
-    background: transparent;
-    padding: 3px 0;
-    min-height: 28px;
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
-    text-transform: inherit;
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-underline-offset: 3px;
-    border-radius: 3px;
-}
-
-.mcard .h-area:hover {
-    text-decoration-style: solid;
-}
-
-.mcard .a {
-    margin-top: 6px;
-}
-
-.mcard .mnear {
-    margin: 10px 0 0;
-    padding: 10px 0 0;
-    border-top: 2px solid var(--rule);
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-family: var(--sans);
-    font-size: .85rem;
-}
-
-.mcard .mnear li {
-    min-width: 0;
-}
-
-.mcard .mnear li:first-child {
-    flex: 1 0 100%;
-}
-
-.mcard .mnear span {
-    display: block;
-    width: 100%;
-    font-family: var(--mono);
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    font-size: .72rem;
-    color: var(--muted);
-    margin-bottom: 2px;
-}
-
-.mcard .mnear button {
-    font: 600 .83rem var(--sans);
-    color: var(--ink);
-    background: var(--paper);
-    border: 1.5px solid var(--border-ui);
-    border-radius: 6px;
-    padding: 6px 10px;
-    min-height: 32px;
-    cursor: pointer;
-    text-align: left;
-    box-shadow: 0 2px 0 var(--border-ui);
-}
-
-.mcard .mnear button:hover {
-    border-color: var(--frame);
-    background: var(--surface);
-}
-
-.mcard .mnear button:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--border-ui);
-}
-
-.mnear-dist {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: .76rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    margin-left: 5px;
-}
-
-.mcard .pk-go {
-    margin: auto 0 0;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 2px solid var(--rule);
-}
-
-.mcard .pk-go button {
-    font-family: var(--sign-font);
-    font-weight: 800;
-    font-size: .9rem;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: var(--label);
-    background: none;
-    border: 0;
-    padding: 6px 0;
-    min-height: 32px;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.mcard .pk-go button:hover {
-    color: var(--ink);
-}
-
-/* Proximity Radius Controls */
-.mradius-box {
-    margin: 12px 0 0;
-    padding: 11px 12px;
-    border: 2px solid var(--rule);
-    border-radius: 8px;
-    background: var(--surface);
-    font-family: var(--sans);
-    text-align: left;
-}
-
-.mradius-hd {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
-.mradius-title {
-    font: 700 12px/1.25 var(--mono);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    color: var(--ink);
-}
-
-.mradius-meta {
-    font: 700 12px/1.2 var(--mono);
-    font-variant-numeric: tabular-nums;
-    color: var(--accent);
-}
-
-.mradius-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-}
-
-.mradius-btn,
-.mradius-clear {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px 10px;
-    min-height: 32px;
-    border: 2px solid var(--border-ui);
-    border-radius: 6px;
-    background: var(--card);
-    color: var(--ink);
-    font: 700 12px/1.2 var(--mono);
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
-    box-shadow: 0 2px 0 var(--border-ui);
-}
-
-.mradius-btn:hover,
-.mradius-clear:hover:not(:disabled) {
-    border-color: var(--frame);
-    background: var(--surface);
-}
-
-.mradius-btn:active,
-.mradius-clear:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--border-ui);
-}
-
-.mradius-btn[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--frame);
-    color: var(--on-accent);
-    box-shadow: 0 2px 0 var(--press-shadow);
-}
-
-.mradius-clear {
-    color: var(--muted);
-}
-
-.mradius-clear[data-active="true"] {
-    color: var(--ink);
-    border-color: var(--frame);
-}
-
-.mradius-clear:disabled {
-    opacity: .55;
-    cursor: default;
-    box-shadow: none;
-}
-
-.peek-radius .mradius-btn,
-.peek-radius .mradius-clear {
-    min-height: 28px;
-    padding: 4px 9px;
-    font-size: 11.5px;
-    box-shadow: none;
-}
-
 /* Desktop Split-Screen Map (>= 768px) */
 @media (min-width: 768px) {
     .mapv {
@@ -3354,7 +2751,7 @@ html.mfs-on body {
 
     .mapgrid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) clamp(324px, 31vw, 376px);
+        grid-template-columns: minmax(0, 1fr) var(--panel-width);
         grid-template-rows: minmax(0, 1fr);
         gap: 16px;
         grid-template-areas: "map side";
@@ -3561,126 +2958,10 @@ html.mfs-on body {
         touch-action: none;
     }
 
-    /* Map controls sit in a horizontal top-right row so banner, area & peek never collide */
-    .mapbox .mtools {
-        top: 10px;
-        right: 10px;
-        flex-direction: row;
-        gap: 6px;
-    }
-
-    .mapbox.mfull .mtools {
-        top: calc(10px + env(safe-area-inset-top, 0px));
-        right: calc(10px + env(safe-area-inset-right, 0px));
-        flex-direction: row;
-    }
-
-    .mtools button {
-        width: 44px;
-        height: 44px;
-    }
-
-    .mtools #mFit {
-        font-size: .8rem;
-    }
-
-    .mapbox:not(.mfull) .mbounds-banner {
-        top: 64px;
-        left: 10px;
-        max-width: calc(100% - 20px);
-        padding: 1px 10px;
-        gap: 6px;
-    }
-
-    .mapbox.mfull .mbounds-banner {
-        top: calc(64px + env(safe-area-inset-top, 0px));
-        left: calc(10px + env(safe-area-inset-left, 0px));
-        max-width: calc(100% - 20px);
-        padding: 1px 10px;
-    }
-
-    .mapbox:not(.mfull) .marea {
-        top: 64px;
-        left: 10px;
-        max-width: calc(100% - 20px);
-        padding: 8px 46px 8px 12px;
-    }
-
-    .mapbox:not(.mfull).has-bounds-sync .marea {
-        top: 126px;
-    }
-
-    .mapbox.mfull .marea {
-        top: calc(64px + env(safe-area-inset-top, 0px));
-        left: calc(10px + env(safe-area-inset-left, 0px));
-        max-width: calc(100% - 20px);
-    }
-
-    .mapbox.mfull.has-bounds-sync .marea {
-        top: calc(126px + env(safe-area-inset-top, 0px));
-    }
-
-    .marea .aclose {
-        right: 0;
-        top: 0;
-        width: 44px;
-        height: 44px;
-    }
-
     .mempty-btn {
         min-height: 44px;
         padding: 10px 14px;
         font-size: .88rem;
-    }
-
-    .peek-deck {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        width: auto;
-    }
-
-    .peek-bar {
-        gap: 6px;
-    }
-
-    .peek-pos {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
-        white-space: normal;
-        line-height: 15px;
-        padding-block: 4px;
-        min-height: 36px;
-        max-height: 40px;
-        align-self: center;
-    }
-
-    .peek-nav {
-        gap: 6px;
-    }
-
-    .peek-nav button {
-        width: 44px;
-        height: 44px;
-        font-size: 16px;
-    }
-
-    .peek-radius {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
-        mask-image: linear-gradient(to right, #000 88%, transparent);
-    }
-
-    .peek-radius::-webkit-scrollbar {
-        display: none;
-    }
-
-    .peek-radius > * {
-        flex: 0 0 auto;
     }
 
     .peek-card {
@@ -3708,14 +2989,6 @@ html.mfs-on body {
         font-size: .9rem;
     }
 
-    .mradius-btn,
-    .mradius-clear,
-    .peek-radius .mradius-btn,
-    .peek-radius .mradius-clear {
-        min-height: 44px;
-        padding: 8px 12px;
-        font-size: .84rem;
-    }
 
     .m-saved-bar {
         min-height: 48px;
@@ -3740,27 +3013,6 @@ html.mfs-on body {
         font-size: 12px;
     }
 
-    .md-bar {
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 8px 12px;
-    }
-
-    .md-back,
-    .md-save {
-        min-height: 44px;
-        padding: 8px 12px;
-        font-size: .84rem;
-    }
-
-    .md-x {
-        width: 44px;
-        height: 44px;
-    }
-
-    .mcard .h-area,
-    .mcard .mnear button,
-    .mcard .pk-go button,
     .pivot-btn,
     .trail-btn,
     .catpick button,
@@ -6180,7 +5432,7 @@ details.pf .prof {
 }
 
 @media (pointer: coarse) {
-    .peek-nav button,
+
     .peek-save,
     .entry-save,
     .mtools button,
@@ -6355,10 +5607,6 @@ details.pf .prof {
 #streetSwitch [aria-pressed=true],.streetFocus{background:#086244;color:white}
 #dtlaBtn{position:absolute;bottom:12px;right:12px;color:#133d30;background:#fffef9;border:1px solid #385748;z-index:3}
 #scaleRoad{position:absolute;z-index:3;pointer-events:none;bottom:14px;left:14px;font:600 10px system-ui;color:#133d30;text-align:center;border:solid #193d30;border-width:0 1.5px 2px;background:#fffef9e0;white-space:nowrap}
-#mapBox:has(.peek-deck:not([hidden])) :is(#dtlaBtn,#scaleRoad){display:none}
-#mapBox .marea{top:65px}
-#atlasWrap{position:absolute;left:11px;top:11px;z-index:5;background:#fffdf7;border:1px solid #516559;border-radius:9px;box-shadow:0 2px 5px #14291921;padding:3px 6px;display:flex;align-items:center;gap:6px;font:600 12px system-ui;color:#1a4836;max-width:calc(100% - 90px)}
-#atlasWrap select{font:600 13px system-ui;border:0;background:transparent;color:#1a4836;min-height:32px;max-width:100%}
 .atlasbox{margin:10px 0;padding:8px 10px;border:1px solid #cfd8d2;border-radius:8px;background:#f7faf8}
 .atlasbox .ab-h{margin:0 0 4px;font:700 11px system-ui;letter-spacing:.6px;text-transform:uppercase;color:#516559}
 .atlasbox dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:4px 8px;font-size:13px}
@@ -6367,14 +5615,8 @@ details.pf .prof {
 .atlasbox .aly{border:0;background:none;padding:0;font:inherit;font-weight:650;color:#0b5a3e;text-decoration:underline;cursor:pointer;text-align:left}
 .aly-flag{display:block;font-size:12px;color:#8a5a00}
 .aly-note{margin:6px 0 0;font-size:12px;color:#8a5a00}
-#mapBox .mbounds-banner{top:62px}
-#mapBox .mbounds-banner:not([hidden])~.marea{top:112px}
-#mapBox .mtools{z-index:5}
-#mapBox .mtools button{background:#fffdf7;color:#203b2f}
 #streetSwitch,#dtlaBtn{display:none!important}
 .streetMeta{font:500 12px/1.5 system-ui;margin:9px 0}
-@media(max-width:767px){#streetSwitch{left:6px;top:9px}#streetSwitch button{padding:0 8px;font-size:12px}#mapBox .mtools{gap:3px;right:6px}#mapBox .mtools button{min-width:36px;width:36px;height:40px}#mapBox.mfull .mtools{top:60px}#mapBox:not(.mfull) .mbounds-banner{top:58px}}
-@media(max-width:340px){#streetSwitch button{padding:0 5px}}
 </style><style>
 .record-detail{margin:.55rem 0;font:inherit;overflow-wrap:anywhere}
 .record-detail summary{cursor:pointer;font-weight:650;padding:.45rem 0;text-decoration:underline;text-underline-offset:.18em}
@@ -6387,7 +5629,7 @@ html{scroll-padding-block:16px}
 body :is(a,button,summary,input,select,[tabindex]):focus-visible{outline:3px solid #092e27!important;outline-offset:3px!important;box-shadow:0 0 0 6px #ffdd70!important}
 body :is(#mapCv,#dotCv):focus-visible{outline-offset:-6px!important;box-shadow:inset 0 0 0 9px #ffdd70!important}
 #streetSwitch button[aria-pressed=true],.vseg button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
-#streetSwitch button,#dtlaBtn,#mapBox .mtools button,.peek-nav button{min-height:44px;min-width:44px}
+#streetSwitch button,#dtlaBtn,#mapBox .mtools button{min-height:44px;min-width:44px}
 @media(forced-colors:active){
 body :focus-visible{outline:3px solid Highlight!important}
 button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!important}
@@ -6407,17 +5649,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #viewPlaces .controls{gap:6px}
 #viewPlaces input,#viewAreas input{font-size:16px!important}
 #mapBox:not(.mfull){height:clamp(370px,calc(100dvh - 260px),780px)}
-#mapBox .mtools,#mapBox.mfull .mtools{display:flex;flex-direction:column;top:10px;right:9px;gap:6px;bottom:auto}
-#mapBox .mtools button{width:44px;height:44px;border:1px solid #405c50;border-radius:10px;box-shadow:0 2px 5px #132e2424}
-#mapBox #streetSwitch{left:9px;top:10px;padding:2px}
-#streetSwitch button{font-size:13px;padding:0 10px}
-#mapBox.mfull :is(.mtools,#streetSwitch){top:max(10px,env(safe-area-inset-top))}
-#mapBox .mbounds-banner,#mapBox .marea{max-width:calc(100% - 80px);left:9px;transform:none}
-#mapBox:has(#peekDeck:not([hidden])) .mtools{flex-direction:row;top:66px}
-#mapBox:has(#peekDeck:not([hidden])) #streetSwitch{top:9px}
-#mapBox:has(#peekDeck:not([hidden])) .mbounds-banner{top:116px}
-#mapBox #peekDeck{z-index:8}
-#viewPlaces .vseg button,#mSheetOpen,#listFiltersBtn,.mtry button,.entry-save,.peek-nav button{min-height:44px;min-width:44px}
+#viewPlaces .vseg button,#mSheetOpen,#listFiltersBtn,.mtry button,.entry-save{min-height:44px;min-width:44px}
 #more16 nav{max-height:60dvh;overflow:auto}
 }
 @media(max-width:355px){
@@ -6425,29 +5657,6 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #viewPlaces .vseg button{padding-inline:5px;font-size:13px}
 #viewPlaces #areaBox{padding-left:6px}
 #mapBox #streetSwitch button{padding:0 7px}
-}
-@media(max-width:767px){
-#mapBox:has(#peekDeck:not([hidden])) .mtools{top:max(10px,env(safe-area-inset-top))}
-#mapBox:has(#peekDeck:not([hidden])) .mtools button:not(#mFull){display:none}
-#mapBox:has(#peekDeck:not([hidden])) #streetSwitch{top:max(10px,env(safe-area-inset-top))}
-#mapBox #peekDeck{max-height:calc(100% - 80px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;padding:3px;left:5px;right:5px;bottom:6px}
-#peekDeck .peek-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#peekDeck .peek-thumb:not(:has(.peek-stop-num)){display:none}
-#peekDeck .peek-save{width:44px;height:44px;flex-basis:44px}
-#peekDeck .peek-radius{mask-image:none;scrollbar-width:thin;gap:4px}
-#peekDeck .mradius-btn{padding-inline:6px}
-#peekDeck .peek-pos{padding:5px;min-height:44px;max-height:none}
-#peekDeck .peek-card{padding:8px}
-#peekDeck .peek-read{min-height:44px}
-#peekDeck .peek-hook{display:none}
-#peekDeck .peek-r3{justify-content:flex-start}
-#mapBox:has(#peekDeck:not([hidden])) :is(.mbounds-banner,.marea){display:none}
-}
-@media(max-width:767px){
-#peekDeck .peek-radius{flex-wrap:wrap;justify-content:space-between}
-#peekDeck .mradius-clear:disabled{display:none}
-#peekDeck .mradius-clear:not(:disabled){flex:1 0 100%}
-#peekDeck .peek-nav button:disabled{opacity:1;color:#59625b;background:#eee;border-color:#888}
 }
 </style><style>
 #browseLA,.jumpStory{font:700 16px var(--sans);color:#07573c;background:none;border:none;min-height:44px;cursor:pointer;padding:0 2px}
@@ -6508,25 +5717,354 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #guideBody .dayStop button{padding:8px;min-height:44px}
 #guideBody .dayStop button:disabled{background:#eee;color:#616161;border-color:transparent;cursor:default}
 #dayFeedback{font-weight:bold;color:#14543c}
-</style><style id="peekCompact">/* Compact nearby panel: one card, controls in a slim row under the place */
-#peekDeck{background:var(--card)!important;border:2px solid var(--frame)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--press-shadow)!important;padding:10px 12px 8px!important;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"track track" "pos nav" "rad rad";column-gap:8px;row-gap:6px;width:min(420px,calc(100% - 72px))}
-#peekDeck[hidden]{display:none!important}
-#peekDeck .peek-bar{display:contents!important}
-#peekDeck .peek-track{grid-area:track;padding-bottom:7px;border-bottom:1px solid var(--rule);border-radius:0}
-#peekDeck .peek-card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;gap:10px}
-#peekDeck .peek-thumb{display:none!important}
-#peekDeck .peek-name{font-size:15px}
-#peekDeck .peek-read{min-height:0!important;padding:2px 0!important;font-size:.84rem!important}
-#peekDeck .peek-save{width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important}
-#peekDeck .peek-pos{grid-area:pos;align-self:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;max-height:none!important;display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font:700 11px/1.2 var(--mono)!important;color:var(--muted)!important}
-#peekDeck .peek-nav{grid-area:nav;gap:4px!important}
-#peekDeck .peek-nav button{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;border-width:1.5px!important;border-radius:8px!important;box-shadow:none!important;font-size:14px!important}
-#peekDeck .peek-radius{grid-area:rad;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;gap:6px!important;flex-wrap:nowrap!important;-webkit-mask-image:none!important;mask-image:none!important;overflow-x:auto}
-#peekDeck .peek-radius[hidden]{display:none!important}
-#peekDeck .peek-radius-lbl{font-size:10.5px!important;margin-right:0}
-#peekDeck .peek-radius .mradius-btn,#peekDeck .peek-radius .mradius-clear{min-height:30px!important;padding:3px 10px!important;font-size:.78rem!important;border-width:1.5px!important;border-radius:999px!important;box-shadow:none!important;flex:0 0 auto}
-#peekDeck .peek-radius{justify-content:flex-start!important}
-@media(max-width:759px){#peekDeck{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;padding:9px 10px 7px!important}#peekDeck .peek-nav button,#peekDeck .peek-save{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}#peekDeck .peek-radius .mradius-btn,#peekDeck .peek-radius .mradius-clear{min-height:36px!important}}
+</style><style id="mapDetailStyles">
+/* One map selection surface in normal layout, the mobile dialog and fullscreen. */
+#mapView {
+    --map-font: "Inter", system-ui, sans-serif;
+    --sheet: #fff;
+    --subtle: #f8f7f2;
+    --ink-map: #172b25;
+    --muted-map: #41534b;
+    --action-map: #07523b;
+    --edge-map: #65796f;
+    --rule-map: #dce2dd;
+    --focus-map: #174ea6;
+    --hit: 44px;
+    --gap: 8px;
+    --inset: 12px;
+    --pad: 24px;
+    --corner: 8px;
+    --panel-width: clamp(20rem, 32vw, 26.25rem);
+    --ink: var(--ink-map);
+    --muted: var(--muted-map);
+    --paper: var(--subtle);
+    --card: var(--sheet);
+    --surface: var(--subtle);
+    --accent: var(--action-map);
+    --accent-wash: #eaf3ee;
+    --on-accent: white;
+    --border-ui: var(--edge-map);
+    --frame: var(--edge-map);
+    --rule: var(--rule-map);
+    color-scheme: light;
+    color: var(--ink-map);
+}
+#mapView, #mapView * {
+    font-family: var(--map-font);
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+#mapView :is(button, a, summary, select, [role=button]) {
+    box-sizing: border-box;
+    min-width: var(--hit);
+    min-height: var(--hit);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    cursor: pointer;
+    scroll-margin: 8px;
+}
+#mapView :is(a,button):where(:not(#decoLA,#mSheetOpen)) { display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; }
+#mapView :is(summary,a) { color: var(--action-map); text-decoration: underline; text-underline-offset: .2em; }
+#mapView summary { padding-block: 12px; line-height: 1.4; }
+#mapView button:where(:not(#decoLA)), #mapView select {
+    color: var(--ink-map);
+    background: var(--sheet);
+    border: 1px solid var(--edge-map);
+    border-radius: var(--corner);
+    box-shadow: none;
+    transform: none;
+    padding: 8px 12px;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+#mapView button:where(:not(#decoLA)):is(:hover,:active):not([disabled]):not([aria-disabled=true]) {
+    background: #eaf3ee;
+    border-color: var(--action-map);
+    color: var(--action-map);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    transform: none;
+}
+#mapView button[aria-pressed=true] {
+    background: var(--action-map);
+    color: var(--sheet);
+    border-color: var(--action-map);
+    box-shadow: none;
+}
+#mapView button:is([aria-disabled=true],:disabled) {
+    background: var(--subtle);
+    color: var(--muted-map);
+    border-style: dashed;
+    cursor: default;
+    opacity: 1;
+}
+#mapView :is(#mapBox:not(.mfull),#mSide,#mSheetOpen) {
+    border: 1px solid var(--edge-map);
+    border-radius: var(--corner);
+    box-shadow: none;
+}
+#mapView #mSide, #mDetail { background: var(--sheet); }
+#mapView #mDetail { color: var(--ink-map); font-size: 1rem; line-height: 1.55; min-width: 0; }
+#mapView .md-bar, #mSteps, #peekRadius .mradius-btns {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+#mapView .md-bar {
+    flex: none;
+    padding: 12px clamp(12px,1.5vw,20px);
+    border-bottom: 1px solid var(--rule-map);
+}
+#mapView #mBack, #mapView #mDetail .h-area, #mapView #mDetail .aly, #mapView #mDetail .mnear button {
+    color: var(--action-map);
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+#mapView #mBack { margin-inline-end: auto; text-decoration: none; }
+#mapView #mBack::before { content: "←" / ""; }
+#mapView #mBack:hover { text-decoration: underline; }
+#mapView #mDetailSave svg { width: 16px; height: 16px; }
+#mapView :is(#mClose,#peekPrev,#peekNext,.mtools button,.map-pan-controls button,.aclose) {
+    justify-content: center;
+    padding: 4px;
+    font-size: 1.25rem;
+    line-height: 1;
+    flex: none;
+}
+#mapView #mClose { font-size: 1.55rem; }
+#mapView #mCard {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: var(--pad);
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+#mapView #mCard .pk-eyebrow, #mapView #mRadiusState, #mapView .streetMeta, #mapView .aly-flag,
+#mapView .aly-note, #mapView .atlasbox :is(dt,code), #mapView .source-warning, #mapView #mRadiusLabel {
+    font-weight: 500;
+    font-size: .875rem;
+    line-height: 1.45;
+    color: var(--muted-map);
+}
+#mapView #mCard :is(p,h3,address,ul,dl,dd) { margin: 0; }
+#mapView #mTitle { margin-top: 8px; text-wrap: balance; font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+#mapView #mDetail .h-area { font-size: 1rem; }
+#mSteps { padding: 12px 0; border-top: 1px solid var(--rule-map); touch-action: pan-y pinch-zoom; }
+#peekPos { flex: 1 1 7rem; font-size: .9375rem; font-weight: 600; }
+#peekRadius { padding-bottom: 16px; border-bottom: 1px solid var(--rule-map); }
+#mRadiusLabel, #mRadiusState:not(:empty) { display: block; }
+#mRadiusLabel { margin-bottom: 6px; }
+#mRadiusState:not(:empty) { margin-top: 8px; }
+#mapView #peekRadius button { padding-inline: 10px; }
+#mapView .mradius-btn[aria-pressed=true]::before { content: "✓" / ""; }
+#mapView #mContent > :not(:empty) { margin-block: 16px 0; }
+#mapView #mContent .k { font-weight: 400; font-size: 1rem; line-height: 1.55; color: var(--ink-map); }
+#mapView #mContent .a { font-style: normal; font-size: 1rem; color: var(--ink-map); line-height: 1.45; }
+#mapView #mContent .ak-badge {
+    display: block;
+    padding: 0; margin: 0;
+    background: transparent; border: none;
+    font-size: .875rem; line-height: 1.45; font-weight: 500;
+    color: var(--muted-map);
+}
+#mapView #mContent .streetMeta { margin-top: 0; }
+#mapView #mContent .w { color: var(--ink-map); }
+#mapView #mContent #mEvidence:not(:empty) { margin-top: 24px; }
+#mapView #mContent details {
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--rule-map);
+    border-radius: 0;
+    margin-inline: 0;
+    background: transparent;
+}
+#mapView #mContent summary { font-size: .9375rem; font-weight: 600; }
+#mapView .source-warning { display: block; margin-top: 5px; }
+#mapView .atlasbox dl { display: block; font-size: .9375rem; }
+#mapView .atlasbox dt { padding-top: 12px; }
+#mapView .atlasbox code { padding: 2px 4px; white-space: normal; }
+#mapView #mCard .mnear { list-style: none; padding: 12px 0 0; border-top: 1px solid var(--rule-map); }
+#mapView .mnear li > span, #mapView .mnear-dist { color: var(--muted-map); font-size: .875rem; }
+#mapView .mnear button { flex-wrap: wrap; }
+#mapView #mContent .pivots { flex-wrap: wrap; gap: var(--gap); }
+#mapView .map-pan-controls { gap: var(--gap); }
+#mapView #mSheetOpen { background: var(--sheet); color: var(--ink-map); justify-content: space-between; }
+#mapView #mSheetBar { background: var(--sheet); }
+#mapView #mSide[data-state=detail] .msheet-row { display: none; }
+#mapView #mSide[data-state=detail] #mSheetBar { min-height: 24px; border: none; padding: 12px 0 8px; }
+#mapView #mSide[data-state=detail] .md-bar { padding-top: 8px; }
+/* Tools stay grouped at the safe upper left. Blank space between them passes through. */
+#mapTools {
+    position: absolute;
+    z-index: 6;
+    inset: calc(var(--inset) + env(safe-area-inset-top)) auto auto calc(var(--inset) + env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: min(25rem, calc(100% - 2 * var(--inset) - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    pointer-events: none;
+}
+#mapTools > * { pointer-events: auto; max-width: 100%; }
+#mapView #atlasWrap { display: flex; align-items: center; min-width: 0; position: relative; }
+#mapView .mtools { display: flex; flex-wrap: wrap; gap: var(--gap); pointer-events: none; }
+#mapView .mtools button { pointer-events: auto; }
+#mapView .mtools svg { width: 20px; height: 20px; }
+#mapView #mFit { font-size: .9375rem; }
+#mapView :is(.mbounds-banner,.marea) {
+    position: static; transform: none; width: fit-content;
+    box-shadow: none; border: 1px solid var(--edge-map);
+    color: var(--ink-map); background: var(--sheet); padding: 6px 10px;
+    max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere;
+}
+#mapView #scaleRoad { background: var(--sheet); color: var(--ink-map); font-size: .875rem; }
+#mapView #mEmpty {
+    position: static; transform: none; width: 100%; flex-shrink: 0;
+    background: var(--sheet); color: var(--ink-map); border: 1px solid var(--edge-map);
+    box-shadow: none;
+}
+#mapBox.mfull #mDetail {
+    position: absolute;
+    inset: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) auto;
+    z-index: 9;
+    width: var(--panel-width);
+    border: 1px solid var(--edge-map);
+    border-radius: var(--corner);
+}
+@media (min-width:768px) {
+    #mapBox.mfull:has(#mDetail:not([hidden])) #mapTools { max-width: calc(100% - var(--panel-width) - 48px); }
+}
+@media (width < 768px) {
+    #mapView { --pad: 16px; }
+    #mapView #mSide { height: 82dvh; border-radius: 14px 14px 0 0; }
+    #mapView #mSide .md-bar { padding: 8px 16px 12px; }
+    #mapBox.mfull #mDetail {
+        inset: auto 0 0;
+        width: 100%;
+        max-height: 50dvh;
+        padding-bottom: env(safe-area-inset-bottom);
+        border-radius: 12px 12px 0 0;
+    }
+    #mapBox.mfull:has(#mDetail:not([hidden])) #scaleRoad { bottom: calc(50dvh + 8px); }
+    #mapBox.mfull:has(#mDetail:not([hidden])) #mapTools { max-height: calc(50dvh - 46px); overflow: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 360px) {
+    #mapView #mBack::before { content: none; }
+    #mapView #mDetailSave { padding-inline: 8px; }
+    #mapView #mSteps { gap: 8px; }
+    #mapView #peekRadius button { flex: 1 0 auto; }
+}
+@media (max-height: 540px) {
+    #mapView #mDetail { overflow-y: auto; overscroll-behavior: contain; }
+    #mapView #mCard { overflow: visible; flex: none; }
+}
+#mapView :focus-visible {
+    outline: 3px solid var(--focus-map) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px var(--sheet) !important;
+}
+#mapView :is(#mapCv,#mCard,.m-browse-in):focus-visible {
+    outline-offset: -5px !important;
+    box-shadow: inset 0 0 0 6px var(--sheet) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+    #mapView, #mapView * { animation: none; transition: none; scroll-behavior: auto; }
+}
+@media (forced-colors:active) {
+    #mapView :focus-visible { outline-color: Highlight !important; box-shadow: none !important; }
+    #mapView [aria-pressed=true] { border: 2px solid ButtonText !important; }
+}
+@media (min-width:768px) {
+    #mapView #mSheetOpen { display: none; }
+}
+#mapView .mapgrid { min-width: 0; }
+#mapView #mCard .h-area { margin-top: 4px; }
+#mapView #mDetail #mContent a { gap: 4px; }
+#mapView #mDetail .source-warning { text-decoration: none; }
+#mapView #mSide .mhd-title { scroll-margin: 8px; }
+#mapView #mBoundsBanner button { font-size: .875rem; }
+#mapView #mSide .m-browse-in { scroll-padding: 8px; }
+#mapView #mDetail #mContent :is(.pivot-btn,.streetFocus) { padding: 8px; }
+#mapView .mtools #mFull[aria-pressed=true] { outline: 2px solid var(--sheet); }
+#mapView :is(.mtools,.md-bar) svg { flex-shrink: 0; }
+#mapView #mSteps button { font-size: 1.375rem; }
+@media (width < 768px) {
+    html:has(#mSide[aria-modal=true]) { overflow: hidden; }
+}
+#mapView #mtry button { min-height: var(--hit); border: 1px solid var(--edge-map); }
+#mapView #decoLA small { letter-spacing: 0; font-family: var(--map-font); }
+#mapView #mSheetOpen small { color: var(--muted-map); }
+#mapBox:not(.mfull) { scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px)); }
+#mapView .mapgrid { scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px)); }
+#mapView #mapTools :is(button,select), #mapView .md-bar button { scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px)); }
+#mapView #mapBox.mfull :is(button,select) { scroll-margin-top: 8px; }
+#mapView #mapTools:has(#mEmpty:not([hidden])) {
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    pointer-events: auto;
+    overscroll-behavior: contain;
+}
+#mapTools:has(#mEmpty:not([hidden])) > * { flex: none; }
+@media(width < 768px) {
+   #mapView #mapBox:not(.mfull) { scroll-margin-top: 56px; }
+}
+#mapView #atlasWrap {
+    width: 100%;
+    background: var(--sheet);
+    color: var(--ink-map);
+    border: 1px solid var(--edge-map);
+    border-radius: var(--corner);
+    padding-inline-start: 10px;
+}
+#mapView #atlasWrap label { color: var(--muted-map); font-size: .875rem; }
+#mapView #atlasSel {
+    min-width: 0; width: 100%; text-overflow: ellipsis;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 6px 28px 6px 10px;
+    min-height: 44px;
+    height: max(44px,2.75rem);
+    font-size: 1rem;
+    border: none;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+#atlasWrap::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: calc(50% - 6px);
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+@media (max-width: 410px) {
+    #mapView #atlasWrap label { position: absolute; clip-path: inset(50%); }
+    #mapView #atlasWrap { padding-inline-start: 0; }
+}
+/* Short landscape windows need one toolbar row above the map and sheet. */
+@media (width < 768px) and (max-height: 330px) {
+    #mapView #mapBox.mfull #mapTools { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    #mapView #mapBox.mfull #atlasWrap { flex: 1 1 72px; min-width: 72px; padding: 0; }
+    #mapView #mapBox.mfull #atlasWrap label { position: absolute; clip-path: inset(50%); }
+    #mapView #mapBox.mfull #atlasSel { font-size: .875rem; }
+    #mapView #mapBox.mfull .mtools { flex: none; }
+}
 </style></head>
 
 <body>
@@ -6550,13 +6088,13 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                                 <path d="M14 4l8 8-8 8v-5H2V9h12z" />
                             </svg></span></p>
                 </div>
-                
+
 <div class="intro16">
 
 <p class="kicker16">An A–Z of Los Angeles County</p>
 <p class="heading16"><b id="tallyN">7,192</b> places</p>
 <p class="by">Compiled by Nate Schulman with Antigravity, Claude &amp; Gemini</p>
-                
+
 <div class="rooms-wrap">
 <nav class="parts" aria-label="Browse the directory">
 <a id="toPlaces" href="#map" aria-current="page">Places</a>
@@ -6597,7 +6135,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                             <button type="button" data-view="list" aria-pressed="false">List</button><button
                                 type="button" data-view="map" aria-pressed="true">Map</button>
                         </div>
-                        
+
                         <button type="button" class="list-filters-btn" id="listFiltersBtn" aria-expanded="false"
                             aria-controls="listFiltersDrawer" data-has-active="false">
                             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -6633,51 +6171,36 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 
             <section class="mapv" id="mapView" aria-labelledby="mapH">
                 <h2 id="mapH" class="sr">Interactive map of places in Los Angeles County</h2>
-                <p id="mapHow" class="sr">Use arrow keys to pan the map, plus and minus to zoom, 0 to fit all places,
-                    and Enter or Space to select a place or expand a cluster near the center. With a place selected,
-                    arrow keys step between nearby places, Shift plus arrows pan the map, Enter opens full details, and
-                    Escape clears selection. Press Tab to leave the map.</p>
+                <p id="mapHow" class="sr">Arrow keys pan. Use plus and minus to zoom, 0 to fit, and Enter or Space to select a place or expand a cluster.
+                With a selection, Left and Right step through places, Up and Down move by direction, Shift with arrows pans, Enter opens details, and Escape clears selection. Tab leaves the map.</p>
                 <div class="wrap">
                     <div class="mapgrid">
                         <div class="mapbox" id="mapBox">
-                            <div id="streetSwitch" role="group" aria-label="Map background" hidden><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles" hidden>Downtown</button><div id="atlasWrap" hidden><label for="atlasSel">Boundaries</label><select id="atlasSel" aria-label="Boundary layer behind the map"></select></div><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
+                            <div id="streetSwitch" role="group" aria-label="Map background" hidden><button type="button" id="streetBtn" aria-pressed="true">Loading…</button><button type="button" id="dotBtn" aria-pressed="false">Original</button></div><button type="button" id="dtlaBtn" title="Center on Downtown Los Angeles" hidden>Downtown</button><div aria-hidden="true" id="scaleRoad"></div><canvas id="mapCv" tabindex="0" role="application" aria-roledescription="map"
                                 aria-label="Street map of places in Los Angeles County" aria-describedby="mapHow"></canvas>
+                                <div id="mapTools">
+                                <div id="atlasWrap" hidden><label for="atlasSel">Boundaries</label><select id="atlasSel" aria-label="Boundaries on the map"></select></div>
                             <div class="mtools" role="group" aria-label="Map controls">
-                                <button type="button" id="mZoomIn" aria-label="Zoom in">+</button>
-                                <button type="button" id="mZoomOut" aria-label="Zoom out">&minus;</button>
-                                <button type="button" id="mFit"
-                                    aria-label="Fit the map to the places shown">Fit</button>
-                                <button type="button" id="mFull" class="mfs" aria-pressed="false"
-                                    aria-label="Show the map full screen" title="Full screen"><svg viewBox="0 0 24 24"
-                                        width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
-                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                                    </svg></button>
-                            </div>
-                            <div class="mbounds-banner" id="mBoundsBanner" hidden role="status">
-                                <span class="mbounds-dot" aria-hidden="true"></span>
-                                <span>Synced to map view</span>
-                                <button type="button" id="mBoundsOff">Turn off</button>
-                            </div>
-                            <div class="mempty" id="mEmpty" hidden role="status"></div>
-                            <div class="mtip" id="mTip" hidden></div>
-                            <div class="peek-deck" id="peekDeck" hidden role="region"
-                                aria-label="Nearby places carousel">
-                                <div class="peek-bar">
-                                    <span class="peek-pos" id="peekPos"></span>
-                                    <div class="peek-nav">
-                                        <button type="button" id="peekPrev" aria-label="Previous place">&larr;</button>
-                                        <button type="button" id="peekNext" aria-label="Next place">&rarr;</button>
-                                        <button type="button" id="peekClose"
-                                            aria-label="Close nearby preview">&times;</button>
-                                    </div>
+                                    <button type="button" id="mZoomIn" aria-label="Zoom in">+</button>
+                                    <button type="button" id="mZoomOut" aria-label="Zoom out">&minus;</button>
+                                    <button type="button" id="mFit"
+                                        aria-label="Fit the map to the places shown">Fit</button>
+                                    <button type="button" id="mFull" class="mfs" aria-pressed="false"
+                                        aria-label="Show the map full screen" title="Full screen"><svg viewBox="0 0 24 24"
+                                            width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+                                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                                        </svg></button>
                                 </div>
-                                <div class="peek-radius" id="peekRadius" hidden role="group"
-                                    aria-label="Filter within radius of selected place"></div>
-                                <div class="peek-track" id="peekTrack" role="group" tabindex="0"
-                                    aria-label="Swipe or use left and right arrow keys to step through nearby places">
+                                <div class="mbounds-banner" id="mBoundsBanner" hidden role="status">
+                                    <span class="mbounds-dot" aria-hidden="true"></span>
+                                    <span>Synced to map view</span>
+                                    <button type="button" id="mBoundsOff">Turn off</button>
                                 </div>
+                                <button type="button" id="mClearRadius" hidden>Clear radius</button>
+                                <div class="mempty" id="mEmpty" hidden></div>
                             </div>
+                            <div class="mtip" id="mTip" aria-hidden="true" hidden></div>
                         </div>
                         <button type="button" class="msheet-trigger" id="mSheetOpen" aria-expanded="false"
                             aria-controls="mSide"><span id="mSheetOpenTxt">Filters &amp; status
@@ -6693,7 +6216,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                             <div class="m-browse" id="mBrowse">
                                 <div class="m-browse-in" tabindex="0" role="region" aria-label="Map filters and legend">
                                     <header class="mhd">
-                                        <h2 class="mhd-title">Explore the map</h2>
+                                        <h2 class="mhd-title" id="mFilterHeading" tabindex="-1">Explore the map</h2>
                                         <p class="mlede">Search for a place or street. Zoom in to see streets and places, or Fit to see the county.</p>
                                     </header>
                                     <div class="m-saved-bar" id="savedBar" data-active="false" hidden>
@@ -6796,10 +6319,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                                     </div>
                                 </div>
                             </div>
-                            <div class="m-detail" id="mDetail" hidden>
+                            <aside aria-labelledby="mTitle" class="m-detail" id="mDetail" hidden>
                                 <div class="md-bar">
-                                    <button type="button" class="md-back" id="mBack">&larr; Back to filters</button>
-                                    <span class="md-id" id="mDid"></span>
+                                    <button type="button" class="md-back" id="mBack">Back to filters</button>
                                     <button type="button" class="md-save" id="mDetailSave" aria-pressed="false"
                                         aria-label="Save place">
                                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -6812,8 +6334,23 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                                         aria-label="Close place details">&times;</button>
                                 </div>
                                 <div class="pick mcard" id="mCard" tabindex="0" role="region"
-                                    aria-label="Place details"></div>
-                            </div>
+                                    aria-label="Place details">
+                                    <p class="pk-eyebrow"><span id="mCategory"></span> · <span id="mDid"></span></p>
+                                    <h3 id="mTitle" tabindex="-1"></h3>
+                                    <button type="button" class="h-area"></button>
+                                    <div id="mSteps" role="group" aria-label="Nearby places">
+                                        <span id="peekPos"></span>
+                                        <button type="button" id="peekPrev" aria-label="Previous place">←</button>
+                                        <button type="button" id="peekNext" aria-label="Next place">→</button>
+                                    </div>
+                                    <div id="peekRadius" role="group" aria-labelledby="mRadiusLabel" aria-describedby="mRadiusState">
+                                        <span id="mRadiusLabel">Radius</span>
+                                        <div class="mradius-btns"></div>
+                                        <span id="mRadiusState"></span>
+                                    </div>
+                                    <div id="mContent"></div>
+                                </div>
+                                </aside>
                         </div>
                     </div>
                     <div class="map-pan-controls" role="group" aria-label="Pan main map without dragging"><span>Move map:</span>
@@ -6822,7 +6359,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                         <button type="button" data-main-pan="1,0" aria-label="Pan map east">→</button>
                         <button type="button" data-main-pan="0,1" aria-label="Pan map south">↓</button>
                     </div>
-                    <p class="sr" id="mSay" aria-live="polite"></p>
+                    <p class="sr" id="mSay" aria-live="polite" aria-atomic="true"></p>
                 </div>
             </section>
 
@@ -7337,14 +6874,17 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     const hits = ATLAS.ctx(x.gx, x.gy); if (!hits.length) return '';
                     const rows = hits.map(h => {
                         const pl = ATLAS.PL[h.a.p];
-                        return `<dt>${esc(h.def.ctx)}</dt><dd><button type="button" class="aly" data-aly="${h.def.id}" data-ai="${h.i}">${esc(h.a.n)}</button>${h.a.p ? ` <code>${esc(h.a.p.replace(/LAA-([A-Z]+)-\d{5}/,"LAA-$1"))}</code>` : ''}${pl && (h.def.id === 'latn' || h.def.id === 'brw') && pl.st && !/^Single/.test(pl.st) && !/^Corroborated/.test(pl.st) ? `<span class="aly-flag">${esc(ATLAS.status(h.a.p))}</span>` : ''}</dd>`;
+                        return `<dt>${esc(h.def.ctx)}</dt><dd><button type="button" class="aly" data-aly="${h.def.id}" data-ai="${h.i}">${esc(boundaryName(h.a.n))}</button>${h.a.p ? ` <code>${esc(h.a.p.replace(/LAA-([A-Z]+)-\d{5}/,"LAA-$1"))}</code>` : ''}${pl && (h.def.id === 'latn' || h.def.id === 'brw') && pl.st && !/^Single/.test(pl.st) && !/^Corroborated/.test(pl.st) ? `<span class="aly-flag">${esc(ATLAS.status(h.a.p))}</span>` : ''}</dd>`;
                     }).join('');
                     const ln = hits.find(h => h.def.id === 'latn'), bn = hits.find(h => h.def.id === 'brw');
                     const names = [ln, bn].filter(Boolean).map(h => norm(h.a.n));
                     const filed = norm(x.areaTitle || x.h || '');
                     const note = filed && names.length && !names.includes(filed) && !hits.some(h => norm(h.a.n) === filed)
                         ? `<p class="aly-note">Filed under ${esc(x.areaTitle || x.h)}; the pin falls in ${esc((ln || bn).a.n)}.</p>` : '';
-                    return `<div class="atlasbox"><p class="ab-h">Atlas · where this sits</p><dl>${rows}</dl>${note}</div>`;
+                    const warnings = hits.filter(h => ['brw','latn'].includes(h.def.id) && h.a.p &&
+                        (ATLAS.PL[h.a.p]?.od || /disputed/i.test(ATLAS.PL[h.a.p]?.st || '')));
+                    const flag = warnings.length ? '<span class="source-warning">Disputed or open boundary finding</span>' : '';
+                    return `<details class="atlasbox"><summary>Boundary sources and findings${flag}</summary><dl>${rows}</dl>${note}</details>`;
                 }
             };
             (async () => {
@@ -7401,6 +6941,10 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 ? `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3a1.5 1.5 0 0 0-1.5 1.5V17l6.5-3.25L16.5 17V4.5A1.5 1.5 0 0 0 15 3H5z"/></svg>`
                 : `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h10a1 1 0 0 1 1 1V16.8l-6-3-6 3V4.5a1 1 0 0 1 1-1z"/></svg>`;
 
+            function boundaryName(name) {
+                const labels = { 'LOS ANGELES':'Los Angeles', 'COASTAL SAN PEDRO NC':'Coastal San Pedro NC' };
+                return labels[name] || name;
+            }
             function titleArea(h) {
                 if (!h) return 'Los Angeles County';
                 let s = String(h).replace(/^UNINCORPORATED\s*-\s*/i, '').replace(/\s*·.*$/, '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
@@ -7530,29 +7074,18 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 }
             });
 
-            // ---- Inert background helper for mobile sheet & CSS fallback fullscreen
-            const PAGE_REGIONS = () => [
-                document.querySelector('nav.util'),
-                document.querySelector('.cover-wrap'),
-                document.querySelector('.rooms-wrap'),
-                $('partTwo'),
-                $('listFiltersWrap'),
-                $('mapBox'),
-                $('mSheetOpen'),
-                $('mSide'),
-                document.querySelector('.maptext-wrap'),
-                document.querySelector('.howto-wrap'),
-                $('book'),
-                document.querySelector('.discover'),
-                document.querySelector('.site-footer-wrap')
-            ].filter(Boolean);
-            function setBackgroundInert(active, excludeEl) {
-                for (const el of PAGE_REGIONS()) {
-                    if (excludeEl && (el === excludeEl || el.contains(excludeEl))) continue;
-                    if ('inert' in el) el.inert = active;
-                    if (active) el.setAttribute('aria-hidden', 'true');
-                    else if (el === utilBar) el.setAttribute('aria-hidden', String(!lastUtilOn));
-                    else el.removeAttribute('aria-hidden');
+            // Inert only siblings outside the active branch. Restore pre-existing inert states.
+            const inactiveMapSiblings = new Map();
+            function setBackgroundInert(active, root) {
+                for (const [el, value] of inactiveMapSiblings) el.inert = value;
+                inactiveMapSiblings.clear();
+                if (!active) return;
+                for (let node = root; node && node !== document.body; node = node.parentElement) {
+                    for (const sibling of node.parentElement.children) {
+                        if (sibling === node || sibling === $('mSheetBackdrop') || /^(SCRIPT|STYLE|LINK)$/.test(sibling.tagName)) continue;
+                        inactiveMapSiblings.set(sibling,sibling.inert);
+                        sibling.inert = true;
+                    }
                 }
             }
 
@@ -7793,10 +7326,13 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     const id = btn.dataset.saveId, on = savedIds.has(id);
                     btn.setAttribute('aria-pressed', String(on));
                     const nm = byId[id] ? byId[id].n : 'place';
+                    if (btn.id === 'mDetailSave') {
+                        btn.setAttribute('aria-label', 'Save ' + nm);
+                        btn.innerHTML = (on ? '<span aria-hidden="true">✓</span>' : bookmarkSvg(false)) + '<span>Save</span>';
+                        return;
+                    }
                     btn.setAttribute('aria-label', (on ? 'Remove bookmark for ' : 'Save ') + nm);
-                    btn.innerHTML = btn.classList.contains('md-save')
-                        ? bookmarkSvg(on) + `<span>${on ? 'Saved' : 'Save'}</span>`
-                        : bookmarkSvg(on);
+                    btn.innerHTML = bookmarkSvg(on);
                 });
                 const bar = $('savedBar'), cnt = $('savedCount'), tog = $('savedToggle');
                 if (bar && cnt && tog) {
@@ -7815,7 +7351,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 if (state.savedOnly && !savedIds.size) state.savedOnly = false;
                 syncSaveUI();
                 if (wasSavedOnly) render({ keepCam: true });
-                announce((adding ? 'Saved ' : 'Removed bookmark for ') + byId[id].n + '.' + (persisted ? '' : ' Browser storage is unavailable; this change is for this session only.'));
+                const feedback = (adding ? 'Saved ' : 'Removed bookmark for ') + byId[id].n + '.' + (persisted ? '' : ' Browser storage is unavailable; this change is for this session only.');
+                if ($('mDetail').contains(document.activeElement)) $('mSay').textContent = feedback;
+                else announce(feedback);
                 const note = $('storageNote');
                 if (note) note.hidden = persisted;
             }
@@ -7979,21 +7517,21 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 render({ keepCam: true, ...(opts || {}) });
             }
             function setRadiusFilter(anchor, miles) {
-                if (!hasCoords(anchor) || !(miles > 0)) return;
+                if (!hasCoords(anchor) || !RADIUS_OPTIONS.includes(miles)) return;
                 state.trail = null;
                 if (state.radius && state.radius.anchor && state.radius.anchor.id === anchor.id && state.radius.miles === miles) {
                     state.radius = null;
-                    render({ keepCam: true });
+                    render({ keepCam: true, radiusChange: true });
                     return;
                 }
                 state.radius = { anchor, miles };
-                render({ keepCam: true });
+                render({ keepCam: true, radiusChange: true });
                 if (!state.boundsSync && typeof pm !== 'undefined' && pm.frameRadius) pm.frameRadius(anchor, miles);
             }
             function clearRadiusFilter() {
                 if (!state.radius) return;
                 state.radius = null;
-                render({ keepCam: true });
+                render({ keepCam: true, radiusChange: true });
             }
             function hl(text, terms) {
                 let s = esc(text);
@@ -9114,7 +8652,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     if (rv) {
                         const idx = rv.lastIndexOf(':');
                         if (idx > 0) {
-                            const ancId = rv.slice(0, idx), mi = parseFloat(rv.slice(idx + 1));
+                            const ancId = rv.slice(0, idx), raw = rv.slice(idx+1), mi = /^(?:\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : NaN;
                             if (byId[ancId] && hasCoords(byId[ancId]) && mi > 0 && mi <= 25) state.radius = { anchor: byId[ancId], miles: mi };
                         }
                     }
@@ -9133,6 +8671,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                         if (adesv) ast.des = adesv;
                     }
                     if (!initial) {
+                        if (pm.getSelected() && !pendingPlaceId) pm.select(null,false,{silent:true});
                         if (pendingTrailId) {
                             const tr = CURATED_TRAILS.find(t => t.id === pendingTrailId);
                             pendingTrailId = '';
@@ -9378,7 +8917,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             }));
 
             // ---- Cover rotating tally + Curated Trails + Archive Card
-            const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const motion = matchMedia('(prefers-reduced-motion: reduce)');
+            let still = motion.matches;
+            motion.addEventListener('change', () => { still = motion.matches; });
             const POOL = D.filter(x => x.k && x.ak !== 'hidden' && x.ak !== 'withheld' && x.c !== 'Private Home' && x.n.length > 5 && x.n.length < 34 &&
                 /^[A-Z0-9]/.test(x.n) && !/[–—"“”‘’(),\/]|\b(RIP|Residence|Home|House|Estate|owns|lived|sketchy)\b/.test(x.n));
             const ARCHIVE_POOL = D.filter(x => x.k && x.ak !== 'hidden' && x.ak !== 'withheld' && x.c !== 'Private Home' &&
@@ -9533,10 +9074,10 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 const tierOf = z => z >= 15 ? 'street' : z >= 11 ? 'neighborhood' : 'overview';
                 let mW = 0, mH = 0, lastW = 0, lastH = 0, dpr = 1, mAct = [], mSel = null, mHov = null, mHovCl = null, mUser = false, mShown = false, fitS = 0.06;
                 let mIntroT0 = -1, mIntroPend = false, mOrd = null; const INTRO = 2400, FADE = 700;
-                let mReveal = 1, mRevT0 = 0, mAnim = null, mRaf = 0, mCol = {}, homeS = 0.06, mArea = null, lastTier = '', detailOpen = false;
+                let mReveal = 1, mRevT0 = 0, mAnim = null, mRaf = 0, mCol = {}, homeS = 0.06, mArea = null, lastTier = '';
                 let mClusters = [], mSingles = [], layoutCacheKey = '', lastSheetOpener = null;
                 let camAnimMoved = false, boundsTimer = 0, lastDragSync = 0;
-                const deck = { open: false, items: [], idx: 0, mode: 'nearby', label: '', prog: false, scrollTimer: 0 };
+                const deck = { open: false, items: [], idx: 0, mode: 'nearby', label: '' };
                 const clampS = s => Math.max(fitS * 0.85, Math.min(MAXS, s));
                 let loading=false,streets=true,loaded=false,seat=0,cache='',layer=document.createElement('canvas'),idx=new Map();
 const town=()=>({x:7508*KX,y:-4509,s:mW<540?6.4:5.7});
@@ -9550,7 +9091,6 @@ function switchStreets(on){
 $('streetBtn').onclick=()=>switchStreets(true);
 $('dotBtn').onclick=()=>switchStreets(false);
 $('dtlaBtn').onclick=()=>{select(null);mUser=true;goCam(town(),true)};
-$('mCard').addEventListener('click',e=>{if(e.target.closest('[data-streetFocus]')&&mSel){if(window.innerWidth<768&&!mbox.classList.contains('mfull'))setSheet('collapsed');mUser=true;switchStreets(true);goCam({x:mSel.gx,y:mSel.gy,s:Math.max(9,cam.s)},true)}});
 async function initRoads(){if(loading||loaded)return;loading=true;$('streetBtn').textContent='Loading…';
  try{
  const res=await fetch('la-streets-2025-v1.bin');
@@ -9691,29 +9231,54 @@ const home = () => fitFor(mAct,null,false);
                     const s = clampS(Math.min(mW / bw, mH / bh));
                     mUser = true; goCam({ x: (b.minGx + b.maxGx) / 2, y: (b.minGy + b.maxGy) / 2, s }, !!anim);
                 }
+                // Project into the usable map rectangle. The desktop sidebar is already outside the canvas.
+                function mapSpace() {
+                    const b = cv.getBoundingClientRect();
+                    const chrome = $('mapTools').getBoundingClientRect();
+                    const top = Math.max(0, chrome.bottom - b.top);
+                    let right = mW, bottom = mH;
+                    if (full() && mSel && !detail.hidden) {
+                        const r = detail.getBoundingClientRect();
+                        if (small.matches) bottom = r.top - b.top;
+                        else right = r.left - b.left;
+                    }
+                    const t = Math.min(top, Math.max(0,bottom - 56));
+                    return { left:16, top:t + 16, right:right - 16, bottom:bottom - 16,
+                             w:Math.max(24,right - 32), h:Math.max(24,bottom - t - 32),
+                             x:right / 2, y:(t + bottom) / 2 };
+                }
+                function centered(x,y,s,r = mapSpace()) {
+                    return { x:x + (mW/2 - r.x)/s, y:y + (mH/2 - r.y)/s, s };
+                }
+                function panToPin(x, forceCenter) {
+                    if (!x || !mW || !mH) return;
+                    const r = mapSpace(), px = (x.gx-cam.x)*cam.s + mW/2, py = (x.gy-cam.y)*cam.s + mH/2;
+                    if (forceCenter || px < r.left || px > r.right || py < r.top || py > r.bottom) {
+                        mUser = true;
+                        goCam(centered(x.gx,x.gy,cam.s,r),true);
+                    }
+                }
                 function frameRadius(anchor, miles, anim) {
                     if (!hasCoords(anchor) || !mW || !mH) return;
-                    const wr = worldRadiusForMiles(anchor, miles), mob = window.innerWidth < 768;
-                    const padX = 56, padTop = 52, padBot = deck.open ? (mob ? 236 : 214) : 56;
-                    const availW = Math.max(120, mW - padX * 2), availH = Math.max(120, mH - padTop - padBot);
-                    const s = clampS(Math.min(availW / Math.max(wr.rx * 2, 120), availH / Math.max(wr.ry * 2, 120), 3.2));
-                    const shiftY = (padBot - padTop) / (2 * s);
-                    mUser = true; goCam({ x: anchor.gx, y: anchor.gy + shiftY, s }, anim !== false);
+                    const wr = worldRadiusForMiles(anchor,miles), r = mapSpace();
+                    const s = clampS(Math.min(r.w / (wr.rx * 2), r.h / (wr.ry * 2), MAXS));
+                    mUser = true; goCam(centered(anchor.gx,anchor.gy,s,r),anim !== false);
                 }
-                function clusterRadius(count) {
-                    const digits = String(count).length;
-                    return Math.max(12, Math.min(23, Math.max(9 + Math.log2(Math.max(2, count)) * 1.18, digits * 4.0 + 6.0)));
+                function fitFor(arr, pad = 16) {
+                    if (!arr.length) return { x:cam.x, y:cam.y, s:cam.s };
+                    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+                    for (const x of arr) {
+                        a = Math.min(a,x.gx); b = Math.min(b,x.gy);
+                        c = Math.max(c,x.gx); d = Math.max(d,x.gy);
+                    }
+                    const r = mapSpace(), extra = Math.max(0,pad-16)*2;
+                    const s = Math.min(Math.max(24,r.w-extra)/Math.max(c-a,120),Math.max(24,r.h-extra)/Math.max(d-b,120),3.2);
+                    return centered((a+c)/2,(b+d)/2,s,r);
                 }
-                function fitFor(arr, pad, core) {
-                    if (!arr.length) arr = MP;
-                    let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
-                    if (core && arr.length > 60) {
-                        const xs = arr.map(p => p.gx).sort((p, q) => p - q), ys = arr.map(p => p.gy).sort((p, q) => p - q);
-                        a = xs[Math.floor(arr.length * .02)]; c = xs[Math.ceil(arr.length * .98) - 1];
-                        b = ys[Math.floor(arr.length * .02)]; d = ys[Math.ceil(arr.length * .98) - 1];
-                    } else for (const x of arr) { if (x.gx < a) a = x.gx; if (x.gx > c) c = x.gx; if (x.gy < b) b = x.gy; if (x.gy > d) d = x.gy; }
-                    const bw = Math.max(c - a, 120), bh = Math.max(d - b, 120), p = pad == null ? 38 : pad;
-                    return { x: (a + c) / 2, y: (b + d) / 2, s: Math.min((mW - 2 * p) / bw, (mH - 2 * p) / bh, 3.2) };
+                function fitVisible() {
+                    if (!mAct.length) return;
+                    mUser = true; goCam(fitFor(mAct), true);
+                    say.textContent = 'Fit map to all shown places.';
                 }
                 function mResize() {
                     const r = mbox.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
@@ -9746,7 +9311,7 @@ const home = () => fitFor(mAct,null,false);
                     const f = { x: cam.x, y: cam.y, s: cam.s }, t0 = performance.now();
                     camAnimMoved = true;
                     mAnim = now => {
-                        const p = Math.min(1, Math.max(0, now - t0) / 420), e = 1 - Math.pow(1 - p, 3);
+                        const p = still ? 1 : Math.min(1, Math.max(0, now - t0) / 420), e = 1 - Math.pow(1 - p, 3);
                         cam.x = f.x + (t.x - f.x) * e; cam.y = f.y + (t.y - f.y) * e; cam.s = f.s * Math.pow(t.s / f.s, e);
                         return p < 1;
                     };
@@ -10105,6 +9670,18 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     }
                     cx.globalAlpha = 1;
                 }
+                function pointerHit(p) {
+                    let best = Infinity, hit = {};
+                    for (const item of mSingles) {
+                        const dx = item.px - p.x, dy = item.py - p.y, d = dx*dx + dy*dy;
+                        if (Math.max(Math.abs(dx),Math.abs(dy)) <= 22 && d < best) { best = d; hit = {x:item.x}; }
+                    }
+                    for (const cl of mClusters) {
+                        const dx = cl.px - p.x, dy = cl.py - p.y, d = dx*dx + dy*dy;
+                        if ((Math.max(Math.abs(dx),Math.abs(dy)) <= 22 || d <= cl.r*cl.r) && d < best) { best = d; hit = {cl}; }
+                    }
+                    return hit;
+                }
                 function clusterAt(px, py, pad) {
                     let best = null, bd = 1e9;
                     for (const cl of mClusters) {
@@ -10130,10 +9707,6 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     } else {
                         select(cl.items[0], true);
                     }
-                }
-                function hitRadius(isTouch) {
-                    const tier = tierOf(zoomOf(cam.s));
-                    return (tier === 'street' ? 22 : tier === 'neighborhood' ? 15 : 12) + (isTouch ? 8 : 0);
                 }
                 function nearest(px, py, rad) {
                     const s = cam.s, ox = mW / 2 - cam.x * s, oy = mH / 2 - cam.y * s; let best = null, bd = rad * rad;
@@ -10182,281 +9755,249 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     render({ keepCam: true });
                 });
 
-                // ---- Proximity Radius & Peek Carousel
-                function buildRadiusButtonsHtml(anchor) {
-                    const activeHere = !!(state.radius && state.radius.anchor && anchor && state.radius.anchor.id === anchor.id);
-                    const hasAnyRadius = !!state.radius;
-                    const btns = RADIUS_OPTIONS.map(m => `<button type="button" class="mradius-btn" data-rad-mi="${m}" aria-pressed="${activeHere && state.radius.miles === m}">${fmtMiLabel(m)}</button>`).join('');
-                    return btns + `<button type="button" class="mradius-clear" data-rad-clear="1" data-active="${hasAnyRadius}"${hasAnyRadius ? '' : ' disabled'}>Clear radius</button>`;
+                // Selection owns the record. The deck is just a stable sequence of eligible IDs and distances.
+                const side = $('mSide'), detail = $('mDetail'), card = $('mCard'), content = $('mContent');
+                const small = matchMedia('(max-width: 767.98px)');
+                const full = () => mbox.classList.contains('mfull');
+                const modal = () => small.matches && !full() && side.dataset.sheet === 'expanded';
+                const steps = $('mSteps'), radiusBox = $('peekRadius');
+                const liveHome = say.parentNode;
+                const clearButton = () => radiusBox.querySelector('[data-rad-clear]');
+                function buildRadiusButtonsHtml() {
+                    return RADIUS_OPTIONS.map(m => `<button type="button" class="mradius-btn" data-rad-mi="${m}" aria-pressed="false">${fmtMiLabel(m)}</button>`).join('') +
+                        '<button type="button" class="mradius-clear" data-rad-clear="1" disabled>Clear radius</button>';
+                }
+                radiusBox.querySelector('.mradius-btns').innerHTML = buildRadiusButtonsHtml();
+                function radiusStatus() {
+                    const r = state.radius;
+                    return r ? `${fmtMiLabel(r.miles)} from ${r.anchor.n} · ${fmt(mAct.length)} mapped` : '';
                 }
                 function renderPeekRadius() {
-                    const el = $('peekRadius'); if (!el) return;
-                    const cur = deck.open && deck.items[deck.idx] ? deck.items[deck.idx].x : mSel;
-                    if (!deck.open || !hasCoords(cur)) { el.hidden = true; el.innerHTML = ''; return; }
-                    el.innerHTML = `<span class="peek-radius-lbl">Radius</span>${buildRadiusButtonsHtml(cur)}`;
-                    el.hidden = false;
-                }
-                function renderPeekCard(item, idx) {
-                    const x = item.x, cat = CAT_BY_KEY[x.cat] || CAT_BY_KEY.hist, saved = savedIds.has(x.id);
-                    const metaBits = [x.areaTitle, x.yr || (item.d > 0 ? `${item.d.toFixed(2)} mi` : x.c)].filter(Boolean).join(' • ');
-                    const hook = firstSentence(x.k) || x.a || x.areaTitle;
-                    return `<article class="peek-card" data-idx="${idx}" data-id="${esc(x.id)}">` +
-                        `<div class="peek-thumb" style="${catStyleVars(cat)}">` +
-                        (deck.mode === 'trail' ? `<span class="peek-stop-num">${idx + 1}</span>` : '') +
-                        `<span class="peek-thumb-grid" aria-hidden="true"></span>` +
-                        `<span class="peek-thumb-badge cat-swatch" style="${catStyleVars(cat)}">${catSvg(x.cat)}</span>` +
-                        `<span class="peek-thumb-cat">${esc(x.c || cat.short)}</span></div>` +
-                        `<div class="peek-body"><div class="peek-r1"><h3 class="peek-name" title="${esc(x.n)}">${esc(x.n)}</h3>` +
-                        `<button type="button" class="peek-save" data-save-id="${esc(x.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove bookmark for ' : 'Save '}${esc(x.n)}">${bookmarkSvg(saved)}</button></div>` +
-                        `<p class="peek-r2">${esc(metaBits)}</p><div class="peek-r3"><p class="peek-hook">${esc(hook)}</p>` +
-                        `<button type="button" class="peek-read" data-read-id="${esc(x.id)}">Read entry &rarr;</button></div></div></article>`;
+                    radiusBox.hidden = !mSel || !hasCoords(mSel);
+                    const r = state.radius, here = r && mSel && r.anchor.id === mSel.id;
+                    radiusBox.querySelectorAll('[data-rad-mi]').forEach(b => {
+                        b.setAttribute('aria-pressed', String(!!here && r.miles === Number(b.dataset.radMi)));
+                    });
+                    if (!r && document.activeElement === clearButton()) radiusBox.querySelector('button').focus({ preventScroll:true });
+                    clearButton().disabled = !r;
+                    $('mRadiusState').textContent = radiusStatus();
+                    $('mClearRadius').hidden = !r || !!mSel;
                 }
                 function syncDeckBar() {
-                    const pos = $('peekPos'), prev = $('peekPrev'), next = $('peekNext');
-                    if (!pos) return;
-                    const it = deck.items[deck.idx]; if (!it) return;
-                    if (deck.mode === 'trail') pos.innerHTML = `<b>Stop ${deck.idx + 1} of ${deck.items.length}</b> &bull; ${esc(deck.label)}`;
-                    else {
-                        const distTxt = deck.idx === 0 ? 'Selected' : `${it.d < 0.1 ? '<0.1' : it.d.toFixed(1)} mi away`;
-                        pos.innerHTML = `<b>${deck.idx + 1} of ${deck.items.length} nearby</b> &bull; ${distTxt}`;
-                    }
-                    if (prev) prev.disabled = deck.idx <= 0;
-                    if (next) next.disabled = deck.idx >= deck.items.length - 1;
-                }
-                function panToPin(x, forceCenter) {
-                    if (!x || !mW) return;
-                    const mob = window.innerWidth < 768;
-                    const padL = 48, padR = 72, padT = 56, padB = deck.open ? (mob ? 228 : 196) : 56;
-                    const px = (x.gx - cam.x) * cam.s + mW / 2, py = (x.gy - cam.y) * cam.s + mH / 2;
-                    if (forceCenter || px < padL || px > mW - padR || py < padT || py > mH - padB) {
-                        const shiftY = deck.open ? Math.min(mob ? 92 : 76, mH * 0.17) / cam.s : 0;
-                        mUser = true; goCam({ x: x.gx, y: x.gy + shiftY, s: cam.s }, true);
+                    const n = deck.items.length, trail = deck.mode === 'trail';
+                    steps.hidden = !n;
+                    if (!n) { $('peekPos').textContent = ''; return; }
+                    steps.setAttribute('aria-label', trail ? 'Trail stops' : 'Nearby places');
+                    $('peekPos').textContent = trail ? `Stop ${deck.idx + 1} of ${n} · ${deck.label}` : `${deck.idx + 1} of ${n} nearby`;
+                    for (const [id, name, disabled] of [['peekPrev','Previous',deck.idx === 0],['peekNext','Next',deck.idx === n-1]]) {
+                        $(id).setAttribute('aria-disabled', String(disabled));
+                        $(id).setAttribute('aria-label', name + (trail ? ' stop' : ' place'));
                     }
                 }
-                function syncDeckInert() {
-                    const track = $('peekTrack'); if (!track) return;
-                    [...track.children].forEach((card, i) => {
-                        const off = i !== deck.idx;
-                        if ('inert' in card) card.inert = off;
-                        if (off) card.setAttribute('aria-hidden', 'true');
-                        else card.removeAttribute('aria-hidden');
-                    });
-                }
-                function stepDeck(nextIdx, opts) {
-                    if (!deck.open || !deck.items.length) return;
-                    const clamped = Math.max(0, Math.min(deck.items.length - 1, nextIdx));
-                    deck.idx = clamped;
-                    const item = deck.items[clamped];
-                    syncDeckBar();
-                    syncDeckInert();
-                    const track = $('peekTrack');
-                    if (track && !(opts && opts.fromScroll)) {
-                        const card = track.children[clamped];
-                        if (card) {
-                            deck.prog = true;
-                            track.scrollTo({ left: card.offsetLeft, behavior: (still || (opts && opts.instant)) ? 'auto' : 'smooth' });
-                            clearTimeout(deck.scrollTimer);
-                            deck.scrollTimer = setTimeout(() => { deck.prog = false; }, 380);
+                function openDeck(origin, selected = origin) {
+                    const tr = state.trail;
+                    deck.mode = tr ? 'trail' : 'nearby';
+                    deck.label = tr ? tr.title : '';
+                    const seen = new Set([origin.id]);
+                    const others = tr ? [] : mAct.filter(x => {
+                        if (seen.has(x.id)) return false;
+                        seen.add(x.id); return true;
+                    }).map(x => ({ x, d: haversineMi(origin, x) })).sort((a,b) => a.d - b.d);
+                    deck.items = tr ? tr.stops.filter(x => x[FK]).map(x => ({ x, d: haversineMi(tr.stops[0],x) }))
+                                    : [{ x:origin, d:0 }, ...others.slice(0,9)];
+                    deck.idx = deck.items.findIndex(it => it.x.id === selected.id);
+                    // New matches can displace the current record from the nearest nine.
+                    if (deck.idx < 0 && !tr && origin !== selected) {
+                        const current = others.find(it => it.x.id === selected.id);
+                        if (current) {
+                            deck.idx = deck.items.length - 1;
+                            deck.items[deck.idx] = current;
                         }
                     }
-                    mSel = item.x;
-                    renderPeekRadius();
-                    if (detailOpen) renderCard();
+                    deck.open = deck.idx >= 0;
+                }
+                function closeDeck() {
+                    deck.open = false; deck.items = []; deck.idx = 0; deck.label = ''; deck.mode = 'nearby';
+                }
+                function commitSelection(x) {
+                    mSel = x; mHov = mHovCl = null; tip.hidden = true;
+                    if (!x) closeDeck();
+                    renderCard();
                     kick();
-                    panToPin(item.x, !(opts && opts.softPan));
                     syncUrl();
-                    say.textContent = `${item.x.n}, ${item.x.areaTitle}. Card ${clamped + 1} of ${deck.items.length}.`;
                 }
-                function openDeck(anchor, opts) {
-                    if (!anchor) return;
-                    const tr = opts && opts.trail;
-                    if (tr) {
-                        deck.mode = 'trail'; deck.label = tr.title;
-                        deck.items = tr.stops.map((x, i) => ({ x, d: i === 0 ? 0 : haversineMi(tr.stops[0], x) }));
-                        deck.idx = Math.max(0, Math.min(deck.items.length - 1, (opts && opts.startIdx) || 0));
-                    } else {
-                        deck.mode = 'nearby'; deck.label = '';
-                        const near9 = mAct.filter(o => o !== anchor).map(o => ({ x: o, d: haversineMi(anchor, o) })).sort((a, b) => a.d - b.d).slice(0, 9);
-                        deck.items = [{ x: anchor, d: 0 }, ...near9]; deck.idx = 0;
-                    }
-                    deck.open = true;
-                    const track = $('peekTrack'), el = $('peekDeck');
-                    if (track) track.innerHTML = deck.items.map((it, i) => renderPeekCard(it, i)).join('');
-                    if (el) el.hidden = false;
-                    mbox.classList.add('has-deck');
-                    syncDeckBar(); syncDeckInert(); renderPeekRadius();
-                    if (track) {
-                        deck.prog = true;
-                        const targetCard = track.children[deck.idx];
-                        track.scrollLeft = targetCard ? targetCard.offsetLeft : 0;
-                        clearTimeout(deck.scrollTimer);
-                        deck.scrollTimer = setTimeout(() => { deck.prog = false; }, 120);
-                    }
+                function stepDeck(idx) {
+                    if (!deck.open) return;
+                    const next = Math.max(0, Math.min(idx, deck.items.length - 1));
+                    if (next === deck.idx) return;
+                    deck.idx = next;
+                    commitSelection(deck.items[next].x);
+                    panToPin(mSel, false);
+                    say.textContent = `${$('peekPos').textContent}. ${mSel.n}, ${mSel.areaTitle}.`;
                 }
-                function closeDeck(restoreFocus) {
-                    deck.open = false; deck.items = []; deck.idx = 0;
-                    if ($('peekDeck')) $('peekDeck').hidden = true;
-                    if ($('peekTrack')) $('peekTrack').innerHTML = '';
-                    if ($('peekRadius')) { $('peekRadius').hidden = true; $('peekRadius').innerHTML = ''; }
-                    mbox.classList.remove('has-deck');
-                    if (restoreFocus) cv.focus({ preventScroll: true });
-                }
+                $('peekPrev').addEventListener('click', () => stepDeck(deck.idx-1));
+                $('peekNext').addEventListener('click', () => stepDeck(deck.idx+1));
+                $('mDetailSave').addEventListener('click', () => { if (mSel) toggleSave(mSel.id); });
+                $('mClearRadius').addEventListener('click', () => { cv.focus({preventScroll:true}); clearRadiusFilter(); });
+                let swipe = null;
+                steps.addEventListener('pointerdown', e => {
+                    swipe = null;
+                    if (!e.isPrimary || e.pointerType !== 'touch' || e.target.closest('button')) return;
+                    steps.setPointerCapture(e.pointerId);
+                    swipe = e;
+                });
+                steps.addEventListener('pointercancel', () => { swipe = null; });
+                steps.addEventListener('pointerup', e => {
+                    const start = swipe; swipe = null;
+                    if (!start || e.pointerId !== start.pointerId) return;
+                    const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+                    if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.6*Math.abs(dy)) stepDeck(deck.idx - Math.sign(dx));
+                });
 
-                if ($('peekPrev')) $('peekPrev').addEventListener('click', () => stepDeck(deck.idx - 1));
-                if ($('peekNext')) $('peekNext').addEventListener('click', () => stepDeck(deck.idx + 1));
-                if ($('peekClose')) $('peekClose').addEventListener('click', () => {
-                    closeDeck(true);
-                    if (!detailOpen) { mSel = null; kick(); syncUrl(); }
-                    say.textContent = 'Closed nearby preview.';
-                });
-                if ($('peekDeck')) $('peekDeck').addEventListener('keydown', e => {
-                    if (e.key === 'ArrowRight') { e.preventDefault(); stepDeck(deck.idx + 1); }
-                    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepDeck(deck.idx - 1); }
-                    else if (e.key === 'Escape') { e.preventDefault(); closeDeck(true); if (!detailOpen) { mSel = null; kick(); syncUrl(); } say.textContent = 'Closed nearby preview.'; }
-                });
-                if ($('peekRadius')) $('peekRadius').addEventListener('click', e => {
-                    const cl = e.target.closest('button[data-rad-clear]'); if (cl) { clearRadiusFilter(); return; }
-                    const rb = e.target.closest('button[data-rad-mi]');
-                    if (rb) { const cur = deck.open && deck.items[deck.idx] ? deck.items[deck.idx].x : mSel; if (cur) setRadiusFilter(cur, parseFloat(rb.dataset.radMi)); }
-                });
-                const track = $('peekTrack');
-                if (track) {
-                    const onTrackScrollEnd = () => {
-                        if (deck.prog || !deck.open || !deck.items.length) return;
-                        const stepW = track.clientWidth + 10; if (!stepW) return;
-                        const i = Math.max(0, Math.min(deck.items.length - 1, Math.round(track.scrollLeft / stepW)));
-                        if (i !== deck.idx) stepDeck(i, { fromScroll: true });
-                    };
-                    let stmr = 0;
-                    track.addEventListener('scroll', () => { if (deck.prog) return; clearTimeout(stmr); stmr = setTimeout(onTrackScrollEnd, 95); }, { passive: true });
-                    track.addEventListener('click', e => {
-                        const sv = e.target.closest('button[data-save-id]'); if (sv) { toggleSave(sv.dataset.saveId); return; }
-                        const rd = e.target.closest('button[data-read-id]');
-                        if (rd) {
-                            const target = byId[rd.dataset.readId];
-                            if (target) {
-                                mSel = target; detailOpen = true; renderCard();
-                                if (window.innerWidth < 768 && !mbox.classList.contains('mfull')) setSheet('expanded', cv);
-                                else if ($('mBack')) $('mBack').focus({ preventScroll: true });
-                                kick();
-                            }
-                        }
-                    });
-                }
-                if ($('mDetailSave')) $('mDetailSave').addEventListener('click', () => { if (mSel) toggleSave(mSel.id); });
-
-                // ---- Mobile Bottom Sheet with Focus Management, Inert Background & Backdrop
                 function syncSheetHeader() {
-                    const side = $('mSide'), t = $('mSheetTitle'), h = $('mSheetHint');
-                    if (!side || !t || !h) return;
-                    const mode = side.dataset.sheet || 'collapsed';
-                    const cnt = sideFilterCount();
-                    if ($('mSheetOpenTxt')) {
-                        $('mSheetOpenTxt').textContent = cnt > 0
-                            ? `Filters & legend · ${cnt} active · ${fmt(mAct.length)} mapped`
-                            : `Filters & legend · ${fmt(mAct.length)} mapped`;
-                    }
-                    if (mSel && detailOpen) {
-                        t.textContent = mSel.n;
-                        h.textContent = mode === 'expanded' ? 'Swipe down or tap to close' : 'Open details';
+                    const cnt = sideFilterCount(), header = $('mSheetBar');
+                    const label = `Filters & legend · ${cnt ? cnt + ' active · ' : ''}${fmt(mAct.length)} mapped`;
+                    $('mSheetOpenTxt').textContent = mSel ? 'Reopen place details' : label;
+                    $('mSheetTitle').textContent = label;
+                    $('mSheetHint').textContent = 'Swipe down or tap to close';
+                    if (mSel) {
+                        for (const attr of ['tabindex','role','aria-expanded','aria-labelledby']) header.removeAttribute(attr);
+                        header.setAttribute('aria-hidden','true');
                     } else {
-                        t.textContent = `Filters & legend · ${fmt(mAct.length)} mapped`;
-                        h.textContent = mode === 'expanded' ? 'Swipe down or tap to close' : 'Open filters';
+                        header.removeAttribute('aria-hidden'); header.tabIndex = 0;
+                        header.setAttribute('role','button');
+                        header.setAttribute('aria-labelledby','mSheetTitle mSheetHint');
+                        header.setAttribute('aria-expanded', String(modal()));
                     }
+                    if (modal()) side.setAttribute('aria-labelledby', mSel ? 'mTitle' : 'mFilterHeading');
                 }
-                function syncSheetInert() {
-                    const side = $('mSide'); if (!side) return;
-                    const isMob = window.innerWidth < 768;
-                    const open = side.dataset.sheet === 'expanded';
-                    if ('inert' in side) side.inert = isMob && !open;
+                function focusOn(el) {
+                    const available = el && el.isConnected && el.getClientRects().length && !el.closest('[inert],[hidden]') && !el.disabled;
+                    (available ? el : cv).focus({ preventScroll:true });
                 }
-                function setSheet(mode, opener) {
-                    const side = $('mSide'), bar = $('mSheetBar'), openBtn = $('mSheetOpen'), bd = $('mSheetBackdrop');
-                    if (!side) return;
-                    const isMob = window.innerWidth < 768;
-                    const wasOpen = side.dataset.sheet === 'expanded';
-                    const open = mode === 'expanded';
-                    if (open && opener) lastSheetOpener = opener;
+                function setSheet(mode, opener, restore = true) {
+                    const was = side.dataset.sheet === 'expanded';
+                    const open = small.matches && !full() && mode === 'expanded';
+                    if (open && !was) lastSheetOpener = opener || cv;
                     side.dataset.sheet = open ? 'expanded' : 'collapsed';
                     side.style.removeProperty('--sheet-y');
-                    if (bar) {
-                        bar.setAttribute('aria-expanded', String(open));
-                        bar.setAttribute('aria-label', open ? 'Close map panel' : 'Open map panel');
-                    }
-                    if (openBtn) openBtn.setAttribute('aria-expanded', String(open));
-                    if (bd) bd.hidden = !(open && isMob);
-                    if (isMob) {
-                        if ('inert' in side) side.inert = !open;
-                        if (open) {
-                            side.setAttribute('role', 'dialog');
-                            side.setAttribute('aria-modal', 'true');
-                            setBackgroundInert(true, side);
-                            requestAnimationFrame(() => {
-                                const target = detailOpen && $('mBack') ? $('mBack') : bar;
-                                if (target) target.focus({ preventScroll: true });
-                            });
-                        } else {
-                            side.removeAttribute('role');
-                            side.removeAttribute('aria-modal');
-                            if (!document.documentElement.classList.contains('mfs-on')) setBackgroundInert(false);
-                            if (wasOpen) {
-                                const restore = (lastSheetOpener && document.contains(lastSheetOpener) && !lastSheetOpener.hidden) ? lastSheetOpener : (openBtn || cv);
-                                lastSheetOpener = null;
-                                if (restore) restore.focus({ preventScroll: true });
-                            }
+                    $('mSheetOpen').setAttribute('aria-expanded', String(open));
+                    $('mSheetBackdrop').hidden = !open;
+                    side.inert = (small.matches && !open) || full();
+                    const parent = open ? side : full() ? mbox : liveHome;
+                    if (say.parentNode !== parent) { say.textContent = ''; parent.append(say); }
+                    if (open) {
+                        side.setAttribute('role','dialog'); side.setAttribute('aria-modal','true');
+                        side.removeAttribute('aria-label');
+                        side.setAttribute('aria-labelledby', mSel ? 'mTitle' : 'mFilterHeading');
+                        if (!was) {
+                            focusOn(mSel ? $('mTitle') : $('mFilterHeading'));
+                            setBackgroundInert(true,side);
                         }
                     } else {
-                        if ('inert' in side) side.inert = false;
-                        side.removeAttribute('role'); side.removeAttribute('aria-modal');
-                        if (bd) bd.hidden = true;
+                        side.setAttribute('role','region'); side.setAttribute('aria-label','Map explorer');
+                        side.removeAttribute('aria-modal'); side.removeAttribute('aria-labelledby');
+                        if (was) {
+                            setBackgroundInert(false);
+                            if (restore) focusOn(lastSheetOpener);
+                            lastSheetOpener = null;
+                        }
                     }
-                    syncSheetHeader();
-                    syncListFilterBtn();
+                    syncSheetHeader(); syncListFilterBtn();
                 }
-                syncSheetInert();
+                function syncFullscreen() {
+                    setSheet('collapsed', null, false);
+                    requestAnimationFrame(() => { mResize(); if (mSel) panToPin(mSel,false); });
+                }
+                function revealMap() {
+                    if (modal()) setSheet('collapsed',null,false);
+                    focusOn(cv);
+                    if (small.matches && !full()) mbox.scrollIntoView({block:'nearest',behavior:'instant'});
+                }
+                let lastNearby = '';
                 function renderCard() {
-                    const browse = $('mBrowse'), detail = $('mDetail'), side = $('mSide'), c = $('mCard'), x = mSel;
-                    if (!x || !detailOpen) {
-                        detail.hidden = true;
-                        if (browse.parentNode === side) browse.hidden = false;
-                        side.dataset.state = 'browse';
-                        c.innerHTML = '';
-                        syncSheetHeader();
+                    const browse = $('mBrowse'), x = mSel;
+                    if (browse.parentNode === side) browse.hidden = !!x;
+                    detail.hidden = !x; side.dataset.state = x ? 'detail' : 'browse';
+                    syncSheetHeader(); syncDeckBar(); renderPeekRadius();
+                    if (!x) {
+                        content.replaceChildren(); delete content.dataset.id;
+                        $('mTitle').textContent = ''; $('mDid').textContent = '';
+                        $('mDetailSave').removeAttribute('data-save-id');
                         return;
                     }
-                    if (browse.parentNode === side) browse.hidden = true;
-                    detail.hidden = false;
-                    side.dataset.state = 'detail';
-                    $('mDid').textContent = x.no || x.id;
-                    const svBtn = $('mDetailSave');
-                    if (svBtn) { svBtn.dataset.saveId = x.id; syncSaveUI(); }
-                    const near = nearbyOf(x), more = near.length - 8;
-                    const cat = CAT_BY_KEY[x.cat] || CAT_BY_KEY.hist;
-                    let radiusHtml = '';
-                    if (hasCoords(x)) {
-                        let metaTxt = 'Filter places around this pin';
-                        if (state.radius && state.radius.anchor) {
-                            metaTxt = state.radius.anchor.id === x.id
-                                ? `${fmtMiLabel(state.radius.miles)} · ${fmt(mAct.length)} ${mAct.length === 1 ? 'place' : 'places'}`
-                                : `Active: ${fmtMiLabel(state.radius.miles)} from ${state.radius.anchor.n}`;
+                    const changed = content.dataset.id !== x.id;
+                    if (changed) {
+                        const cat = CAT_BY_KEY[x.cat] || CAT_BY_KEY.hist;
+                        $('mDid').textContent = x.no || x.id;
+                        $('mCategory').textContent = cat.label + (x.yr ? ' · ' + x.yr : '');
+                        $('mTitle').textContent = x.n;
+                        card.querySelector('.h-area').textContent = x.areaTitle;
+                        $('mDetailSave').dataset.saveId = x.id; syncSaveUI();
+                        content.dataset.id = x.id; lastNearby = '';
+                        content.innerHTML =
+                            (x.k ? `<p class="k">${esc(x.k)}</p>` : '') + addr(x) + `<div class="streetMeta">${quality(x)} · Not a verified entrance</div>` +
+                            (x.w || x.t ? `<p class="w">${x.t ? `<span class="tag st ${TONE[x.t] || ''}">${esc(x.t)}</span>` : ''}${esc(x.w || '')}</p>` : '') +
+                            (Array.isArray(x.th) && x.th[0] ? `<p class="then"><a href="${esc(x.th[0])}" target="_blank" rel="noopener noreferrer">See it then<span class="ext" aria-hidden="true">↗</span></a><span>${esc(x.th[1] || '')} · Martin Turnbull</span></p>` : '') +
+                            (x.c && norm(x.c) !== norm(cat.label) ? `<p class="v"><b>${esc(x.c)}</b></p>` : '') +
+                            recordDetails(x) + '<div id="mEvidence"></div>' + buildPivotsHtml(x) + '<div id="mNear"></div>' +
+                            `<button type="button" class="streetFocus" data-streetfocus>Zoom to street</button><p class="pk-go"><button type="button" id="mGo">See it in the list ↓</button></p>`;
+                        card.scrollTop = 0; detail.scrollTop = 0;
+                        const active = document.activeElement;
+                        if (active && steps.contains(active)) {
+                            const r = active.getBoundingClientRect(), p = card.getBoundingClientRect();
+                            if (r.bottom > p.bottom || r.top < p.top) active.scrollIntoView({block:'nearest',behavior:'instant'});
                         }
-                        radiusHtml = `<div class="mradius-box" role="group" aria-label="Filter within radius of ${esc(x.n)}">` +
-                            `<div class="mradius-hd"><span class="mradius-title">Proximity radius</span><span class="mradius-meta">${esc(metaTxt)}</span></div>` +
-                            `<div class="mradius-btns">${buildRadiusButtonsHtml(x)}</div></div>`;
                     }
-                    c.innerHTML = `<p class="pk-eyebrow">${esc(cat.label)}${x.yr ? ` · ${esc(x.yr)}` : ''}</p><h3>${esc(x.n)}</h3><p class="h"><button type="button" class="h-area" title="Outline this neighborhood’s boundary on the map">${esc(x.areaTitle)}</button></p>` +
-                        (x.k ? `<p class="k">${esc(x.k)}</p>` : '') + addr(x) + recordDetails(x) +
-                        (x.w || x.t ? `<p class="w">${x.t ? `<span class="tag st ${TONE[x.t] || ''}">${esc(x.t)}</span>` : ''}${esc(x.w || '')}</p>` : '') +
-                        (Array.isArray(x.th) && x.th[0] ? `<p class="then"><a href="${esc(x.th[0])}" target="_blank" rel="noopener noreferrer">See it then<span class="ext" aria-hidden="true">↗</span></a><span>${esc(x.th[1] || '')} · Martin Turnbull</span></p>` : '') +
-                        ATLAS.html(x) +
-                        (x.c ? `<p class="v"><b>${esc(x.c)}</b></p>` : '') +
-                        buildPivotsHtml(x) + radiusHtml +
-                        (near.length ? `<ul class="mnear"><li><span>Also near here</span></li>${near.slice(0, 8).map(o => { const dm = state.radius ? fmtDist(haversineMi(x, o)) : ''; return `<li><button type="button" data-i="${o.ix}">${esc(o.n)}${dm ? `<span class="mnear-dist">${esc(dm)}</span>` : ''}</button></li>`; }).join('')}${more > 0 ? `<li><span>and ${more} more. Zoom in to see all.</span></li>` : ''}</ul>` : '') +
-                        `<div class="streetMeta">${quality(x)} · Not a verified entrance</div><button type="button" class="streetFocus" data-streetfocus>Zoom to street</button><p class="pk-go"><button type="button" id="mGo">See it in the list ↓</button></p>`;
-                    c.scrollTop = 0;
-                    syncSheetHeader();
+                    const evidence = $('mEvidence');
+                    if (ATLAS.on && !evidence.childElementCount) evidence.innerHTML = ATLAS.html(x);
+                    const near = nearbyOf(x), more = near.length - 8;
+                    const nearby = (near.length ? `<ul class="mnear"><li><span>Also near here</span></li>${near.slice(0, 8).map(o => { const dm = state.radius ? fmtDist(haversineMi(x, o)) : ''; return `<li><button type="button" data-i="${o.ix}">${esc(o.n)}${dm ? `<span class="mnear-dist">${esc(dm)}</span>` : ''}</button></li>`; }).join('')}${more > 0 ? `<li><span>and ${more} more. Zoom in to see all.</span></li>` : ''}</ul>` : '');
+                    if (lastNearby !== nearby) {
+                        $('mNear').innerHTML = nearby; lastNearby = nearby;
+                    }
                 }
-                const chip = document.createElement('div'); chip.className = 'marea'; chip.hidden = true; mbox.appendChild(chip);
+                function select(x, center, opts = {}) {
+                    if (!x) {
+                        const active = document.activeElement, wasModal = modal();
+                        const restore = detail.contains(active) || active === cv;
+                        commitSelection(null);
+                        if (opts.browse) {
+                            if (small.matches) setSheet('expanded', cv);
+                            const filters = $('mBrowse').querySelector('.m-browse-in');
+                            filters.scrollTop = 0;
+                            focusOn([...$('mBrowse').querySelectorAll('button,summary,select,input')].find(el => el.getClientRects().length && !el.disabled));
+                        } else if (wasModal) setSheet('collapsed');
+                        else if (restore && !opts.silent) focusOn(cv);
+                        if (!opts.silent) say.textContent = 'Selection cleared.';
+                        return;
+                    }
+                    if (!hasCoords(x) || !x[FK]) return;
+                    showArea(null);
+                    openDeck(x);
+                    if (!deck.open) return;
+                    const opened = modal();
+                    const fromCard = content.contains(document.activeElement);
+                    commitSelection(x);
+                    if (small.matches && !full()) setSheet('expanded', opts.opener || cv);
+                    else if (!opts.openDetail && !fromCard) focusOn(cv);
+                    if (fromCard) focusOn($('mTitle'));
+                    // A direct place link starts at street level. Explicit spatial filters own the camera.
+                    if (opts.openDetail && !state.radius && !state.boundsSync && !state.trail && !fromCard) {
+                        mUser = true; goCam(centered(x.gx,x.gy,Math.max(9,cam.s)), false);
+                    } else if (center) panToPin(x,false);
+                    if ((!modal() || opened) && !fromCard) say.textContent = `${x.n}, ${x.areaTitle}. ${$('peekPos').textContent}.`;
+                }
+                function openTrail(trail) {
+                    if (!trail?.stops.length) return;
+                    select(trail.stops[0],false);
+                    mUser = true;
+                    goCam(fitFor(trail.stops, 16, false),true);
+                }
+                setSheet('collapsed');
+
+
+                const chip = document.createElement('div'); chip.className = 'marea'; chip.hidden = true; $('mapTools').appendChild(chip);
                 chip.addEventListener('click', e => { if (e.target.closest('.aclose')) { showArea(null); cv.focus({ preventScroll: true }); } });
                 function showArea(a) {
                     if (!a) { if (mArea) { mArea = null; chip.hidden = true; chip.innerHTML = ''; kick(); } return; }
@@ -10471,9 +10012,10 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 const aSel = $('atlasSel'), aWrap = $('atlasWrap');
                 function atlasPick(lid, i) {
                     if (!ATLAS.use(lid)) return; if (aSel) aSel.value = lid;
-                    const ar = AREAS.list[i]; if (!ar) return; showArea(ar);
+                    const ar = AREAS.list[i]; if (!ar) return; revealMap(); showArea(ar);
                     const bx = ar.box, bw = Math.max(bx[2] - bx[0], 40), bh = Math.max(bx[3] - bx[1], 40);
-                    mUser = true; goCam({ x: (bx[0] + bx[2]) / 2, y: (bx[1] + bx[3]) / 2, s: clampS(Math.min((mW - 90) / bw, (mH - 90) / bh)) }, true);
+                    const r = mapSpace();
+                    mUser = true; goCam(centered((bx[0]+bx[2])/2,(bx[1]+bx[3])/2,clampS(Math.min(r.w/bw,r.h/bh)),r),true);
                 }
                 function atlasReady() {
                     if (!ATLAS.on || !aSel) return;
@@ -10482,35 +10024,6 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 }
                 if (aSel) aSel.addEventListener('change', () => { ATLAS.use(aSel.value); showArea(null); kick(); say.textContent = 'Boundaries: ' + aSel.options[aSel.selectedIndex].text + '.'; });
                 document.addEventListener('atlasready', atlasReady); if (ATLAS.on) atlasReady();
-                function select(x, center, opts) {
-                    if (x) showArea(null);
-                    mSel = x;
-                    if (!x) {
-                        detailOpen = false; closeDeck(); renderCard(); kick();
-                        say.textContent = 'Selection cleared.'; syncUrl(); return;
-                    }
-                    if ((opts && opts.openDetail) || window.innerWidth >= 768) detailOpen = true;
-                    if (state.trail && state.trail.idSet.has(x.id)) {
-                        const si = state.trail.stops.findIndex(s => s.id === x.id);
-                        if (deck.open && deck.mode === 'trail') stepDeck(si, { softPan: !center });
-                        else openDeck(x, { trail: state.trail, startIdx: Math.max(0, si) });
-                    } else openDeck(x);
-                    renderCard();
-                    if (opts && opts.openDetail && window.innerWidth < 768 && !mbox.classList.contains('mfull')) setSheet('expanded', cv);
-                    kick();
-                    say.textContent = `${x.n}, ${x.areaTitle}. ${fmt(mAct.indexOf(x) + 1)} of ${fmt(mAct.length)} on the map.`;
-                    if (center) panToPin(x, false);
-                    syncUrl();
-                }
-                function openTrail(trail) {
-                    if (!trail || !trail.stops.length) return;
-                    showArea(null); detailOpen = false; renderCard();
-                    const boxFit = fitFor(trail.stops, 78, false), shiftY = Math.min(54, mH * 0.1) / boxFit.s;
-                    mUser = true;
-                    goCam({ x: boxFit.x, y: boxFit.y + shiftY, s: clampS(Math.max(boxFit.s, 0.28)) }, true);
-                    mSel = trail.stops[0]; openDeck(trail.stops[0], { trail, startIdx: 0 }); kick();
-                    say.textContent = `Loaded trail ${trail.title}, ${trail.stops.length} stops. Stop 1: ${trail.stops[0].n}.`;
-                }
                 function stepDir(dx, dy) {
                     if (!mAct.length) return;
                     if (!mSel) { select(nearest(mW / 2, mH / 2, 1e5), true); return; }
@@ -10536,13 +10049,12 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         if (mHov || mHovCl) { mHov = null; mHovCl = null; kick(); }
                         tip.hidden = true; cv.style.cursor = ''; return;
                     }
-                    const cl = clusterAt(p.x, p.y, 4);
+                    const {cl,x} = pointerHit(p);
                     if (cl) {
                         if (cl !== mHovCl || mHov) { mHovCl = cl; mHov = null; kick(); }
                         showTipHtml(`${fmt(cl.count)} places${cl.area ? `<small>${esc(titleArea(cl.area))}</small>` : ''}<em>Click to zoom</em>`, p);
                         cv.style.cursor = 'pointer'; return;
                     }
-                    const x = nearest(p.x, p.y, hitRadius(false));
                     if (x !== mHov || mHovCl) { mHov = x; mHovCl = null; kick(); }
                     if (x) showTipHtml(`${esc(x.n)}<small>${esc(x.areaTitle)}</small>${x.t ? `<em>${esc(x.t)}</em>` : ''}`, p); else tip.hidden = true;
                     cv.style.cursor = x ? 'pointer' : '';
@@ -10584,10 +10096,9 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     if (pinch) { if (P2.size < 2) { pinch = null; scheduleBoundsSync(true); } drag = null; return; }
                     if (drag && drag.moved) { drag = null; scheduleBoundsSync(true); return; }
                     if (drag && !drag.moved && e.type === 'pointerup') {
-                        const cl = clusterAt(p.x, p.y, drag.type === 'touch' ? 10 : 4);
+                        const {cl,x} = pointerHit(p);
                         if (cl) expandCluster(cl, true);
                         else {
-                            const x = nearest(p.x, p.y, hitRadius(drag.type === 'touch'));
                             if (x) select(x, true);
                             else {
                                 if (mSel || deck.open) select(null);
@@ -10607,7 +10118,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     if (e.altKey || e.ctrlKey || e.metaKey) return;
                     if (k === '+' || k === '=') zoomAt(mW / 2, mH / 2, 1.6, true, true);
                     else if (k === '-' || k === '_') zoomAt(mW / 2, mH / 2, 1 / 1.6, true, true);
-                    else if (k === '0') { mUser = true; goCam(fitFor(mAct,null,false), true); say.textContent = 'Fit map to all shown places.'; }
+                    else if (k === '0') fitVisible();
                     else if (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'ArrowDown' || k === 'ArrowUp') {
                         const dirs = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
                         const [dx, dy] = dirs[k];
@@ -10616,10 +10127,8 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         else stepDir(dx, dy);
                     } else if (k === 'Enter' || k === ' ') {
                         if (mSel) {
-                            detailOpen = true; renderCard();
-                            if (window.innerWidth < 768 && !mbox.classList.contains('mfull')) setSheet('expanded', cv);
-                            else if ($('mBack')) $('mBack').focus({ preventScroll: true });
-                            say.textContent = `Opened full details for ${mSel.n}.`;
+                            if (small.matches && !full()) setSheet('expanded',cv);
+                            else { card.scrollTop = 0; focusOn($('mTitle')); }
                         } else {
                             const cl = clusterAt(mW / 2, mH / 2, 48);
                             if (cl) expandCluster(cl, true);
@@ -10629,17 +10138,13 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                                 else say.textContent = 'No mapped places match the current filters.';
                             }
                         }
-                    } else if (k === 'Escape' && (detailOpen || mSel || mArea || deck.open)) {
-                        if (detailOpen) { detailOpen = false; renderCard(); say.textContent = 'Closed place details.'; }
-                        else if (mSel || deck.open) select(null);
-                        else showArea(null);
                     } else return;
                     e.preventDefault();
                 });
                 document.querySelectorAll('[data-main-pan]').forEach(b => b.addEventListener('click', () => { const [dx,dy] = b.dataset.mainPan.split(',').map(Number); panBy(dx * .22, dy * .22, true); }));
                 o.zin.addEventListener('click', () => zoomAt(mW / 2, mH / 2, 1.8, true, true));
                 o.zout.addEventListener('click', () => zoomAt(mW / 2, mH / 2, 1 / 1.8, true, true));
-                o.fit.addEventListener('click', () => { mUser = true; goCam(fitFor(mAct,null,false), true); say.textContent = 'Fit map to all shown places.'; });
+                o.fit.addEventListener('click', fitVisible);
 
                 if ($('mEmpty')) $('mEmpty').addEventListener('click', e => {
                     if (e.target.closest('[data-mempty-bounds]')) setBoundsSync(false);
@@ -10648,6 +10153,10 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 });
                 $('mCard').addEventListener('click', e => {
                     const b = e.target.closest('button'); if (!b) return;
+                    if (b.hasAttribute('data-streetfocus') && mSel) {
+                        revealMap(); mUser = true; switchStreets(true);
+                        goCam(centered(mSel.gx,mSel.gy,Math.max(9,cam.s)),true); return;
+                    }
                     if (b.dataset.aly) { atlasPick(b.dataset.aly, +b.dataset.ai); return; }
                     if (b.dataset.pivot) { applyPivot(b.dataset.pivot, b.dataset.val); return; }
                     if (b.dataset.radClear) { clearRadiusFilter(); return; }
@@ -10659,34 +10168,43 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                             ar = AREAS.list.find(a => norm(a.n) === targetNorm) || null;
                         }
                         if (!ar) { say.textContent = `No boundary polygon available for ${mSel.areaTitle || mSel.h}.`; return; }
-                        showArea(ar);
+                        revealMap(); showArea(ar);
                         const bx = ar.box, bw = Math.max(bx[2] - bx[0], 40), bh = Math.max(bx[3] - bx[1], 40);
-                        mUser = true; goCam({ x: (bx[0] + bx[2]) / 2, y: (bx[1] + bx[3]) / 2, s: clampS(Math.min((mW - 90) / bw, (mH - 90) / bh)) }, true);
+                        const r = mapSpace();
+                        mUser = true; goCam(centered((bx[0]+bx[2])/2,(bx[1]+bx[3])/2,clampS(Math.min(r.w/bw,r.h/bh)),r),true);
                         return;
                     }
                     if (b.id === 'mGo' && mSel) goTo(mSel, true);
                     else if (b.dataset.i) select(D[+b.dataset.i], true, { openDetail: true });
                 });
-                const backToBrowse = (fromEscape) => {
-                    detailOpen = false; renderCard();
-                    if (window.innerWidth < 768 && !mbox.classList.contains('mfull')) setSheet('collapsed');
-                    else cv.focus({ preventScroll: true });
-                    if (fromEscape) say.textContent = 'Closed place details.';
-                };
-                $('mBack').addEventListener('click', () => backToBrowse(false));
-                $('mClose').addEventListener('click', () => backToBrowse(false));
-
-                // Ordered Escape handler for mobile sheet, detail, and deck (works both normal and fullscreen)
+                function backToBrowse() {
+                    if (full()) $('mFull').click();
+                    select(null,false,{browse:true,silent:true});
+                }
+                $('mBack').addEventListener('click', backToBrowse);
+                $('mClose').addEventListener('click', () => select(null));
+                function dismissSheet() {
+                    if (mSel) select(null);
+                    else setSheet('collapsed');
+                }
                 document.addEventListener('keydown', e => {
-                    if (!mapOn || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.key !== 'Escape') return;
-                    const ae = document.activeElement;
-                    const inInput = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.getAttribute('role') === 'combobox');
-                    if (inInput) return;
-                    const side = $('mSide');
-                    if (detailOpen) { e.preventDefault(); backToBrowse(true); return; }
-                    if (window.innerWidth < 768 && side && side.dataset.sheet === 'expanded') { e.preventDefault(); setSheet('collapsed'); return; }
-                    if (deck.open || mSel) { e.preventDefault(); select(null); cv.focus({ preventScroll: true }); }
+                    if (!mapOn || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+                    if (e.key === 'Tab' && (modal() || full())) {
+                        const root = modal() ? side : mbox;
+                        const items = [...root.querySelectorAll('a[href],button,input,summary,select,[tabindex]')].filter(el =>
+                            el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && !el.closest('[inert],[hidden]'));
+                        const i = items.indexOf(document.activeElement);
+                        if (items.length && (i < 0 || (e.shiftKey ? i === 0 : i === items.length-1))) {
+                            e.preventDefault(); items[e.shiftKey ? items.length-1 : 0].focus();
+                        }
+                        return;
+                    }
+                    if (e.key !== 'Escape' || !($('mapView').contains(e.target) || modal() || full() || (mSel && e.target === document.body))) return;
+                    if (e.target.closest('input,textarea,select,[role="combobox"],[contenteditable]')) return;
+                    if (modal() || mSel) { e.preventDefault(); dismissSheet(); }
+                    else if (mArea) { e.preventDefault(); showArea(null); }
                 });
+
 
                 $('mtry').addEventListener('click', e => {
                     const b = e.target.closest('button[data-q]'); if (!b) return;
@@ -10710,7 +10228,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
 
                 const sBar = $('mSheetBar'), sEl = $('mSide'), sOpen = $('mSheetOpen'), sBd = $('mSheetBackdrop');
                 if (sOpen) sOpen.addEventListener('click', () => setSheet('expanded', sOpen));
-                if (sBd) sBd.addEventListener('click', () => setSheet('collapsed'));
+                if (sBd) sBd.addEventListener('click', dismissSheet);
                 if (sBar && sEl) {
                     let shDrag = null;
                     sBar.addEventListener('pointerdown', e => {
@@ -10733,10 +10251,10 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         const dy = e.clientY - shDrag.y0, dt = Math.max(1, performance.now() - shDrag.t0), vy = dy / dt;
                         const h = shDrag.h, off = shDrag.curOff, moved = shDrag.moved;
                         shDrag = null;
-                        if (!moved) { setSheet(sEl.dataset.sheet === 'expanded' ? 'collapsed' : 'expanded'); return; }
-                        if (vy < -0.45) { setSheet('expanded'); return; }
-                        if (vy > 0.45) { setSheet('collapsed'); return; }
-                        setSheet(off < h * 0.45 ? 'expanded' : 'collapsed');
+                        if (e.type === 'pointercancel') { setSheet('expanded'); return; }
+                        if (!moved) { if (mSel) setSheet('expanded'); else dismissSheet(); return; }
+                        if (vy > 0.45 || (vy >= -0.45 && off >= h * 0.45)) dismissSheet();
+                        else setSheet('expanded');
                     };
                     sBar.addEventListener('pointerup', shEnd);
                     sBar.addEventListener('pointercancel', shEnd);
@@ -10746,11 +10264,19 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                         setSheet(sEl.dataset.sheet === 'expanded' ? 'collapsed' : 'expanded');
                     });
                 }
-                window.addEventListener('resize', () => {
-                    if (window.innerWidth >= 768 && sEl && sEl.dataset.sheet === 'expanded') setSheet('collapsed');
-                    else syncSheetInert();
-                    syncListFilterBtn();
+                small.addEventListener('change', () => {
+                    const hadFocus = side.contains(document.activeElement);
+                    setSheet(small.matches && (mSel || hadFocus) && !full() ? 'expanded' : 'collapsed',cv,false);
+                    if (!small.matches && hadFocus) focusOn(mSel ? $('mTitle') : $('mFilterHeading'));
                 });
+                if ('ResizeObserver' in window) {
+                    const observer = new ResizeObserver(() => {
+                        if (!mapOn || !mW) return;
+                        if (mSel && !mAnim && !mArea && !state.boundsSync) panToPin(mSel,false);
+                        else if (!mUser && !mSel && mAct.length) { Object.assign(cam,home()); kick(); }
+                    });
+                    for (const el of [mbox,$('mapTools'),detail]) observer.observe(el);
+                }
 
                 const themeChanged = () => { mColors(); layoutCacheKey = ''; kick(); };
                 new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -10777,6 +10303,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
 
                 function mapRefresh(n, instant, opts) {
                     showArea(null);
+                    const membershipChanged = mAct.length !== lastAct.length || mAct.some((x,i) => x.id !== lastAct[i].id);
                     MP.forEach(x => { x[FK] = false; });
                     mAct = lastAct; mAct.forEach(x => { x[FK] = true; });
                     layoutCacheKey = '';
@@ -10803,10 +10330,19 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     if ($('statReset')) $('statReset').hidden = !filtered || !$('chips').hidden;
                     if ($('mFoot')) $('mFoot').textContent = `${fmt(mAct.length)} mapped · ${fmt(unmappedCur)} list only. Pins are approximate. Streets and water from the U.S. Census Bureau, TIGER/Line 2025. Parks from LA County. Boundaries from Mapping L.A.`;
                     if (!mapOn) return;
-                    if (mSel && !mSel[FK]) { mSel = null; detailOpen = false; closeDeck(); }
-                    else if (deck.open && deck.mode === 'nearby' && mSel && mSel[FK]) openDeck(mSel);
-                    else renderPeekRadius();
-                    renderCard();
+                    if (mSel && !mSel[FK]) {
+                        const lostFocus = detail.contains(document.activeElement);
+                        select(null,false,{silent:true});
+                        if (lostFocus && document.activeElement === document.body) focusOn(cv);
+                    } else {
+                        if (mSel && (!deck.open || membershipChanged || !!state.trail !== (deck.mode === 'trail'))) {
+                            const origin = deck.items[0]?.x;
+                            openDeck(origin?.[FK] && deck.mode === 'nearby' ? origin : mSel, mSel);
+                        }
+                        renderCard();
+                    }
+                    o.fit.disabled = !mAct.length;
+                    if (opts?.radiusChange && mAct.length) say.textContent = radiusStatus() || `Radius cleared. ${fmt(mAct.length)} mapped.`;
                     renderMapEmpty(n);
                     cv.setAttribute('aria-label', `Interactive map of ${fmt(mAct.length)} ${mAct.length === 1 ? 'place' : 'places'} in Los Angeles County`);
                     if (!(opts && opts.dragging)) $('count').textContent = liveCountText(n);
@@ -10816,6 +10352,10 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 function setView(v, scroll) {
                     const on = v === 'map';
                     if (on === mapOn) return;
+                    if (!on) {
+                        if (full()) $('mFull').click();
+                        if (modal()) setSheet('collapsed', null, false);
+                    }
                     if (on && listDrawerOpen) setListDrawer(false);
                     mapOn = on;
                     $('mapView').hidden = !on; $('book').hidden = on;
@@ -10845,8 +10385,11 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 return {
                     setView, refresh: mapRefresh, select, openTrail, closeDeck,
                     openLegend: setLegendOpen,
-                    toggleSheet: opener => setSheet($('mSide') && $('mSide').dataset.sheet === 'expanded' ? 'collapsed' : 'expanded', opener),
-                    syncFullscreenExit: () => { if (window.innerWidth < 768 && detailOpen) { detailOpen = false; renderCard(); } syncSheetInert(); },
+                    toggleSheet: opener => {
+                        if (mSel) select(null,false,{silent:true});
+                        setSheet(modal() ? 'collapsed' : 'expanded',opener);
+                    },
+                    syncFullscreen,
                     getBounds, fitBoundsBox, frameRadius,
                     getSelected: () => mSel,
                     getZoom: () => zoomOf(cam.s)
@@ -10870,7 +10413,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                     btn.title = on ? 'Exit full screen' : 'Full screen'; btn.innerHTML = on ? iconOff : icon;
                     if (card) { if (on) box.appendChild(card); else cardHome.insertBefore(card, cardNext); }
                     setBackgroundInert(on, box);
-                    if (!on && pm.syncFullscreenExit) pm.syncFullscreenExit();
+                    pm.syncFullscreen();
                     if (on) { const c = box.querySelector('canvas'); if (c) c.focus({ preventScroll: true }); }
                 }
                 function leave() {
@@ -10885,7 +10428,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 });
                 document.addEventListener('fullscreenchange', () => { if (api && !document.fullscreenElement) { api = false; set(false); btn.focus({ preventScroll: true }); } });
                 document.addEventListener('keydown', e => { if (on && e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); leave(); } });
-                box.addEventListener('click', e => { if (on && e.target.closest('#mGo')) leave(); }, true);
+                box.addEventListener('click', e => { if (on && e.target.closest('#mGo,[data-mempty-list]')) leave(); }, true);
             }
             fsMap($('mapBox'), $('mFull'), $('mDetail'));
 
