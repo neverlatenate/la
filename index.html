@@ -6065,6 +6065,122 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
     #mapView #mapBox.mfull #atlasSel { font-size: .875rem; }
     #mapView #mapBox.mfull .mtools { flex: none; }
 }
+</style><style id="listAccess">
+/* A–Z navigation and result controls */
+#book .earlier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-block: 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+}
+#book :is(.earlier, .load-more), #book .Lh span, #book .id {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+}
+#book .earlier span, #loadProgress { font-size: .9375rem; color: var(--muted); }
+#book :is(.earlier, .load-more) button {
+    font: 600 .9375rem/1.4 var(--sans);
+    padding: 9px 14px;
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border-ui);
+    border-radius: 8px;
+    cursor: pointer;
+}
+#book :is(.earlier,.load-more) button:hover { background: var(--accent-wash); text-decoration: underline; }
+#book :is(a,button,summary), #rail a, #letterJump, #autoLoadLabel, #kbdToggle,
+#viewPlaces:not(.is-map) :is(#clear,#areaClear,#statReset,.chip,.chip-clear,.chip-copy,#listFiltersBtn,#vseg button) {
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+#book .entry-save { flex: 0 0 44px; margin: 0; }
+#book .e a, #book .e .jumpStory { display: inline-flex; align-items: center; }
+#book .a a { text-decoration: underline; text-underline-offset: .16em; }
+#book summary { line-height: 1.5; padding-block: 10px; }
+#book .pivot-btn { white-space: normal; text-align: left; }
+#rail { padding: 7px; scroll-padding: 7px; }
+#book :is(article,h2,button,summary,a), #letterJump {
+    scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px));
+    scroll-margin-bottom: 12px;
+}
+#book .e:focus-visible { outline-offset: 3px !important; }
+#book .e, #book .e a, #book .e .h { overflow-wrap: anywhere; }
+@media (max-width:767px) {
+    #book :is(article,h2,button,summary,a), #letterJump { scroll-margin-top: var(--stick, 76px); }
+    #viewPlaces:not(.is-map) #rail { display: none; }
+    #viewPlaces:not(.is-map) .letter-jump { width: 100%; }
+    #letterJump { flex: 1 1 8rem; font: 600 1rem/1.35 var(--sans); appearance: none; padding-right: 30px; }
+    #viewPlaces .letter-jump { position: relative; }
+    #viewPlaces .letter-jump::after {
+        content: ""; position: absolute; width: 7px; height: 7px; bottom: 19px; right: 13px;
+        border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none;
+    }
+    #book .earlier, #book #sentinel { align-items: stretch; flex-direction: column; }
+}
+@media (forced-colors:active) {
+    #book button[aria-pressed=true] { outline: 2px solid ButtonText; }
+    #book :focus-visible, #rail a:focus-visible, #letterJump:focus-visible { outline-color: Highlight !important; box-shadow: none !important; }
+}
+#viewPlaces:not(.is-map) :is(#q,#areaBox) { min-height: 44px; }
+#kbdToggle {
+    font: 600 .875rem/1.3 var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+    padding-inline: 12px;
+    border-radius: 8px;
+}
+#book .e.hit { box-shadow: none; outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-height: 600px) {
+    #viewPlaces:not(.is-map) #partTwo { position: static; }
+}
+#book .e :is(h3,.h,.id,.pivot-btn,.jumpStory,.e-dist,.tag,.a) {
+    font-family: var(--sans);
+    letter-spacing: 0;
+}
+#book .e :is(.pivot-btn,.jumpStory) { font-size: .875rem; line-height: 1.4; text-align: left; }
+#book .e .pivot-btn { font-weight: 600; box-shadow: none; }
+#book .e :is(.id,.e-dist) { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+#book .e .h { text-transform: none; }
+#book .e .h .id { margin-left: 0; }
+#book .e .h span { min-width: 0; overflow-wrap: anywhere; }
+#book .e a { gap: .2em; }
+#book .e .a a { display: inline-block; padding-block: .6em; }
+#book .e .a a .ext { white-space: nowrap; }
+/* The full alphabet fits the desktop column. At intermediate widths, wrap before clipping. */
+#rail { flex-wrap: wrap; overflow: visible; gap: 0; padding: 6px; }
+#rail a {
+    font: 650 1rem/1.4 var(--sans);
+    letter-spacing: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 7px;
+    box-shadow: none;
+}
+#rail a:focus-visible { position: relative; z-index: 1; }
+#rail a[aria-current=true], #rail a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+#rail a[aria-disabled=true] { text-decoration: line-through; }
+#rail a[aria-current=true][aria-disabled=true] { background: transparent; color: var(--muted); }
+#viewPlaces:not(.is-map) .status #count, #book .e .ak-badge {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+#book .e .ak-badge { font-size: .75rem; text-transform: none; }
+#kbdToggle span { margin-left: .3em; }
+@media (max-width: 1279px) and (max-height: 720px) {
+    #viewPlaces:not(.is-map) #partTwo { position: static; }
+}
 </style></head>
 
 <body>
@@ -6154,10 +6270,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     <label class="letter-jump" for="letterJump">Jump to letter <select id="letterJump"><option value="">Choose a letter</option></select></label>
                     <div class="chips" id="chips" hidden></div>
                     <div class="status"><span><span id="count" aria-live="polite"></span><span
-                                class="list-kbd-hint"><span>Press <kbd>j</kbd>/<kbd>k</kbd> to step
-                                    entries</span><button type="button" class="kbd-toggle" id="kbdToggle"
-                                    aria-pressed="true"
-                                    aria-label="Toggle j and k list keyboard shortcuts">On</button></span></span><span
+                                class="list-kbd-hint"><button type="button" class="kbd-toggle" id="kbdToggle"
+                                    aria-pressed="false" aria-describedby="kbdHelp">J and K shortcuts</button>
+                                    <span class="sr" id="kbdHelp">J moves to the next place and K moves to the previous place.</span></span></span><span
                             id="reset" hidden><button type="button" id="clear">Reset
                                 filters</button></span></div>
                 </div>
@@ -6387,7 +6502,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 
             <div class="wrap">
                 <div class="reading-note"><p><a href="la-text-directory.html">Complete text directory (all places and placename lists)</a> · no JavaScript required. Browser Find works across the entire directory.</p><label id="autoLoadLabel"><input type="checkbox" id="autoLoad"> Automatically load more places while scrolling</label></div>
-                <div id="book" tabindex="-1" hidden></div>
+                <div id="book" role="region" aria-label="A–Z places" tabindex="-1" hidden></div>
             </div>
         </div>
 
@@ -6510,7 +6625,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 <div id="areasBook" tabindex="-1"></div>
             </div>
         </div>
-        <p class="sr" id="liveMsg" aria-live="polite"></p>
+        <p class="sr" id="liveMsg" aria-live="polite" aria-atomic="true"></p>
     </main>
 
     <div class="wrap site-footer-wrap">
@@ -7321,9 +7436,11 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             function persistSaved() {
                 try { localStorage.setItem(SAVED_KEY, JSON.stringify([...savedIds])); return true; } catch (_) { return false; }
             }
-            function syncSaveUI() {
+            function syncSaveUI(changedId) {
                 document.querySelectorAll('[data-save-id]').forEach(btn => {
                     const id = btn.dataset.saveId, on = savedIds.has(id);
+                    if (changedId && id !== changedId) return;
+                    if (btn.classList.contains('entry-save') && btn.getAttribute('aria-pressed') === String(on)) return;
                     btn.setAttribute('aria-pressed', String(on));
                     const nm = byId[id] ? byId[id].n : 'place';
                     if (btn.id === 'mDetailSave') {
@@ -7331,7 +7448,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                         btn.innerHTML = (on ? '<span aria-hidden="true">✓</span>' : bookmarkSvg(false)) + '<span>Save</span>';
                         return;
                     }
-                    btn.setAttribute('aria-label', (on ? 'Remove bookmark for ' : 'Save ') + nm);
+                    btn.setAttribute('aria-label', (on && !btn.classList.contains('entry-save') ? 'Remove bookmark for ' : 'Save ') + nm);
                     btn.innerHTML = bookmarkSvg(on);
                 });
                 const bar = $('savedBar'), cnt = $('savedCount'), tog = $('savedToggle');
@@ -7349,7 +7466,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 const persisted = persistSaved();
                 const wasSavedOnly = state.savedOnly;
                 if (state.savedOnly && !savedIds.size) state.savedOnly = false;
-                syncSaveUI();
+                syncSaveUI(id);
                 if (wasSavedOnly) render({ keepCam: true });
                 const feedback = (adding ? 'Saved ' : 'Removed bookmark for ') + byId[id].n + '.' + (persisted ? '' : ' Browser storage is unavailable; this change is for this session only.');
                 if ($('mDetail').contains(document.activeElement)) $('mSay').textContent = feedback;
@@ -7596,8 +7713,8 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             }
             function entry(x, terms) {
                 const saved = savedIds.has(x.id);
-                let h = `<article class="e" data-place="${esc(x.id)}" id="pl-${esc(x.no || x.id)}"><div class="e-head"><h3>${hl(x.n, terms)}</h3>` +
-                    `<button type="button" class="entry-save" data-save-id="${esc(x.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove bookmark for ' : 'Save '}${esc(x.n)}">${bookmarkSvg(saved)}</button></div>`;
+                let h = `<article class="e" tabindex="-1" aria-labelledby="name-${esc(x.id)}" data-place="${esc(x.id)}" id="pl-${esc(x.no || x.id)}"><div class="e-head"><h3 id="name-${esc(x.id)}">${hl(x.n, terms)}</h3>` +
+                    `<button type="button" class="entry-save" data-save-id="${esc(x.id)}" aria-pressed="${saved}" aria-label="Save ${esc(x.n)}">${bookmarkSvg(saved)}</button></div>`;
                 let distBadge = '';
                 if (state.radius && state.radius.anchor && hasCoords(x)) {
                     const d = haversineMi(state.radius.anchor, x);
@@ -7618,7 +7735,9 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 
             // ---- Batched Lazy Rendering for List View (#book)
             const PAGE = 50;
-            let tokens = [], entryTokens = [], listCursor = -1, activeBookEl = null, shown = 0, curTerms = [], curSection = null, curSpread = null;
+            let entryTokens = [], listCursor = -1, activeBookEl = null, curTerms = [];
+            // The printed number and permanent ID may refer to different records. Only index printed anchors here.
+            const bookIndex = new Map(), letterRanges = new Map();
             function clearListCursor() {
                 if (activeBookEl) { activeBookEl.classList.remove('is-kbd-active'); activeBookEl = null; }
                 listCursor = -1;
@@ -7629,24 +7748,30 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 listCursor = next;
                 const x = entryTokens[next];
                 const no = x.no || x.id;
-                ensureEntry(no);
-                const el = document.getElementById('pl-' + no);
+                const el = ensureEntry(no);
                 if (!el) return false;
                 if (activeBookEl && activeBookEl !== el) activeBookEl.classList.remove('is-kbd-active');
                 activeBookEl = el;
                 el.classList.add('is-kbd-active');
-                if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - stick() - 8), behavior: reduce ? 'auto' : 'smooth' });
-                el.focus({ preventScroll: true });
+                focusBookTarget(el);
                 return true;
             }
             $('book').addEventListener('click', e => {
                 const sv = e.target.closest('button[data-save-id]');
-                if (sv) { toggleSave(sv.dataset.saveId); return; }
+                if (sv) {
+                    const id = sv.dataset.saveId;
+                    const index = bookIndex.get(sv.closest('article').id.slice(3));
+                    toggleSave(id);
+                    if (!sv.isConnected) {
+                        const x = state.savedOnly ? entryTokens[Math.min(index,entryTokens.length-1)] : byId[id];
+                        if (x) focusEntry(ensureEntry(x.no || x.id));
+                        else $('q').focus();
+                    }
+                    return;
+                }
                 const pb = e.target.closest('button[data-pivot]');
                 if (pb) { applyPivot(pb.dataset.pivot, pb.dataset.val); return; }
-                if (e.target.closest('#clear2')) clear();
+                if (e.target.closest('#clear2')) { clear(); $('q').focus(); }
             });
             const KBD_KEY = 'la_list_kbd_v1';
             let listKbdOn = false;
@@ -7654,8 +7779,8 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
             function syncKbdToggle() {
                 const b = $('kbdToggle'); if (!b) return;
                 b.setAttribute('aria-pressed', String(listKbdOn));
-                b.textContent = listKbdOn ? 'On' : 'Off';
-                b.setAttribute('aria-label', listKbdOn ? 'Disable j and k list keyboard shortcuts' : 'Enable j and k list keyboard shortcuts');
+                b.setAttribute('aria-label', 'J and K shortcuts');
+                b.innerHTML = 'J and K shortcuts <span aria-hidden="true">' + (listKbdOn ? '· On' : '· Off') + '</span>';
             }
             syncKbdToggle();
             if ($('kbdToggle')) $('kbdToggle').addEventListener('click', () => {
@@ -7675,94 +7800,207 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 else if (e.key === 'k' || e.key === 'K') { if (stepListEntry(-1)) e.preventDefault(); }
                 else if (e.key === 'Escape' && activeBookEl) { clearListCursor(); e.preventDefault(); }
             });
+            // Keep a contiguous range [first, end) of the filtered list. A jump only needs its own page.
+            const book = $('book');
+            const earlier = document.createElement('div');
+            earlier.className = 'earlier';
+            earlier.innerHTML = '<button type="button" id="loadEarlier" aria-controls="book"></button><span id="rangeLabel"></span>';
             const sentinel = document.createElement('div');
             sentinel.id = 'sentinel'; sentinel.className = 'load-more';
-            sentinel.innerHTML = '<p id="loadProgress"></p><button type="button" id="loadMore">Load 50 more places</button><button type="button" id="loadAll">Load all matching places</button>';
-            // Manual loading is the default; the original infinite-scroll behavior remains opt-in.
+            sentinel.innerHTML = '<p id="loadProgress"></p><button type="button" id="loadMore" aria-controls="book"></button><button type="button" id="loadAll" aria-controls="book">Load all matching places</button>';
+            const prevPage = earlier.querySelector('button'), nextPage = sentinel.querySelector('#loadMore');
+            const allPages = sentinel.querySelector('#loadAll'), progress = sentinel.querySelector('#loadProgress');
             const autoLoad = $('autoLoad');
-            const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => {
-                if (autoLoad.checked && !mapOn && es.some(e => e.isIntersecting)) renderMore(PAGE);
+            let first = 0, end = 0, allFrame = 0;
+            const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting) && autoLoad.checked && !mapOn && !allFrame && !bookDirty && end < entryTokens.length) {
+                    appendPage();
+                    announce(progress.textContent);
+                }
             }, {rootMargin:'300px 0px'}) : null;
             autoLoad.disabled = !io;
-            autoLoad.addEventListener('change', () => {
+            function observeMore() {
                 if (!io) return;
-                if (autoLoad.checked && !mapOn && shown < tokens.length) io.observe(sentinel);
+                if (autoLoad.checked && !mapOn && !allFrame && end < entryTokens.length) io.observe(sentinel);
                 else io.unobserve(sentinel);
-            });
-            function loadNext(all) {
-                const next = tokens.slice(shown).find(t => t.t === 'e');
-                if (!next) return;
-                renderMore(all ? tokens.length : PAGE);
-                const el = document.getElementById('pl-' + (next.x.no || next.x.id));
-                if (el) { el.tabIndex = -1; el.focus({preventScroll:true}); el.scrollIntoView({block:'start',behavior:'instant'}); }
-                announce(sentinel.querySelector('#loadProgress').textContent);
             }
-            sentinel.querySelector('#loadMore').addEventListener('click', () => loadNext(false));
-            sentinel.querySelector('#loadAll').addEventListener('click', () => loadNext(true));
-            function renderMore(k) {
-                const book = $('book');
-                const frag = document.createDocumentFragment();
-                let added = 0, spreadBuf = [];
-                const flushSpread = () => {
-                    if (!spreadBuf.length || !curSpread) return;
-                    curSpread.insertAdjacentHTML('beforeend', spreadBuf.join(''));
-                    spreadBuf = [];
-                };
-                while (shown < tokens.length && added < k) {
-                    const tk = tokens[shown++];
-                    if (tk.t === 'h') {
-                        flushSpread();
-                        const l = tk.l, id = l === '#' ? 'num' : l;
-                        curSection = document.createElement('section');
-                        curSection.className = 'L'; curSection.id = id; curSection.setAttribute('aria-labelledby', 'h-' + id);
-                        curSection.innerHTML = `<header class="Lh"><h2 id="h-${id}">${l}</h2><span>${fmt(tk.count)} ${tk.count === 1 ? 'place' : 'places'}</span></header>`;
-                        frag.appendChild(curSection);
-                        curSpread = null;
-                    } else {
-                        if (!curSpread) { curSpread = document.createElement('div'); curSpread.className = 'spread'; curSection.appendChild(curSpread); }
-                        spreadBuf.push(entry(tk.x, curTerms));
-                        added++;
-                        if (spreadBuf.length >= 24) {
-                            flushSpread();
-                            curSpread = null;
-                        }
+            autoLoad.addEventListener('change', observeMore);
+            function updateRange() {
+                const total = entryTokens.length, ahead = Math.min(PAGE,total-end), behind = Math.min(PAGE,first);
+                const status = first ? `Showing places ${fmt(first+1)}–${fmt(end)} of ${fmt(total)}.`
+                    : `Loaded ${fmt(end)} of ${fmt(total)} matching ${total === 1 ? 'place' : 'places'}.`;
+                progress.textContent = status;
+                earlier.hidden = !first;
+                earlier.lastElementChild.textContent = status;
+                prevPage.textContent = `Load ${behind} earlier ${behind === 1 ? 'place' : 'places'}`;
+                nextPage.textContent = `Load ${ahead} more ${ahead === 1 ? 'place' : 'places'}`;
+                nextPage.hidden = !ahead || !!allFrame;
+                allPages.hidden = !first && !ahead && !allFrame;
+                allPages.textContent = allFrame ? 'Stop loading' : 'Load all matching places';
+                observeMore();
+            }
+            // Extend either edge without replacing articles, focused controls or open disclosures.
+            function insertRange(lo, hi, before = false) {
+                const fragment = document.createDocumentFragment();
+                for (let i = lo; i < hi;) {
+                    const l = entryTokens[i].s, group = letterRanges.get(l);
+                    const stop = Math.min(hi,group.end), id = l === '#' ? 'num' : l;
+                    let section = document.getElementById(id);
+                    const existing = section && book.contains(section);
+                    if (!existing) {
+                        section = document.createElement('section');
+                        section.className = 'L'; section.id = id;
+                        section.setAttribute('aria-labelledby','h-' + id);
+                        const n = group.end - group.start;
+                        section.innerHTML = `<header class="Lh"><h2 id="h-${id}" tabindex="-1">${esc(l)}</h2><span>${fmt(n)} ${n === 1 ? 'place' : 'places'}</span></header>`;
+                        fragment.append(section);
                     }
+                    const batches = document.createDocumentFragment();
+                    while (i < stop) {
+                        const spread = document.createElement('div');
+                        spread.className = 'spread';
+                        const limit = Math.min(i+24,stop);
+                        let html = '';
+                        while (i < limit) html += entry(entryTokens[i++],curTerms);
+                        spread.innerHTML = html;
+                        batches.append(spread);
+                    }
+                    section.insertBefore(batches, before ? section.querySelector('.spread') : null);
                 }
-                flushSpread();
-                if (frag.childNodes.length) book.insertBefore(frag, sentinel);
-                const loaded = shown - tokens.slice(0, shown).filter(t => t.t === 'h').length;
-                sentinel.querySelector('#loadProgress').textContent = `Loaded ${fmt(loaded)} of ${fmt(entryTokens.length)} matching places.`;
-                sentinel.querySelector('#loadMore').hidden = shown >= tokens.length;
-                sentinel.querySelector('#loadAll').hidden = shown >= tokens.length;
-                if (io) { if (autoLoad.checked && shown < tokens.length) io.observe(sentinel); else io.unobserve(sentinel); }
+                book.insertBefore(fragment,before ? earlier.nextSibling : sentinel);
             }
-            function flushBookDOM() {
-                if (!bookDirty) return;
+            function cancelAll() {
+                if (!allFrame) return;
+                cancelAnimationFrame(allFrame);
+                allFrame = 0;
+                updateRange();
+            }
+            function showRange(start) {
+                cancelAll();
                 bookDirty = false;
-                const book = $('book');
-                book.innerHTML = '';
-                shown = 0; curSection = null; curSpread = null;
+                first = start; end = Math.min(start+PAGE,entryTokens.length);
+                if (io) io.unobserve(sentinel);
                 if (!entryTokens.length) {
                     const what = state.q ? `“${esc(state.q)}”` : 'these filters';
                     book.innerHTML = `<div class="empty"><h2>Nothing matches ${what}</h2><p>Try broadening your view, or <button type="button" class="linkish" id="clear2">clear all filters</button>.</p></div>`;
-                } else {
-                    book.appendChild(sentinel);
-                    renderMore(PAGE);
+                    return;
                 }
+                book.replaceChildren(earlier,sentinel);
+                insertRange(first,end);
+                updateRange();
+            }
+            function flushBookDOM() {
+                if (bookDirty) showRange(0);
+                else observeMore();
+            }
+            function appendPage() {
+                const next = Math.min(end+PAGE,entryTokens.length);
+                insertRange(end,next);
+                end = next;
+                updateRange();
             }
             function ensureEntry(no) {
-                flushBookDOM();
-                const i = tokens.findIndex(t => t.t === 'e' && String(t.x.no || t.x.id) === String(no));
-                if (i < 0) return;
-                while (shown <= i) renderMore(Math.max(PAGE, i - shown + 1));
+                const index = bookIndex.get(String(no));
+                if (index === undefined) return null;
+                const x = entryTokens[index];
+                if (bookDirty || index < first || index >= end) {
+                    showRange(Math.max(letterRanges.get(x.s).start,index-8));
+                }
+                return $('pl-' + (x.no || x.id));
             }
             function ensureLetter(l) {
-                flushBookDOM();
-                const i = tokens.findIndex(t => t.t === 'h' && t.l === l);
-                if (i < 0) return false;
-                while (shown <= i) renderMore(Math.max(PAGE, i - shown + 1));
+                cancelAll();
+                const range = letterRanges.get(l);
+                if (!range) return false;
+                if (bookDirty || range.start < first || range.start >= end) showRange(range.start);
+                clearListCursor();
+                listCursor = range.start-1;
                 return true;
             }
+            // Account for the utility bar even when a jump starts above its activation point.
+            function focusBookTarget(el) {
+                el.focus({preventScroll:true});
+                const finder = $('partTwo');
+                const top = () => (utilBar ? utilBar.offsetHeight : 0) +
+                    (getComputedStyle(finder).position === 'sticky' ? finder.offsetHeight : 0) + 26;
+                const align = () => window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top + scrollY - top()),behavior:'instant'});
+                align();
+                // Native fragment navigation and scroll restoration finish after the initial render.
+                // Correct only an untouched deep link. Never pull the reader back after interaction.
+                if (document.readyState === 'loading') {
+                    const hash = location.hash;
+                    const mode = history.scrollRestoration;
+                    if (mode) history.scrollRestoration = 'manual';
+                    const events = ['pointerdown','keydown','wheel','touchstart'];
+                    let touched = false;
+                    const stop = () => { touched = true; };
+                    events.forEach(event => window.addEventListener(event,stop,{passive:true,once:true}));
+                    window.addEventListener('pageshow', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+                        if (mode) history.scrollRestoration = mode;
+                        events.forEach(event => window.removeEventListener(event,stop));
+                        if (touched || location.hash !== hash || !el.isConnected || mapOn) return;
+                        if (document.activeElement === document.body) el.focus({preventScroll:true});
+                        if (document.activeElement === el) align();
+                    })),{once:true});
+                }
+                // The finder and text columns can reflow as the sheet closes or Inter finishes loading.
+                const y = scrollY;
+                const check = () => {
+                    if (document.activeElement === el && Math.abs(scrollY-y) < 2 &&
+                        Math.abs(el.getBoundingClientRect().top-top()) > 2) align();
+                };
+                requestAnimationFrame(check);
+                if (document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(check);
+            }
+            function focusEntry(el) {
+                if (!el) return;
+                clearListCursor();
+                listCursor = bookIndex.get(el.id.slice(3));
+                focusBookTarget(el);
+            }
+            prevPage.addEventListener('click', () => {
+                const start = Math.max(0,first-PAGE);
+                insertRange(start,first,true);
+                first = start;
+                updateRange();
+                focusEntry(ensureEntry(entryTokens[first].no || entryTokens[first].id));
+                announce(progress.textContent);
+            });
+            nextPage.addEventListener('click', () => {
+                const next = entryTokens[end];
+                if (!next) return;
+                appendPage();
+                focusEntry(ensureEntry(next.no || next.id));
+                announce(progress.textContent);
+            });
+            allPages.addEventListener('click', () => {
+                if (allFrame) { cancelAll(); announce('Loading stopped. ' + progress.textContent); return; }
+                const index = first ? 0 : end;
+                if (first) showRange(0);
+                else appendPage();
+                focusEntry(ensureEntry(entryTokens[index].no || entryTokens[index].id));
+                // Yield between batches. A search, another jump or switching views cancels this work.
+                function more() {
+                    if (end >= entryTokens.length || mapOn || bookDirty) {
+                        if (document.activeElement === allPages) { progress.tabIndex = -1; progress.focus(); }
+                        allFrame = 0; updateRange(); announce(progress.textContent);
+                        return;
+                    }
+                    appendPage();
+                    allFrame = requestAnimationFrame(more);
+                }
+                allFrame = requestAnimationFrame(more);
+                updateRange();
+                if (end < entryTokens.length) announce('Loading all matching places. Press Escape to stop.');
+            });
+
+            document.addEventListener('keydown', e => {
+                if (allFrame && e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
+                    e.preventDefault();
+                    cancelAll();
+                    announce('Loading stopped. ' + progress.textContent);
+                }
+            });
             function setRailLinkDisabled(a, disabled) {
                 a.setAttribute('aria-disabled', disabled ? 'true' : 'false');
                 if (disabled) a.setAttribute('tabindex', '-1');
@@ -7782,9 +8020,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 e.preventDefault();
                 if (!ensureLetter(l)) return;
                 const el = document.getElementById(id); if (!el) return;
-                const heading = el.querySelector('h2'); if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
-                const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - stick()), behavior: reduce ? 'auto' : 'smooth' });
+                focusBookTarget(el.querySelector('h2'));
                 try { history.replaceState(null, '', '#' + id); } catch (_) { }
             });
 
@@ -7813,14 +8049,21 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 }
                 catCounts = cc; styleCounts = sc; archCounts = ac;
                 baseAct = base; lastAct = act; mActVer++;
-                tokens = []; entryTokens = []; clearListCursor(); shown = 0; curTerms = terms; curSection = null; curSpread = null;
+                cancelAll();
+                entryTokens = []; bookIndex.clear(); letterRanges.clear(); clearListCursor(); curTerms = terms;
                 for (const l of LETTERS) {
                     const g = groups[l]; if (!g) continue;
-                    tokens.push({ t: 'h', l, count: g.length });
-                    for (const x of g) { tokens.push({ t: 'e', x }); entryTokens.push(x); }
+                    const start = entryTokens.length;
+                    for (const x of g) {
+                        bookIndex.set(String(x.no || x.id),entryTokens.length);
+                        entryTokens.push(x);
+                    }
+                    letterRanges.set(l, { start, end:entryTokens.length });
                 }
                 bookDirty = true;
-                if (!mapOn) flushBookDOM();
+                if (!mapOn && !book.hidden) flushBookDOM();
+                $('rail').hidden = !n;
+                jumpSelect.disabled = !n;
                 document.querySelectorAll('#rail a').forEach(a => setRailLinkDisabled(a, !groups[a.dataset.l]));
                 jumpSelect.replaceChildren(new Option('Choose a letter', ''));
                 LETTERS.filter(l => groups[l]).forEach(l => jumpSelect.add(new Option(l, l)));
@@ -8687,6 +8930,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                         if (pendingPlaceId && byId[pendingPlaceId]) {
                             const px = byId[pendingPlaceId]; pendingPlaceId = '';
                             if (curPart === 2 && mapOn && hasCoords(px)) pm.select(px, !state.boundsSync, { openDetail: !state.trail });
+                            else if (curPart === 2 && !mapOn) focusEntry(ensureEntry(px.no || px.id));
                         }
                         if (state.cats.size < CAT_KEYS.length && typeof pm !== 'undefined' && pm.openLegend) pm.openLegend(true);
                         markPart();
@@ -8870,10 +9114,22 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     if (h === 'places') { setView('list'); jump($('partTwo')); return; }
                     if (h === 'map') { setView('map'); jump($('partTwo')); return; }
                     if (h === 'areas') { jump(document.querySelector('.rooms-wrap')); return; }
-                    if (h && h.startsWith('pl-')) { setView('list'); ensureEntry(h.slice(3)); }
+                    if (h.startsWith('pl-')) {
+                        const target = ensureEntry(h.slice(3));
+                        setView('list');
+                        if (target) focusEntry(target);
+                        return;
+                    }
                     if (h && h.startsWith('nh-') && !document.getElementById(h)) { ast.tab = 'B'; ast.q = ''; ast.region = ''; ast.des = ''; $('aq').value = ''; arender(); }
                     if (h && /^r[sg]-/.test(h) && !document.getElementById(h)) { ast.tab = 'R'; ast.q = ''; ast.region = ''; ast.des = ''; $('aq').value = ''; arender(); }
-                    if (h && !document.getElementById(h) && (h === 'num' || /^[A-Z]$/.test(h))) { setView('list'); ensureLetter(h === 'num' ? '#' : h); }
+                    if (h === 'num' || /^[A-Z]$/.test(h)) {
+                        setView('list');
+                        if (ensureLetter(h === 'num' ? '#' : h)) {
+                            const heading = $('h-' + h);
+                            focusBookTarget(heading);
+                        }
+                        return;
+                    }
                     const el = h && document.getElementById(h);
                     if (el && /^r[sg]-/.test(h)) jump(el);
                     else if (el) el.scrollIntoView();
@@ -8934,13 +9190,11 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                 const no = x.no || x.id;
                 if (keep) { const ts = norm(state.q).split(/\s+/).filter(Boolean); if (!matches(x, ts)) clear(); }
                 else if (isFiltered()) clear();
+                const el = ensureEntry(no);
                 setView('list');
-                ensureEntry(no);
-                const el = document.getElementById('pl-' + no); if (!el) return;
-                window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - stick()), behavior: 'instant' });
+                if (!el) return;
+                focusEntry(el);
                 el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 2600);
-                if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-                el.focus({ preventScroll: true });
             }
             $('tallyN').textContent = fmt(D.length);
             $('flick').addEventListener('click', () => {
@@ -10351,13 +10605,14 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
                 }
                 function setView(v, scroll) {
                     const on = v === 'map';
-                    if (on === mapOn) return;
+                    if (on === mapOn && book.hidden === on) return;
                     if (!on) {
                         if (full()) $('mFull').click();
                         if (modal()) setSheet('collapsed', null, false);
                     }
                     if (on && listDrawerOpen) setListDrawer(false);
                     mapOn = on;
+                    if (on) { cancelAll(); observeMore(); }
                     $('mapView').hidden = !on; $('book').hidden = on;
                     viewPlaces.classList.toggle('is-map', on);
                     mSegs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
@@ -10449,6 +10704,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
             if (pendingPlaceId && byId[pendingPlaceId]) {
                 const px = byId[pendingPlaceId]; pendingPlaceId = '';
                 if (curPart === 2 && mapOn && hasCoords(px)) pm.select(px, !state.boundsSync, { openDetail: !state.trail });
+                else if (curPart === 2 && !mapOn) focusEntry(ensureEntry(px.no || px.id));
             }
             if (state.cats.size < CAT_KEYS.length && pm.openLegend) pm.openLegend(true);
             hydrating = false;
