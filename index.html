@@ -5704,12 +5704,12 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 #viewPlaces .search:has(#quickLA:not([hidden])){z-index:45}
 @media(max-width:500px){#guideLA{max-height:95dvh}#guideLA header{padding:5px 12px}#guideBody .laActions button{font-size:14px;padding:8px 10px}}
 @media(forced-colors:active){#quickLA [aria-selected=true]{outline:3px solid Highlight;outline-offset:-4px}}
-#decoLA{display:block;width:100%;text-align:left;padding:14px;background:#103e34;color:#fffae9;border:none;border-radius:9px;position:relative;overflow:hidden;cursor:pointer;margin:12px 0}
-#decoLA strong,#decoLA small{display:block;max-width:100%}
-#decoLA strong{font:750 20px/1.1 var(--sans);margin:6px 0}
-#decoLA small{color:#ffda9b;font:bold 12px monospace;letter-spacing:.05em}
-#decoLA:hover strong{text-decoration:underline}
-@media(max-width:767px){#decoLA{display:none}}
+#featuredTrailLA{display:block;width:100%;text-align:left;padding:14px;background:#103e34;color:#fffae9;border:none;border-radius:9px;position:relative;overflow:hidden;cursor:pointer;margin:12px 0}
+#featuredTrailLA strong,#featuredTrailLA small{display:block;max-width:100%}
+#featuredTrailLA strong{font:750 20px/1.1 var(--sans);margin:6px 0}
+#featuredTrailLA small{color:#ffda9b;font:bold 12px monospace;letter-spacing:.05em}
+#featuredTrailLA:hover strong{text-decoration:underline}
+@media(max-width:767px){#featuredTrailLA{display:none}}
 @media(max-width:360px){.cover-wrap .intro16 .rooms-wrap,.intro16 .parts{gap:7px!important}.intro16 .parts a,#browseLA,#more16 summary{font-size:13px!important}}
 .dayStop{padding:14px 0;border-top:1px solid #b1c7bd;overflow-wrap:anywhere}
 .dayStop strong{display:block;font-size:19px;line-height:1.25;margin:5px 0}
@@ -5766,10 +5766,10 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
     cursor: pointer;
     scroll-margin: 8px;
 }
-#mapView :is(a,button):where(:not(#decoLA,#mSheetOpen)) { display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; }
+#mapView :is(a,button):where(:not(#featuredTrailLA,#mSheetOpen)) { display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; }
 #mapView :is(summary,a) { color: var(--action-map); text-decoration: underline; text-underline-offset: .2em; }
 #mapView summary { padding-block: 12px; line-height: 1.4; }
-#mapView button:where(:not(#decoLA)), #mapView select {
+#mapView button:where(:not(#featuredTrailLA)), #mapView select {
     color: var(--ink-map);
     background: var(--sheet);
     border: 1px solid var(--edge-map);
@@ -5781,7 +5781,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
     font-weight: 600;
     line-height: 1.35;
 }
-#mapView button:where(:not(#decoLA)):is(:hover,:active):not([disabled]):not([aria-disabled=true]) {
+#mapView button:where(:not(#featuredTrailLA)):is(:hover,:active):not([disabled]):not([aria-disabled=true]) {
     background: #eaf3ee;
     border-color: var(--action-map);
     color: var(--action-map);
@@ -6004,7 +6004,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
     html:has(#mSide[aria-modal=true]) { overflow: hidden; }
 }
 #mapView #mtry button { min-height: var(--hit); border: 1px solid var(--edge-map); }
-#mapView #decoLA small { letter-spacing: 0; font-family: var(--map-font); }
+#mapView #featuredTrailLA small { letter-spacing: 0; font-family: var(--map-font); }
 #mapView #mSheetOpen small { color: var(--muted-map); }
 #mapBox:not(.mfull) { scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px)); }
 #mapView .mapgrid { scroll-margin-top: max(var(--stick, 124px), calc(var(--finder-h, 78px) + 62px)); }
@@ -9242,7 +9242,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
 
             // ---- Curated Trails Shelf
             const TRAIL_DEFS = [
-                { id: 'disney-los-feliz', title: 'Walt Disney in Los Feliz and Silver Lake (1923–1950)', desc: 'From Walt and Lillian’s first apartment and the Kingswell Avenue studio to the Lyric Avenue kit homes, the Hyperion studio site, and the Storybook Mansion.', ids: ['W-013', 'D-073', 'W-016', 'NP-024', 'W-021', 'NP-025', 'F-155', 'S-188', 'W-020'] },
+                { id: 'disney-los-feliz', featuredTitle: 'Walt Disney in Los Feliz', title: 'Walt Disney in Los Feliz and Silver Lake (1923–1950)', desc: 'From Walt and Lillian’s first apartment and the Kingswell Avenue studio to the Lyric Avenue kit homes, the Hyperion studio site, and the Storybook Mansion.', ids: ['W-013', 'D-073', 'W-016', 'NP-024', 'W-021', 'NP-025', 'F-155', 'S-188', 'W-020'] },
                 { id: 'south-pasadena-film', title: 'South Pasadena Film Locations', desc: 'Tree-lined Craftsman blocks that stood in for Haddonfield, Hill Valley, and suburban classics.', ids: ['G-048', 'H-129', 'P-088', 'T-177', 'L-113', 'T-256', 'T-224', 'SP-170'] },
                 { id: 'downtown-broadway-core', title: 'Downtown Broadway & Historic Core', desc: 'Beaux-Arts arcades, Art Deco office towers, and historic theater blocks along Broadway and Spring.', ids: ['B-213', 'T-072', 'SP-125', 'B-292', 'B-028', 'B-160'] },
                 { id: 'broadway-theatre-district', title: 'Broadway Theatre District', desc: 'A half-mile walk past the movie palaces and vaudeville houses of the largest historic theater district in the U.S.', ids: ['NC-003', 'R-157', 'LC-051', 'L-251', 'P-014', 'O-018', 'LC-150', 'L-224', 'NA-382', 'O-092'] },
@@ -10833,7 +10833,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  const x=byId[id];
  let h='';
  if(id==='start'){
- h='\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><button class="laRow" data-open="areas">Beyond the pins · Browse by area →</button><a class="laRow" href="places/index.html">Field guide · 50 places →</a><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.title)+'</strong><small>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
+ h='\n'+'<h2>Where to first?</h2><p>Pick a trail or start with a single place.</p><div class="laActions"><button data-open="saved">Saved places · '+savedIds.size+'</button><button data-random>Surprise me ↗</button></div><button class="laRow" data-open="areas">Beyond the pins · Browse by area →</button><a class="laRow" href="places/index.html">Field guide · 50 places →</a><h3>Explore a trail</h3>'+CURATED_TRAILS.map((t,j)=>'<button class="laRow" data-route="'+j+'"><span><strong>'+esc(t.featuredTitle||t.title)+'</strong><small>'+(t.featuredTitle?'Featured trail · ':'')+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi between pins</small></span><span aria-hidden="true">→</span></button>').join('')
  }else if(id==='areas'){
  h=overview()
  }else if(id.startsWith('district:')){
@@ -10843,7 +10843,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  h='<h2>Saved places</h2><p>Bookmarks stay in this browser.</p><button class="laPrimary" data-open="day">Plan a day out →</button>'+([...savedIds].map(i=>byId[i]).filter(Boolean).reverse().map(x=>row(x)).join('')||'<p>Use the bookmark on a place to keep it here.</p><button class="laPrimary" data-random>Discover a place</button>')
  }else if(id.startsWith('route:')){
  const j=Number(id.slice(6)),t=CURATED_TRAILS[j];
- h='<h2>'+esc(t.title)+'</h2><p>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi in straight lines. Check access before visiting.</p><button class="laPrimary" data-load="'+j+'">Show trail on map →</button><h3>On this trail</h3>'+t.stops.map(x=>row(x)).join('')
+ h='<h2>'+esc(t.title)+'</h2><p>'+t.stops.length+' stops · '+t.miles.toFixed(1)+' mi in straight lines. '+(t.id==='disney-los-feliz'?'Please view private homes from public streets.':'Check access before visiting.')+'</p><button class="laPrimary" data-load="'+j+'">Show trail on map →</button><h3>On this trail</h3>'+t.stops.map(x=>row(x)).join('')
  if(t.id==='art-deco-downtown')h+='<p><a href="art-deco.html">Read the field guide →</a></p>';
  }else if(x){
  const near=hasCoords(x)?D.filter(y=>hasCoords(y)&&y!==x).map(y=>[y,haversineMi(x,y)]).filter(v=>v[1]<=3).sort((a,b)=>a[1]-b[1]).slice(0,6):[];
@@ -10857,11 +10857,15 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
  $('guideExit').onclick=()=>dlg.close();
  $('guideBack').onclick=()=>{stack.pop();guide(stack.at(-1),true)};
  launch.onclick=()=>guide();
- const deco=CURATED_TRAILS.findIndex(t=>t.id==='art-deco-downtown');
- if(deco>=0){
- const card=document.createElement('button');card.id='decoLA';
- card.innerHTML='<small>FEATURED TRAIL</small><strong>Art Deco Downtown</strong><small>'+CURATED_TRAILS[deco].stops.length+' stops →</small>';
- card.onclick=()=>guide('route:'+deco);document.querySelector('#mBrowse .mhd').after(card)
+ const featuredIndex=CURATED_TRAILS.findIndex(t=>t.featuredTitle);
+ if(featuredIndex>=0){
+ const trail=CURATED_TRAILS[featuredIndex];
+ const card=document.createElement('button');
+ card.id='featuredTrailLA';card.type='button';
+ card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-controls','guideLA');
+ card.innerHTML='<small>FEATURED TRAIL</small><strong>'+esc(trail.featuredTitle)+'</strong><small>'+trail.stops.length+' stops <span aria-hidden="true">→</span></small>';
+ card.onclick=()=>guide('route:'+featuredIndex);
+ document.querySelector('#mBrowse .mhd').after(card);
  }
  const pool=D.filter(hasCoords);
  body.onclick=e=>{
