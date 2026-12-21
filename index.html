@@ -8049,13 +8049,21 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     })),{once:true});
                 }
                 // The finder and text columns can reflow as the sheet closes or Inter finishes loading.
-                const y = scrollY;
-                const check = () => {
-                    if (document.activeElement === el && Math.abs(scrollY-y) < 2 &&
-                        Math.abs(el.getBoundingClientRect().top-top()) > 2) align();
+                // Correct reflow after a text-size change, then give control back to the reader.
+                const zoomEvents = ['pointerdown','touchstart','wheel','keydown'];
+                let adjusting = true;
+                const release = () => {
+                    adjusting = false;
+                    zoomEvents.forEach(name => window.removeEventListener(name, release, true));
                 };
-                requestAnimationFrame(check);
+                const check = () => {
+                    if (!adjusting || !el.isConnected || document.activeElement !== el) return;
+                    if (Math.abs(el.getBoundingClientRect().top - top()) > 2) align();
+                };
+                zoomEvents.forEach(name => window.addEventListener(name, release, {capture:true, passive:true, once:true}));
+                requestAnimationFrame(() => { check(); requestAnimationFrame(check); });
                 if (document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(check);
+                setTimeout(() => { check(); release(); }, 260);
             }
             function focusEntry(el) {
                 if (!el) return;

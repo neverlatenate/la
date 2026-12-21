@@ -1,22 +1,20 @@
-🏙️ # L.A. Lasts A Lifetime
+# L.A. Lasts A Lifetime
 
 **Landmark & Address Index · Los Angeles County, A to Z**
 
-L.A. Lasts A Lifetime is an alphabetical index of exactly 6,362 places in Los Angeles County: landmarks, neighborhoods, businesses, and houses both famous and ordinary. Each entry gives the place's name, where it is, and a short account of why it matters. It runs from A to Zuma Beach.
+[Open the map](https://neverlatenate.github.io/la/) · [Read the text directory](https://neverlatenate.github.io/la/la-text-directory.html)
 
-Los Angeles is often called "72 suburbs in search of a city." This index doesn't try to settle that argument. It writes down the addresses.
+L.A. Lasts A Lifetime brings together 7,575 places across Los Angeles County. There are 7,388 map pins and 187 entries you can read in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
 
-**View the index:** [neverlatenate.github.io/la](https://neverlatenate.github.io/la/)
+## On screen · December 2026
 
-## Unified edition · December 2026
+Try [Griffith Observatory](https://neverlatenate.github.io/la/#state=place=G-145) to see how a scene in *La La Land* moved from Mount Hollywood to a replica of the planetarium. Open **On screen** at a place to read the scene and follow its sources. This edition connects 23 productions to 130 places.
 
-The [interactive index](https://neverlatenate.github.io/la/) has 6,362 visible places and 5,111 mapped sites. All 6,363 permanent IDs are retained. T-172 resolves to M-165 because both describe the same filming location. The [text directory](https://neverlatenate.github.io/la/la-text-directory.html) also works without JavaScript.
+The update adds 78 places, corrects seven existing pin locations and merges three duplicates. Older links and saved places still resolve. A single building may have several names, uses and filming credits.
 
 ### Research and privacy
 
-History and designations gives register references and geographic context where evidence supports them. A historic location, a cultural connection and a present-day neighborhood are different kinds of evidence. District references do not imply an individual listing. Map markers indicate approximate locations. They do not guarantee visitor access.
-
-The project retains the simplified navigation and typography. It includes verified research through Batch 018D.1 and the approved map corrections through Audit 005. Earlier alternate pages redirect to the index. Public data exports that duplicated residential information are retired.
+Gary Wayne’s *Seeing Stars* guides provided filming leads. The published scene notes link to additional evidence. A district designation alone does not establish an individual listing. Locations on the map are approximate and do not guarantee visitor access. Please respect private property.
 
 ### Publishing
 
