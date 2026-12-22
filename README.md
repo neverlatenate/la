@@ -4,7 +4,13 @@
 
 [Open the map](https://neverlatenate.github.io/la/) · [Read the text directory](https://neverlatenate.github.io/la/la-text-directory.html)
 
-L.A. Lasts A Lifetime brings together 7,681 places across Los Angeles County. There are 7,469 map pins and 212 entries available only in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+L.A. Lasts A Lifetime brings together 7,670 places across Los Angeles County. There are 7,457 map pins and 213 entries available only in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+
+## Neighborhood stories and map corrections · December 22, 2026
+
+See how a warehouse loading bay became [the Art Dock](https://neverlatenate.github.io/la/#state=place=LM-16), visit the former site of [Fototeka](https://neverlatenate.github.io/la/#state=place=F-108) on Echo Park Avenue or read about [a dance performance at Spin Cycle Laundry](https://neverlatenate.github.io/la/#state=place=S-241) in Historic Filipinotown.
+
+Seven pairs of listings now share one entry each. Their earlier names, saved places and printed links still work. Four entries were archived. Two histories appear in the list only, with no directions. The North Figueroa marker identifies a property shared by several addresses.
 
 ## Studios and venues · December 22, 2026
 
