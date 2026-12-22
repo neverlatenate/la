@@ -4,7 +4,11 @@
 
 [Open the map](https://neverlatenate.github.io/la/) · [Read the text directory](https://neverlatenate.github.io/la/la-text-directory.html)
 
-L.A. Lasts A Lifetime brings together 7,575 places across Los Angeles County. There are 7,388 map pins and 187 entries you can read in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+L.A. Lasts A Lifetime brings together 7,613 places across Los Angeles County. There are 7,426 map pins and 187 entries you can read in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+
+## Local history and neighborhood places · December 22, 2026
+
+This update adds 38 places and revises ten entries, including nine map positions. Explore the [Baldwin Park Historical Museum](https://neverlatenate.github.io/la/#state=place=AL-1206) or see how [the World Stage](https://neverlatenate.github.io/la/#state=place=T-556) connects jazz and poetry in Leimert Park. Check access notes for appointments, event-only visits and historic sites.
 
 ## On screen · December 2026
 
