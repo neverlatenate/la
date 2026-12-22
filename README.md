@@ -1,10 +1,16 @@
 # L.A. Lasts A Lifetime
 
-**Landmark & Address Index · Los Angeles County, A to Z**
+**Landmark & Address Index · Los Angeles County and beyond**
 
 [Open the map](https://neverlatenate.github.io/la/) · [Read the text directory](https://neverlatenate.github.io/la/la-text-directory.html)
 
-L.A. Lasts A Lifetime brings together 7,613 places across Los Angeles County. There are 7,426 map pins and 187 entries you can read in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+L.A. Lasts A Lifetime brings together 7,732 places across Los Angeles County and a collection of waterfalls in Southern California. There are 7,469 map pins and 263 entries available only in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+
+## Studios, venues and waterfalls · December 22, 2026
+
+Explore 43 additions across the county, from [Warner Bros. Second Century](https://neverlatenate.github.io/la/#state=place=AL-1244) to the [Palmdale Playhouse](https://neverlatenate.github.io/la/#state=place=AL-1248). The [Studio Tour](https://neverlatenate.github.io/la/#state=place=W-026) has its own visitor address. Working studios require advance arrangements.
+
+Browse [82 Southern California waterfalls](https://neverlatenate.github.io/la/#waterfalls) across eight counties, also available in the [text directory](https://neverlatenate.github.io/la/la-text-directory.html#waterfalls). Six have area markers and 76 are list-only. These entries provide access notes and omit routing. Conditions change after fires and storms. Check current notices with the land manager.
 
 ## Local history and neighborhood places · December 22, 2026
 
