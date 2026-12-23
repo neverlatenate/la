@@ -4,7 +4,7 @@
 
 [Open the map](https://neverlatenate.github.io/la/) · [Read the text directory](https://neverlatenate.github.io/la/la-text-directory.html)
 
-L.A. Lasts A Lifetime brings together 7,779 places across Los Angeles County. There are 7,565 map pins and 214 entries available only in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
+L.A. Lasts A Lifetime brings together 7,803 places across Los Angeles County. There are 7,589 map pins and 214 entries available only in the list. You can search by place, street or production title, browse the A–Z, save places and plan a day out. The text directory also works without JavaScript.
 
 ## Neighborhood stories and map corrections · December 22, 2026
 
