@@ -8968,6 +8968,33 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                     }
                 } catch (_) { }
             }
+            function openLinkedPlace() {
+                const place = byId[pendingPlaceId];
+                pendingPlaceId = '';
+                if (!place || curPart !== 2) return;
+                const printed = place.no || place.id;
+                // A saved URL can carry a former neighborhood or category along with the permanent ID.
+                if (!state.trail && !bookIndex.has(printed)) {
+                    resetAllFilterState();
+                    render();
+                }
+                if (!mapOn) { focusEntry(ensureEntry(printed)); return; }
+                if (!hasCoords(place)) return;
+                const box = $('mapBox');
+                const reveal = () => {
+                    if (!mapOn || curPart !== 2 || box.classList.contains('mfull')) return;
+                    const bounds = box.getBoundingClientRect();
+                    if (bounds.top < 0 || bounds.top > innerHeight - 210) jump(box);
+                };
+                // A long list or a restored browser scroll position can leave the selected map off screen.
+                reveal();
+                pm.select(place, !state.boundsSync, { openDetail: !state.trail });
+                const afterRestore = () => requestAnimationFrame(() => {
+                    if (pm.getSelected() === place) reveal();
+                });
+                if (document.readyState === 'complete') afterRestore();
+                else window.addEventListener('pageshow', afterRestore, { once: true });
+            }
             function hydrateStateFromHash(opts) {
                 const rawHash = location.hash || '';
                 if (!rawHash.startsWith('#state=')) return false;
@@ -9068,11 +9095,7 @@ button[aria-pressed=true],a[aria-current=page]{border:3px solid Highlight!import
                         if (state.trail && curPart === 2 && mapOn && pm.openTrail) pm.openTrail(state.trail);
                         if (pendingBoundsCam && pm.fitBoundsBox) { pm.fitBoundsBox(pendingBoundsCam, false); pendingBoundsCam = null; }
                         if (state.radius && state.radius.anchor && !state.boundsSync && pm.frameRadius) pm.frameRadius(state.radius.anchor, state.radius.miles, false);
-                        if (pendingPlaceId && byId[pendingPlaceId]) {
-                            const px = byId[pendingPlaceId]; pendingPlaceId = '';
-                            if (curPart === 2 && mapOn && hasCoords(px)) pm.select(px, !state.boundsSync, { openDetail: !state.trail });
-                            else if (curPart === 2 && !mapOn) focusEntry(ensureEntry(px.no || px.id));
-                        }
+                        openLinkedPlace();
                         if (state.cats.size < CAT_KEYS.length && typeof pm !== 'undefined' && pm.openLegend) pm.openLegend(true);
                         markPart();
                     }
@@ -10846,11 +10869,7 @@ buildLayout(s, ox, oy, zr, lim, z, tier);roadDraw(s,ox,oy,z);
             if (state.trail && curPart === 2 && mapOn && pm.openTrail) pm.openTrail(state.trail);
             if (pendingBoundsCam && pm.fitBoundsBox) { pm.fitBoundsBox(pendingBoundsCam, false); pendingBoundsCam = null; }
             if (state.radius && state.radius.anchor && !state.boundsSync && pm.frameRadius) pm.frameRadius(state.radius.anchor, state.radius.miles, false);
-            if (pendingPlaceId && byId[pendingPlaceId]) {
-                const px = byId[pendingPlaceId]; pendingPlaceId = '';
-                if (curPart === 2 && mapOn && hasCoords(px)) pm.select(px, !state.boundsSync, { openDetail: !state.trail });
-                else if (curPart === 2 && !mapOn) focusEntry(ensureEntry(px.no || px.id));
-            }
+            openLinkedPlace();
             if (state.cats.size < CAT_KEYS.length && pm.openLegend) pm.openLegend(true);
             hydrating = false;
             if (!hadStateHash) route();
